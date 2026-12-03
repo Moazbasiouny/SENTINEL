@@ -1,0 +1,143 @@
+
+{#- base.html: application shell (sidebar + topbar). Child templates fill the blocks.
+
+    Optional context variables. All are safe to omit; the shell simply leaves that part out:
+      active_page      key of the current nav item, e.g. "overview"
+      nav_counts       dict of nav badge counts, e.g. {"alerts": 17, "incidents": 5}
+      platform_status  list of (label, value, is_mono) rows for the foot of the sidebar
+      analyst          dict with initials / name / role for the topbar user chip
+      search_hint      text for the topbar search label and placeholder
+-#}
+{%- set nav_sections = [
+  ("Monitor", [
+    ("overview",  "Overview",        "/", "i-overview",  none),
+    ("events",    "Events",          "#", "i-events",    none),
+    ("alerts",    "Alerts",          "#", "i-alerts",    "alerts"),
+  ]),
+  ("Respond", [
+    ("incidents", "Incidents",       "#", "i-incidents", "incidents"),
+    ("intel",     "Threat intel",    "#", "i-intel",     none),
+  ]),
+  ("Configure", [
+    ("rules",     "Detection rules", "#", "i-rules",     none),
+    ("reports",   "Reports",         "#", "i-reports",   none),
+  ]),
+] -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{% block title %}Overview{% endblock %} · SENTINEL</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  {# Icon sprite: referenced with <use href="#i-name"> #}
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 5h7v6H4zM13 5h7v3h-7zM13 11h7v8h-7zM4 14h7v5H4z"/></symbol>
+    <symbol id="i-events" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-alerts" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-incidents" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9.5-4.1-1.9-7-5.3-7-9.5V6zM12 8.5v4M12 15.5v.01"/></symbol>
+    <symbol id="i-intel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.3 3.5 5 3.5 8s-1 5.7-3.5 8c-2.5-2.3-3.5-5-3.5-8s1-5.7 3.5-8"/></symbol>
+    <symbol id="i-rules" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-reports" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <div class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="SENTINEL home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+          <path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">SENTINEL</span>
+          <span class="brand-sub">Security operations</span>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Primary">
+        {% for section, items in nav_sections %}
+        <div class="nav-group">
+          <p class="nav-group-title" id="nav-group-{{ loop.index }}">{{ section }}</p>
+          <ul aria-labelledby="nav-group-{{ loop.index }}">
+            {% for key, label, href, icon, badge_key in items %}
+            {% set planned = (href == '#') %}
+            <li>
+              <a class="nav-link" href="{{ href }}"
+                 {%- if key == active_page %} aria-current="page"{% endif %}
+                 {%- if planned %} aria-disabled="true" data-planned{% endif %}>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#{{ icon }}"></use></svg>
+                <span>{{ label }}{% if planned %}<span class="visually-hidden"> (not available yet)</span>{% endif %}</span>
+                {% if badge_key and nav_counts and nav_counts[badge_key] %}<span class="nav-badge">{{ nav_counts[badge_key] }}</span>{% endif %}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </nav>
+
+      {% if platform_status %}
+      <div class="sidebar-foot">
+        <dl class="kv kv--stacked">
+          {% for label, value, is_mono in platform_status %}
+          <div><dt>{{ label }}</dt><dd{% if is_mono %} class="mono"{% endif %}>{{ value }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-btn nav-toggle" type="button"
+                aria-controls="sidebar" aria-expanded="false" aria-label="Navigation menu">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+        </button>
+
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>{% block crumbs %}<li aria-current="page">Overview</li>{% endblock %}</ol>
+        </nav>
+
+        <form class="global-search" role="search">
+          <label class="visually-hidden" for="global-search">{{ search_hint|default("Search") }}</label>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+          <input id="global-search" type="search" placeholder="{{ search_hint|default('Search') }}"
+                 autocomplete="off" aria-keyshortcuts="/">
+          <kbd class="kbd" aria-hidden="true">/</kbd>
+        </form>
+
+        {% block topbar_status %}{% endblock %}
+
+        {% if analyst %}
+        <div class="user-chip">
+          <span class="avatar" aria-hidden="true">{{ analyst.initials }}</span>
+          <span class="user-meta">
+            <span class="user-name">{{ analyst.name }}</span>
+            <span class="user-role">{{ analyst.role }}</span>
+          </span>
+        </div>
+        {% endif %}
+      </header>
+
+      <main class="page" id="main" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div class="scrim" data-nav-scrim hidden></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

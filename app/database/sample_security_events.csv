@@ -1,0 +1,11 @@
+event_time,log_source,event_type,outcome,username,host,src_ip,src_port,dst_ip,dst_port,protocol,geo_country,domain,user_agent,bytes_out,bytes_in,ground_truth_label
+2026-11-30T08:00:00Z,auth,login,failed,admin,server-01,203.0.113.10,51001,10.0.0.10,443,TCP,EG,,,120,80,suspicious
+2026-11-30T08:02:00Z,auth,login,failed,admin,server-01,203.0.113.10,51002,10.0.0.10,443,TCP,EG,,,120,80,suspicious
+2026-11-30T08:04:00Z,auth,login,failed,admin,server-01,203.0.113.10,51003,10.0.0.10,443,TCP,EG,,,120,80,suspicious
+2026-11-30T08:06:00Z,auth,login,failed,admin,server-01,203.0.113.10,51004,10.0.0.10,443,TCP,EG,,,120,80,suspicious
+2026-11-30T08:08:00Z,auth,login,failed,admin,server-01,203.0.113.10,51005,10.0.0.10,443,TCP,EG,,,120,80,suspicious
+2026-11-30T09:00:00Z,network,connection,allowed,analyst,workstation-02,198.51.100.25,52000,10.0.0.20,8080,TCP,US,,,500,200,suspicious
+2026-11-30T09:10:00Z,network,data_transfer,allowed,analyst,server-02,10.0.0.30,53000,192.0.2.50,443,TCP,EG,,,1200000000,5000,suspicious
+2026-11-30T09:20:00Z,dns,dns_query,allowed,analyst,workstation-03,10.0.0.40,54000,8.8.8.8,53,UDP,EG,suspicious-example.test,SENTINEL-Test-Agent,100,200,suspicious
+2026-11-30T10:00:00Z,auth,login,success,user01,workstation-04,10.0.0.50,55000,10.0.0.10,443,TCP,EG,,,100,150,normal
+2026-11-30T10:05:00Z,network,connection,allowed,user02,workstation-05,10.0.0.60,56000,10.0.0.20,443,TCP,EG,,,300,400,normal
