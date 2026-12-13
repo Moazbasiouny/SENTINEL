@@ -1,0 +1,59 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="hCptrqAuPFfYA-b0asT2">
+    <mxGraphModel dx="774" dy="1628" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-7" edge="1" parent="1" source="NPJTBJVd1BmCxxHA6e8J-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.012;exitY=0.345;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitPerimeter=0;" target="NPJTBJVd1BmCxxHA6e8J-3">
+          <mxGeometry relative="1" x="0.0377" as="geometry">
+            <mxPoint x="210" y="200" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-8" connectable="0" parent="NPJTBJVd1BmCxxHA6e8J-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;strong&gt;Alerts / Dashboard / Reports&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0626" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&#xa;&lt;p&gt;&lt;strong&gt;&lt;span&gt;Security Analyst&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&#xa;&#xa;" vertex="1">
+          <mxGeometry height="60" width="120" x="80" y="-120" as="geometry" />
+        </mxCell>
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&#xa;&lt;p&gt;&lt;strong&gt;&lt;span&gt;CSV Log Source&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&#xa;&#xa;" vertex="1">
+          <mxGeometry height="60" width="120" x="460" y="-90" as="geometry" />
+        </mxCell>
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-5" edge="1" parent="1" source="NPJTBJVd1BmCxxHA6e8J-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.435;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="NPJTBJVd1BmCxxHA6e8J-15">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="304.23" y="152.29999999999995" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-6" connectable="0" parent="NPJTBJVd1BmCxxHA6e8J-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;strong&gt;User Requests&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1111" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-9" edge="1" parent="1" source="NPJTBJVd1BmCxxHA6e8J-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.774;entryY=0.087;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="NPJTBJVd1BmCxxHA6e8J-15">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="391.98" y="146" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-10" connectable="0" parent="NPJTBJVd1BmCxxHA6e8J-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;strong&gt;CSV Security Logs&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1053" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-11" edge="1" parent="1" source="NPJTBJVd1BmCxxHA6e8J-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.986;exitY=0.345;exitDx=0;exitDy=0;entryX=0.917;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitPerimeter=0;" target="NPJTBJVd1BmCxxHA6e8J-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="175" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-12" connectable="0" parent="NPJTBJVd1BmCxxHA6e8J-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;strong&gt;Import Status&lt;/strong&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1458" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NPJTBJVd1BmCxxHA6e8J-15" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="&#xa;&lt;pre dir=&quot;ltr&quot; style=&quot;forced-color-adjust: none;&quot;&gt;&lt;code style=&quot;forced-color-adjust: none;&quot;&gt;&lt;br class=&quot;Apple-interchange-newline&quot;&gt; &lt;b style=&quot;forced-color-adjust: none;&quot;&gt;&lt;font style=&quot;forced-color-adjust: none; font-size: 19px;&quot;&gt;SENTINEL&lt;/font&gt;&lt;/b&gt;   &lt;br style=&quot;forced-color-adjust: none;&quot;&gt;Security Event Analysis &amp;amp; Threat&lt;br style=&quot;forced-color-adjust: none;&quot;&gt; Intelligence Platform&lt;/code&gt;&lt;/pre&gt;&lt;div style=&quot;forced-color-adjust: none;&quot;&gt;&lt;br style=&quot;forced-color-adjust: none; color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;&#xa;&#xa;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="230" width="230" x="220" y="120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

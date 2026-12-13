@@ -1,0 +1,6 @@
+event_time,log_source,event_type,outcome,username,host,src_ip,src_port,dst_ip,dst_port,protocol,geo_country,domain,user_agent,bytes_out,bytes_in,ground_truth_label
+2026-12-01T12:00:00Z,auth,login,failed,admin,server-01,203.0.113.55,61001,10.0.0.10,443,TCP,EG,,,120,80,suspicious
+2026-12-01T12:02:00Z,auth,login,failed,admin,server-01,203.0.113.55,61002,10.0.0.10,443,TCP,EG,,,120,80,suspicious
+2026-12-01T12:04:00Z,auth,login,failed,admin,server-01,203.0.113.55,61003,10.0.0.10,443,TCP,EG,,,120,80,suspicious
+2026-12-01T12:06:00Z,auth,login,failed,admin,server-01,203.0.113.55,61004,10.0.0.10,443,TCP,EG,,,120,80,suspicious
+2026-12-01T12:08:00Z,auth,login,failed,admin,server-01,203.0.0.10,61005,10.0.0.10,443,TCP,EG,,,120,80,suspicious

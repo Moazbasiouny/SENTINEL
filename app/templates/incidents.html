@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{#
+  Incidents list. Every value comes from the incidents tables through
+  app/services/incidents.py:
+    rows / total / total_all / pages / first / last   one page of results
+    filters   validated IncidentFilters (filters.notices lists ignored inputs)
+    options   assignee names that exist in the data
+    load_error  message when the database query failed, else None
+  Nothing on this page is demo data.
+#}
+
+{% block title %}Incidents{% endblock %}
+
+{% block crumbs %}
+  <li>Respond</li>
+  <li aria-current="page">Incidents</li>
+{% endblock %}
+
+{% macro sev_badge(sev) -%}
+  <span class="sev is-{{ sev }}">{{ sev|capitalize }}</span>
+{%- endmacro %}
+
+{% macro status_chip(key, label) -%}
+  <span class="status-chip inc-status is-{{ key }}">{{ label }}</span>
+{%- endmacro %}
+
+{% block content %}
+
+<header class="page-head">
+  <div>
+    <h1>Incidents</h1>
+    <p class="page-lead">Investigations opened from alerts. Track status, owner and notes in one place.</p>
+  </div>
+  {% if not load_error %}
+  <p class="page-actions"><a class="btn" href="{{ url_for('incidents.new_incident') }}">New incident</a></p>
+  {% endif %}
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <p class="flash is-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+{% if load_error %}
+<p class="flash is-error" role="alert">{{ load_error }}</p>
+{% else %}
+
+{% for notice in filters.notices %}
+<p class="flash is-warning" role="status">{{ notice }}</p>
+{% endfor %}
+
+{% if total_all == 0 %}
+
+<section class="panel" aria-labelledby="incidents-title">
+  <div class="panel-head"><h2 class="panel-title" id="incidents-title">Incident queue</h2></div>
+  <div class="empty-block">
+    <p class="empty-title">No incidents yet</p>
+    <p class="empty-text">An incident groups the alerts that belong to one investigation. Pick an alert to open the first one.</p>
+    <a class="btn" href="{{ url_for('incidents.new_incident') }}">Create an incident from an alert</a>
+  </div>
+</section>
+
+{% else %}
+
+<section class="panel" id="incidents" aria-labelledby="incidents-title">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="incidents-title">Incident queue</h2>
+      <p class="panel-sub" aria-live="polite">
+        {% if total %}Showing {{ first }}–{{ last }} of {{ total }}{% if filters.active_count %} matching{% endif %} incident{{ '' if total == 1 else 's' }}{% else %}No incidents match the current filters{% endif %}
+      </p>
+    </div>
+  </div>
+
+  <form class="events-filters panel-toolbar" method="GET" action="{{ url_for('incidents.incidents_page') }}" role="search" aria-label="Filter incidents">
+    <div class="field field--search">
+      <label for="f-q">Search</label>
+      <input id="f-q" name="q" type="search" value="{{ filters.q }}" maxlength="100"
+             placeholder="Title, ID, owner, IP, host, user" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="f-status">Status</label>
+      <select id="f-status" name="status">
+        <option value="">All</option>
+        {% for key, _db, label in status_choices %}<option value="{{ key }}"{% if filters.status == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        {% if filters.status == 'contained' %}<option value="contained" selected>Contained</option>{% endif %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-sev">Severity</label>
+      <select id="f-sev" name="severity">
+        <option value="">All</option>
+        {% for s in severities %}<option value="{{ s }}"{% if filters.severity == s %} selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-owner">Assignee</label>
+      <select id="f-owner" name="assignee">
+        <option value="">Anyone</option>
+        <option value="{{ unassigned }}"{% if filters.assignee == unassigned %} selected{% endif %}>Unassigned</option>
+        {% for name in options.assignees %}<option value="{{ name }}"{% if filters.assignee == name %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-sort">Order</label>
+      <select id="f-sort" name="sort">
+        <option value="updated"{% if filters.sort == 'updated' %} selected{% endif %}>Recently updated</option>
+        <option value="created"{% if filters.sort == 'created' %} selected{% endif %}>Newest created</option>
+        <option value="severity"{% if filters.sort == 'severity' %} selected{% endif %}>Highest severity</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-per">Per page</label>
+      <select id="f-per" name="per_page">
+        {% for n in per_page_choices %}<option value="{{ n }}"{% if filters.per_page == n %} selected{% endif %}>{{ n }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field field--actions">
+      <button type="submit" class="btn">Apply filters</button>
+      {% if filters.active_count %}<a class="btn btn--quiet" href="{{ url_for('incidents.incidents_page') }}">Reset</a>{% endif %}
+    </div>
+  </form>
+
+  {% if not rows %}
+  <div class="empty-block">
+    <p class="empty-title">No matching incidents</p>
+    <p class="empty-text">No incident matches the current filters. Widen the search or reset the filters.</p>
+    <a class="btn" href="{{ url_for('incidents.incidents_page') }}">Reset filters</a>
+  </div>
+  {% else %}
+
+  <div class="table-wrap" role="region" aria-labelledby="incidents-title" tabindex="0">
+    <table class="alerts-table incidents-table" id="incident-table">
+      <caption class="visually-hidden">Incidents. Open an incident ID to see its alerts, events and notes.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Incident</th>
+          <th scope="col">Title</th>
+          <th scope="col">Severity</th>
+          <th scope="col">Status</th>
+          <th scope="col">Assignee</th>
+          <th scope="col">Alerts</th>
+          <th scope="col">Risk</th>
+          <th scope="col">Updated (UTC)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in rows %}
+        <tr>
+          <td class="mono nowrap"><a href="{{ url_for('incidents.incident_detail', incident_id=i.id) }}" aria-label="Open incident {{ i.display_id }}">{{ i.display_id }}</a></td>
+          <td class="inc-title-cell">{{ i.title }}</td>
+          <td>{{ sev_badge(i.severity) }}</td>
+          <td>{{ status_chip(i.status_key, i.status_label) }}{% if i.resolution %}<span class="cell-note">{{ i.resolution|replace('_', ' ')|capitalize }}</span>{% endif %}</td>
+          <td>{% if i.assigned_to %}{{ i.assigned_to }}{% else %}<span class="muted">Unassigned</span>{% endif %}</td>
+          <td class="mono">{{ i.alert_count }}</td>
+          <td class="mono">{{ i.risk if i.risk is not none else '—' }}</td>
+          <td class="mono nowrap">{{ i.updated_at[:10] }} {{ i.updated_at[11:16] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if pages > 1 %}
+  <nav class="pager" aria-label="Incident pages">
+    {% if filters.page > 1 %}
+    <a class="btn" href="{{ url_for('incidents.incidents_page', **filters.as_args(page=1)) }}">« First</a>
+    <a class="btn" href="{{ url_for('incidents.incidents_page', **filters.as_args(page=filters.page - 1)) }}" rel="prev">‹ Previous</a>
+    {% endif %}
+    <span class="pager-status mono">Page {{ filters.page }} of {{ pages }}</span>
+    {% if filters.page < pages %}
+    <a class="btn" href="{{ url_for('incidents.incidents_page', **filters.as_args(page=filters.page + 1)) }}" rel="next">Next ›</a>
+    <a class="btn" href="{{ url_for('incidents.incidents_page', **filters.as_args(page=pages)) }}">Last »</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+  {% endif %}
+</section>
+
+{% endif %}
+{% endif %}
+
+{% endblock %}

@@ -11,16 +11,17 @@
 {%- set nav_sections = [
   ("Monitor", [
     ("overview",  "Overview",        "/", "i-overview",  none),
-    ("events",    "Events",          "#", "i-events",    none),
-    ("alerts",    "Alerts",          "#", "i-alerts",    "alerts"),
+    ("events",    "Events",          url_for('events.events_page'), "i-events", none),
+    ("alerts",    "Alerts",          url_for('main.alerts_page'), "i-alerts", "alerts"),
   ]),
   ("Respond", [
-    ("incidents", "Incidents",       "#", "i-incidents", "incidents"),
-    ("intel",     "Threat intel",    "#", "i-intel",     none),
+    ("incidents", "Incidents",       url_for('incidents.incidents_page'), "i-incidents", "incidents"),
+    ("intel",     "Threat intel",    url_for('intel.intel_page'), "i-intel", none),
   ]),
   ("Configure", [
-    ("rules",     "Detection rules", "#", "i-rules",     none),
-    ("reports",   "Reports",         "#", "i-reports",   none),
+    ("ingestion", "Data ingestion",  url_for('ingestion.ingestion_page'), "i-upload", none),
+    ("rules",     "Detection rules", url_for('rules.rules_page'), "i-rules", none),
+    ("reports",   "Reports",         url_for('reports.reports_page'), "i-reports", none),
   ]),
 ] -%}
 <!DOCTYPE html>
@@ -47,6 +48,7 @@
     <symbol id="i-reports" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 15v4h14v-4"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   </svg>
 
@@ -108,13 +110,39 @@
           <ol>{% block crumbs %}<li aria-current="page">Overview</li>{% endblock %}</ol>
         </nav>
 
-        <form class="global-search" role="search">
-          <label class="visually-hidden" for="global-search">{{ search_hint|default("Search") }}</label>
+        {#- Topbar search. One rule per page, so the box always does what it says:
+              local  - Overview and Alerts filter the alert table already on the page (in the browser);
+              server - Events, Incidents, Detection rules and Threat intel submit to that page's own
+                       "q" filter (other filters of the list are kept while you are on the list);
+              none   - Data ingestion and Reports have nothing to search, so there is no box. -#}
+        {% set server_search = {
+          "events":    ("events.events_page",       "Search events: IP, user, host, domain, type, ID"),
+          "incidents": ("incidents.incidents_page", "Search incidents: title, ID, owner, IP, host, user"),
+          "rules":     ("rules.rules_page",         "Search rules: name, ID, description, technique"),
+          "intel":     ("intel.intel_page",         "Search indicators: value, category, source, ID"),
+        } %}
+        {% if active_page in server_search %}
+        {% set list_endpoint, list_hint = server_search[active_page] %}
+        <form class="global-search" role="search" method="get" action="{{ url_for(list_endpoint) }}" data-search-mode="server">
+          <label class="visually-hidden" for="global-search">{{ list_hint }}</label>
           <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
-          <input id="global-search" type="search" placeholder="{{ search_hint|default('Search') }}"
+          {% if filters is defined and filters and request.endpoint == list_endpoint %}
+          {% for key, value in filters.as_args(q='', page='').items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+          {% endif %}
+          <input id="global-search" type="search" name="q" maxlength="100" placeholder="{{ list_hint }}"
+                 value="{% if filters is defined and filters and request.endpoint == list_endpoint %}{{ filters.q }}{% endif %}"
                  autocomplete="off" aria-keyshortcuts="/">
           <kbd class="kbd" aria-hidden="true">/</kbd>
         </form>
+        {% elif active_page in ("overview", "alerts") %}
+        <form class="global-search" role="search" data-search-mode="local">
+          <label class="visually-hidden" for="global-search">{{ search_hint|default("Filter alerts") }}</label>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+          <input id="global-search" type="search" placeholder="{{ search_hint|default('Filter alerts') }}"
+                 autocomplete="off" aria-keyshortcuts="/">
+          <kbd class="kbd" aria-hidden="true">/</kbd>
+        </form>
+        {% endif %}
 
         {% block topbar_status %}{% endblock %}
 

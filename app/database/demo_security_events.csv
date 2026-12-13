@@ -1,0 +1,409 @@
+event_time,log_source,event_type,outcome,username,host,src_ip,src_port,dst_ip,dst_port,protocol,geo_country,domain,user_agent,bytes_out,bytes_in,ground_truth_label
+2026-12-10T08:01:54Z,network,data_transfer,allowed,alice.hassan,ws-101,10.20.5.101,65335,10.20.1.11,443,TCP,EG,,,49852590,72320,normal
+2026-12-10T08:04:17Z,dns,dns_query,allowed,hany.mostafa,ws-107,10.20.5.107,62307,10.20.3.53,53,UDP,EG,time.example.net,,104,178,normal
+2026-12-10T08:04:22Z,dns,dns_query,allowed,hany.mostafa,ws-107,10.20.5.107,59391,10.20.3.53,53,UDP,EG,docs.example.org,,78,177,normal
+2026-12-10T08:06:01Z,network,connection,allowed,hany.mostafa,ws-107,10.20.5.107,51362,10.20.4.10,443,TCP,EG,,,1480,41308,normal
+2026-12-10T08:06:16Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,63351,10.20.2.20,443,TCP,EG,,,6755,31473,normal
+2026-12-10T08:09:14Z,auth,login,success,youssef.adel,dc-01,10.20.5.104,52925,10.20.3.5,389,TCP,EG,,,135,354,normal
+2026-12-10T08:10:06Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,62025,10.20.1.10,443,TCP,EG,,,1041,42029,normal
+2026-12-10T08:15:29Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,61779,10.20.2.20,8443,TCP,EG,,,402,25846,normal
+2026-12-10T08:16:04Z,auth,login,success,nour.ibrahim,dc-01,10.20.5.106,59560,10.20.3.5,389,TCP,EG,,,129,159,normal
+2026-12-10T08:25:35Z,network,data_transfer,allowed,karim.fathy,ws-105,10.20.5.105,60668,10.20.1.11,443,TCP,EG,,,22373019,8701,normal
+2026-12-10T08:27:17Z,dns,dns_query,allowed,nour.ibrahim,ws-106,10.20.5.106,60618,10.20.3.53,53,UDP,EG,docs.example.org,,85,88,normal
+2026-12-10T08:29:12Z,network,connection,allowed,hany.mostafa,ws-107,10.20.5.107,57867,10.20.1.10,993,TCP,EG,,,2655,32880,normal
+2026-12-10T08:30:30Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,52719,10.20.1.10,8443,TCP,EG,,,5368,19175,normal
+2026-12-10T08:31:07Z,auth,login,success,omar.farouk,dc-01,10.20.5.102,50988,10.20.3.5,389,TCP,EG,,,113,341,normal
+2026-12-10T08:33:39Z,network,data_transfer,allowed,mona.salah,ws-103,10.20.5.103,49296,10.20.1.11,443,TCP,EG,,,47504668,30713,normal
+2026-12-10T08:34:45Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,51065,10.20.4.10,993,TCP,EG,,,3009,29941,normal
+2026-12-10T08:38:14Z,auth,login,success,hany.mostafa,dc-01,10.20.5.107,57927,10.20.3.5,389,TCP,EG,,,129,341,normal
+2026-12-10T08:39:09Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,51413,10.20.4.10,8443,TCP,EG,,,7880,52201,normal
+2026-12-10T08:40:41Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,49737,10.20.4.10,443,TCP,EG,,,7633,59547,normal
+2026-12-10T08:42:44Z,network,connection,allowed,youssef.adel,ws-104,10.20.5.104,62116,10.20.2.20,443,TCP,EG,,,6342,1725,normal
+2026-12-10T08:45:44Z,network,connection,allowed,hany.mostafa,ws-107,10.20.5.107,52306,10.20.2.20,443,TCP,EG,,,8853,20027,normal
+2026-12-10T08:47:49Z,network,connection,allowed,svc-app,app-01,10.20.2.20,60577,10.20.2.30,5432,TCP,EG,,,31571,2258,normal
+2026-12-10T08:51:43Z,network,data_transfer,allowed,alice.hassan,ws-101,10.20.5.101,57992,10.20.1.11,443,TCP,EG,,,52664818,25178,normal
+2026-12-10T08:54:20Z,network,connection,allowed,,web-01,203.0.113.139,63646,10.20.1.10,443,TCP,FR,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,1497,37483,normal
+2026-12-10T08:58:09Z,network,connection,allowed,,web-01,203.0.113.115,59077,10.20.1.10,443,TCP,US,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,2920,61283,normal
+2026-12-10T08:59:31Z,network,connection,allowed,,web-01,198.51.100.133,51416,10.20.1.10,443,TCP,FR,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,643,46870,normal
+2026-12-10T09:03:59Z,auth,login,success,omar.farouk,dc-01,10.20.5.102,55230,10.20.3.5,389,TCP,EG,,,275,342,normal
+2026-12-10T09:05:56Z,auth,login,success,hany.mostafa,dc-01,10.20.5.107,51653,10.20.3.5,389,TCP,EG,,,230,322,normal
+2026-12-10T09:06:56Z,dns,dns_query,allowed,youssef.adel,ws-104,10.20.5.104,50828,10.20.3.53,53,UDP,EG,mail.example.test,,89,152,normal
+2026-12-10T09:06:58Z,dns,dns_query,allowed,hany.mostafa,ws-107,10.20.5.107,54891,10.20.3.53,53,UDP,EG,docs.example.org,,64,259,normal
+2026-12-10T09:08:02Z,auth,login,success,sara.nabil,dc-01,10.20.5.108,65086,10.20.3.5,389,TCP,EG,,,131,272,normal
+2026-12-10T09:08:15Z,network,connection,allowed,,web-01,203.0.113.192,56780,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2603,33448,normal
+2026-12-10T09:19:13Z,network,connection,allowed,alice.hassan,ws-101,10.20.5.101,56458,10.20.2.20,8443,TCP,EG,,,498,5290,normal
+2026-12-10T09:22:01Z,dns,dns_query,allowed,mona.salah,ws-103,10.20.5.103,58502,10.20.3.53,53,UDP,EG,intranet.example.test,,62,246,normal
+2026-12-10T09:26:09Z,network,connection,allowed,svc-app,app-01,10.20.2.20,60168,10.20.2.30,5432,TCP,EG,,,18008,33036,normal
+2026-12-10T09:30:00Z,auth,login,failed,omar.farouk,dc-01,10.20.5.102,60761,10.20.3.5,389,TCP,EG,,,140,90,normal
+2026-12-10T09:35:11Z,network,connection,allowed,,web-01,203.0.113.128,52395,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,1916,4816,normal
+2026-12-10T09:36:57Z,network,connection,allowed,,web-01,203.0.113.147,60824,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,1886,10033,normal
+2026-12-10T09:39:06Z,auth,login,success,karim.fathy,dc-01,10.20.5.105,61712,10.20.3.5,389,TCP,EG,,,240,254,normal
+2026-12-10T09:40:00Z,network,data_transfer,allowed,omar.farouk,ws-102,10.20.5.102,60193,10.20.1.11,443,TCP,EG,,,640000000,30000,normal
+2026-12-10T09:41:15Z,auth,login,success,hany.mostafa,dc-01,10.20.5.107,52112,10.20.3.5,389,TCP,EG,,,235,178,normal
+2026-12-10T09:46:46Z,network,data_transfer,allowed,alice.hassan,ws-101,10.20.5.101,55394,10.20.1.11,443,TCP,EG,,,58224238,28542,normal
+2026-12-10T09:50:16Z,dns,dns_query,allowed,hany.mostafa,ws-107,10.20.5.107,55505,10.20.3.53,53,UDP,EG,mail.example.test,,116,195,normal
+2026-12-10T09:50:29Z,network,connection,allowed,,web-01,198.51.100.119,52853,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,2463,87570,normal
+2026-12-10T09:51:44Z,network,connection,allowed,hany.mostafa,ws-107,10.20.5.107,56140,10.20.2.20,443,TCP,EG,,,2067,50429,normal
+2026-12-10T09:52:13Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,57787,10.20.2.20,8443,TCP,EG,,,4297,52656,normal
+2026-12-10T09:52:54Z,network,connection,allowed,svc-app,app-01,10.20.2.20,63258,10.20.2.30,5432,TCP,EG,,,6943,133674,normal
+2026-12-10T09:54:40Z,dns,dns_query,allowed,alice.hassan,ws-101,10.20.5.101,57948,10.20.3.53,53,UDP,EG,docs.example.org,,78,167,normal
+2026-12-10T09:56:16Z,network,connection,allowed,,web-01,198.51.100.106,57373,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1661,76955,normal
+2026-12-10T09:59:54Z,network,connection,allowed,,web-01,198.51.100.117,58461,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,2171,57034,normal
+2026-12-10T10:00:30Z,dns,dns_query,allowed,karim.fathy,ws-105,10.20.5.105,62895,10.20.3.53,53,UDP,EG,docs.example.org,,73,265,normal
+2026-12-10T10:00:43Z,network,connection,allowed,svc-app,app-01,10.20.2.20,54008,10.20.2.30,5432,TCP,EG,,,17489,174021,normal
+2026-12-10T10:02:12Z,network,connection,allowed,,web-01,203.0.113.119,54573,10.20.1.10,443,TCP,FR,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1342,73063,normal
+2026-12-10T10:04:43Z,dns,dns_query,allowed,alice.hassan,ws-101,10.20.5.101,50749,10.20.3.53,53,UDP,EG,mail.example.test,,92,191,normal
+2026-12-10T10:07:59Z,network,connection,allowed,,web-01,203.0.113.142,60550,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,893,63314,normal
+2026-12-10T10:09:10Z,network,connection,allowed,youssef.adel,ws-104,10.20.5.104,64301,10.20.2.20,993,TCP,EG,,,3275,16227,normal
+2026-12-10T10:11:46Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,53880,10.20.2.20,8443,TCP,EG,,,7264,17859,normal
+2026-12-10T10:12:22Z,auth,login,success,mona.salah,dc-01,10.20.5.103,59599,10.20.3.5,389,TCP,EG,,,297,143,normal
+2026-12-10T10:13:36Z,dns,dns_query,allowed,sara.nabil,ws-108,10.20.5.108,51555,10.20.3.53,53,UDP,EG,intranet.example.test,,67,296,normal
+2026-12-10T10:16:51Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,56913,10.20.2.20,8443,TCP,EG,,,7240,17322,normal
+2026-12-10T10:17:33Z,network,connection,allowed,,web-01,203.0.113.162,51660,10.20.1.10,443,TCP,US,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,960,84613,normal
+2026-12-10T10:20:00Z,auth,login,failed,admin,vpn-gw-01,203.0.113.10,64798,192.0.2.10,443,TCP,RU,,,210,120,suspicious
+2026-12-10T10:20:45Z,auth,login,failed,admin,vpn-gw-01,203.0.113.10,58958,192.0.2.10,443,TCP,RU,,,210,120,suspicious
+2026-12-10T10:21:30Z,auth,login,failed,admin,vpn-gw-01,203.0.113.10,55632,192.0.2.10,443,TCP,RU,,,210,120,suspicious
+2026-12-10T10:21:31Z,network,data_transfer,allowed,nour.ibrahim,ws-106,10.20.5.106,60599,10.20.1.11,443,TCP,EG,,,47327115,48200,normal
+2026-12-10T10:22:15Z,auth,login,failed,admin,vpn-gw-01,203.0.113.10,62184,192.0.2.10,443,TCP,RU,,,210,120,suspicious
+2026-12-10T10:23:00Z,auth,login,failed,admin,vpn-gw-01,203.0.113.10,61813,192.0.2.10,443,TCP,RU,,,210,120,suspicious
+2026-12-10T10:23:28Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,59248,10.20.4.10,443,TCP,EG,,,4506,34576,normal
+2026-12-10T10:23:45Z,auth,login,failed,admin,vpn-gw-01,203.0.113.10,56905,192.0.2.10,443,TCP,RU,,,210,120,suspicious
+2026-12-10T10:23:54Z,auth,login,success,sara.nabil,dc-01,10.20.5.108,58050,10.20.3.5,389,TCP,EG,,,254,268,normal
+2026-12-10T10:24:30Z,auth,login,failed,admin,vpn-gw-01,203.0.113.10,61273,192.0.2.10,443,TCP,RU,,,210,120,suspicious
+2026-12-10T10:25:15Z,auth,login,failed,admin,vpn-gw-01,203.0.113.10,49414,192.0.2.10,443,TCP,RU,,,210,120,suspicious
+2026-12-10T10:26:00Z,auth,login,failed,admin,vpn-gw-01,203.0.113.10,50892,192.0.2.10,443,TCP,RU,,,210,120,suspicious
+2026-12-10T10:26:16Z,dns,dns_query,allowed,karim.fathy,ws-105,10.20.5.105,58297,10.20.3.53,53,UDP,EG,cdn.example.test,,96,89,normal
+2026-12-10T10:29:11Z,dns,dns_query,allowed,youssef.adel,ws-104,10.20.5.104,49882,10.20.3.53,53,UDP,EG,intranet.example.test,,69,296,normal
+2026-12-10T10:31:00Z,auth,login,success,admin,vpn-gw-01,203.0.113.10,64340,192.0.2.10,443,TCP,RU,,,1200,3400,suspicious
+2026-12-10T10:34:04Z,network,connection,allowed,,web-01,203.0.113.142,56295,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1634,61098,normal
+2026-12-10T10:35:18Z,dns,dns_query,allowed,mona.salah,ws-103,10.20.5.103,59677,10.20.3.53,53,UDP,EG,time.example.net,,96,158,normal
+2026-12-10T10:43:43Z,network,connection,allowed,,web-01,198.51.100.167,60616,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2530,66334,normal
+2026-12-10T10:47:07Z,auth,login,success,mona.salah,dc-01,10.20.5.103,60362,10.20.3.5,389,TCP,EG,,,140,316,normal
+2026-12-10T10:50:07Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,63361,10.20.1.10,8443,TCP,EG,,,2753,1581,normal
+2026-12-10T10:55:43Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,63152,10.20.1.10,8443,TCP,EG,,,8788,46654,normal
+2026-12-10T11:03:28Z,dns,dns_query,allowed,alice.hassan,ws-101,10.20.5.101,65485,10.20.3.53,53,UDP,EG,intranet.example.test,,94,252,normal
+2026-12-10T11:04:20Z,dns,dns_query,allowed,nour.ibrahim,ws-106,10.20.5.106,51037,10.20.3.53,53,UDP,EG,portal.example.test,,77,202,normal
+2026-12-10T11:05:56Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,64644,10.20.4.10,443,TCP,EG,,,3957,47003,normal
+2026-12-10T11:06:14Z,dns,dns_query,allowed,nour.ibrahim,ws-106,10.20.5.106,54805,10.20.3.53,53,UDP,EG,portal.example.test,,104,164,normal
+2026-12-10T11:07:02Z,network,connection,allowed,,web-01,203.0.113.110,64232,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,2299,36063,normal
+2026-12-10T11:07:53Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,61846,10.20.4.10,443,TCP,EG,,,960,2754,normal
+2026-12-10T11:12:00Z,auth,login,failed,sara.nabil,dc-01,10.20.5.108,57242,10.20.3.5,389,TCP,EG,,,140,90,normal
+2026-12-10T11:13:00Z,auth,login,failed,sara.nabil,dc-01,10.20.5.108,64669,10.20.3.5,389,TCP,EG,,,140,90,normal
+2026-12-10T11:14:00Z,auth,login,failed,sara.nabil,dc-01,10.20.5.108,49639,10.20.3.5,389,TCP,EG,,,140,90,normal
+2026-12-10T11:15:33Z,network,connection,allowed,svc-app,app-01,10.20.2.20,64499,10.20.2.30,5432,TCP,EG,,,32100,91312,normal
+2026-12-10T11:16:00Z,auth,login,success,sara.nabil,dc-01,10.20.5.108,62129,10.20.3.5,389,TCP,EG,,,140,420,normal
+2026-12-10T11:22:14Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,51668,10.20.1.10,993,TCP,EG,,,1584,55462,normal
+2026-12-10T11:25:54Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,54225,10.20.1.10,8443,TCP,EG,,,6558,42831,normal
+2026-12-10T11:26:34Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,51904,10.20.1.10,443,TCP,EG,,,3037,1356,normal
+2026-12-10T11:27:17Z,network,connection,allowed,mona.salah,ws-103,10.20.5.103,51826,10.20.4.10,993,TCP,EG,,,6583,12982,normal
+2026-12-10T11:28:31Z,auth,login,success,youssef.adel,dc-01,10.20.5.104,54958,10.20.3.5,389,TCP,EG,,,134,104,normal
+2026-12-10T11:29:26Z,network,connection,allowed,alice.hassan,ws-101,10.20.5.101,64909,10.20.2.20,8443,TCP,EG,,,8151,28337,normal
+2026-12-10T11:30:05Z,auth,login,success,youssef.adel,dc-01,10.20.5.104,63523,10.20.3.5,389,TCP,EG,,,208,292,normal
+2026-12-10T11:31:40Z,network,connection,allowed,,web-01,198.51.100.131,49846,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,1220,60795,normal
+2026-12-10T11:35:03Z,network,connection,allowed,mona.salah,ws-103,10.20.5.103,59627,10.20.1.10,8443,TCP,EG,,,6058,56840,normal
+2026-12-10T11:36:39Z,network,connection,allowed,,web-01,203.0.113.169,63857,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,2821,33639,normal
+2026-12-10T11:38:16Z,dns,dns_query,allowed,omar.farouk,ws-102,10.20.5.102,64598,10.20.3.53,53,UDP,EG,time.example.net,,84,217,normal
+2026-12-10T11:43:24Z,network,data_transfer,allowed,youssef.adel,ws-104,10.20.5.104,59681,10.20.1.11,443,TCP,EG,,,23210373,66115,normal
+2026-12-10T11:46:10Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,58517,10.20.2.20,443,TCP,EG,,,1802,46616,normal
+2026-12-10T11:46:26Z,network,data_transfer,allowed,karim.fathy,ws-105,10.20.5.105,60842,10.20.1.11,443,TCP,EG,,,7264370,84630,normal
+2026-12-10T11:50:27Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,54682,10.20.1.10,8443,TCP,EG,,,1723,17310,normal
+2026-12-10T11:54:06Z,auth,login,success,omar.farouk,dc-01,10.20.5.102,61727,10.20.3.5,389,TCP,EG,,,263,220,normal
+2026-12-10T11:54:11Z,dns,dns_query,allowed,sara.nabil,ws-108,10.20.5.108,58858,10.20.3.53,53,UDP,EG,time.example.net,,87,282,normal
+2026-12-10T11:57:22Z,dns,dns_query,allowed,mona.salah,ws-103,10.20.5.103,54221,10.20.3.53,53,UDP,EG,docs.example.org,,71,225,normal
+2026-12-10T12:01:16Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,52339,10.20.1.10,8443,TCP,EG,,,7736,15608,normal
+2026-12-10T12:02:50Z,network,data_transfer,allowed,sara.nabil,ws-108,10.20.5.108,49701,10.20.1.11,443,TCP,EG,,,44832768,31171,normal
+2026-12-10T12:05:00Z,network,connection,allowed,mona.salah,ws-103,10.20.5.103,52630,198.51.100.25,8080,TCP,EG,,,900,5200,suspicious
+2026-12-10T12:05:05Z,network,connection,allowed,svc-app,app-01,10.20.2.20,51671,10.20.2.30,5432,TCP,EG,,,5750,52716,normal
+2026-12-10T12:06:37Z,network,connection,allowed,svc-app,app-01,10.20.2.20,63559,10.20.2.30,5432,TCP,EG,,,14551,191988,normal
+2026-12-10T12:08:31Z,auth,login,success,alice.hassan,dc-01,10.20.5.101,57556,10.20.3.5,389,TCP,EG,,,223,257,normal
+2026-12-10T12:09:00Z,network,connection,allowed,mona.salah,ws-103,10.20.5.103,52586,198.51.100.25,8080,TCP,EG,,,900,5200,suspicious
+2026-12-10T12:17:10Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,52389,10.20.2.20,993,TCP,EG,,,6577,57075,normal
+2026-12-10T12:22:16Z,auth,login,success,alice.hassan,dc-01,10.20.5.101,57024,10.20.3.5,389,TCP,EG,,,150,365,normal
+2026-12-10T12:24:02Z,dns,dns_query,allowed,omar.farouk,ws-102,10.20.5.102,61077,10.20.3.53,53,UDP,EG,time.example.net,,87,288,normal
+2026-12-10T12:26:10Z,network,connection,allowed,,web-01,203.0.113.137,52192,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2566,73674,normal
+2026-12-10T12:26:18Z,network,data_transfer,allowed,mona.salah,ws-103,10.20.5.103,58983,10.20.1.11,443,TCP,EG,,,33707716,16711,normal
+2026-12-10T12:27:15Z,network,connection,allowed,,web-01,198.51.100.189,50079,10.20.1.10,443,TCP,US,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,1734,23813,normal
+2026-12-10T12:27:52Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,58278,10.20.1.10,993,TCP,EG,,,7650,22169,normal
+2026-12-10T12:29:03Z,network,connection,allowed,,web-01,203.0.113.197,49666,10.20.1.10,443,TCP,FR,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,2882,27777,normal
+2026-12-10T12:31:43Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,64002,10.20.2.20,8443,TCP,EG,,,1772,10699,normal
+2026-12-10T12:33:28Z,network,connection,allowed,mona.salah,ws-103,10.20.5.103,55991,10.20.4.10,8443,TCP,EG,,,4289,52327,normal
+2026-12-10T12:39:43Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,60267,10.20.4.10,443,TCP,EG,,,5095,52461,normal
+2026-12-10T12:40:00Z,dns,dns_query,allowed,nour.ibrahim,ws-106,10.20.5.106,49254,10.20.3.53,53,UDP,EG,suspicious-example.test,,90,180,suspicious
+2026-12-10T12:41:40Z,dns,dns_query,allowed,omar.farouk,ws-102,10.20.5.102,55751,10.20.3.53,53,UDP,EG,mail.example.test,,82,96,normal
+2026-12-10T12:41:54Z,network,data_transfer,allowed,karim.fathy,ws-105,10.20.5.105,50922,10.20.1.11,443,TCP,EG,,,54954638,62900,normal
+2026-12-10T12:42:38Z,network,connection,allowed,hany.mostafa,ws-107,10.20.5.107,53625,10.20.2.20,8443,TCP,EG,,,5783,54360,normal
+2026-12-10T12:44:19Z,dns,dns_query,allowed,omar.farouk,ws-102,10.20.5.102,52148,10.20.3.53,53,UDP,EG,portal.example.test,,62,267,normal
+2026-12-10T12:45:02Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,49217,10.20.4.10,993,TCP,EG,,,2371,722,normal
+2026-12-10T12:45:30Z,network,connection,allowed,,web-01,203.0.113.169,51080,10.20.1.10,443,TCP,NL,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,1410,5793,normal
+2026-12-10T12:47:31Z,network,connection,allowed,mona.salah,ws-103,10.20.5.103,64793,10.20.1.10,8443,TCP,EG,,,7332,14226,normal
+2026-12-10T12:48:52Z,dns,dns_query,allowed,alice.hassan,ws-101,10.20.5.101,50919,10.20.3.53,53,UDP,EG,time.example.net,,94,207,normal
+2026-12-10T12:49:12Z,auth,login,success,nour.ibrahim,dc-01,10.20.5.106,57998,10.20.3.5,389,TCP,EG,,,278,312,normal
+2026-12-10T12:51:03Z,network,data_transfer,allowed,alice.hassan,ws-101,10.20.5.101,51878,10.20.1.11,443,TCP,EG,,,7871265,62730,normal
+2026-12-10T12:54:29Z,dns,dns_query,allowed,omar.farouk,ws-102,10.20.5.102,56087,10.20.3.53,53,UDP,EG,cdn.example.test,,81,109,normal
+2026-12-10T12:55:00Z,dns,dns_query,allowed,nour.ibrahim,ws-106,10.20.5.106,53894,10.20.3.53,53,UDP,EG,suspicious-example.test,,90,180,suspicious
+2026-12-10T12:58:47Z,dns,dns_query,allowed,hany.mostafa,ws-107,10.20.5.107,54027,10.20.3.53,53,UDP,EG,cdn.example.test,,109,236,normal
+2026-12-10T13:08:03Z,network,connection,allowed,alice.hassan,ws-101,10.20.5.101,49731,10.20.2.20,8443,TCP,EG,,,6351,46011,normal
+2026-12-10T13:09:02Z,network,connection,allowed,,web-01,198.51.100.161,53268,10.20.1.10,443,TCP,NL,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,2114,3066,normal
+2026-12-10T13:09:54Z,network,connection,allowed,,web-01,198.51.100.195,55479,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2109,6714,normal
+2026-12-10T13:10:00Z,dns,dns_query,allowed,nour.ibrahim,ws-106,10.20.5.106,63368,10.20.3.53,53,UDP,EG,suspicious-example.test,,90,180,suspicious
+2026-12-10T13:10:57Z,dns,dns_query,allowed,youssef.adel,ws-104,10.20.5.104,62027,10.20.3.53,53,UDP,EG,docs.example.org,,114,164,normal
+2026-12-10T13:12:12Z,network,data_transfer,allowed,nour.ibrahim,ws-106,10.20.5.106,53160,10.20.1.11,443,TCP,EG,,,30313262,65840,normal
+2026-12-10T13:12:55Z,network,connection,allowed,,web-01,198.51.100.120,54695,10.20.1.10,443,TCP,US,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,989,85479,normal
+2026-12-10T13:12:59Z,dns,dns_query,allowed,omar.farouk,ws-102,10.20.5.102,57579,10.20.3.53,53,UDP,EG,time.example.net,,71,255,normal
+2026-12-10T13:13:38Z,network,connection,allowed,,web-01,203.0.113.148,63189,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,2674,65251,normal
+2026-12-10T13:21:36Z,auth,login,success,karim.fathy,dc-01,10.20.5.105,59057,10.20.3.5,389,TCP,EG,,,128,239,normal
+2026-12-10T13:22:48Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,61807,10.20.2.20,443,TCP,EG,,,6877,1678,normal
+2026-12-10T13:25:06Z,network,connection,allowed,,web-01,203.0.113.168,50580,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,1312,52416,normal
+2026-12-10T13:26:45Z,dns,dns_query,allowed,karim.fathy,ws-105,10.20.5.105,59983,10.20.3.53,53,UDP,EG,time.example.net,,70,258,normal
+2026-12-10T13:28:47Z,dns,dns_query,allowed,youssef.adel,ws-104,10.20.5.104,59541,10.20.3.53,53,UDP,EG,portal.example.test,,68,171,normal
+2026-12-10T13:30:44Z,dns,dns_query,allowed,hany.mostafa,ws-107,10.20.5.107,59797,10.20.3.53,53,UDP,EG,time.example.net,,102,148,normal
+2026-12-10T13:36:35Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,56816,10.20.1.10,993,TCP,EG,,,1375,51315,normal
+2026-12-10T13:39:18Z,dns,dns_query,allowed,sara.nabil,ws-108,10.20.5.108,60125,10.20.3.53,53,UDP,EG,mail.example.test,,99,150,normal
+2026-12-10T13:39:41Z,network,connection,allowed,,web-01,198.51.100.146,58961,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,629,76831,normal
+2026-12-10T13:41:52Z,network,connection,allowed,alice.hassan,ws-101,10.20.5.101,49297,10.20.2.20,443,TCP,EG,,,1390,28515,normal
+2026-12-10T13:41:58Z,network,connection,allowed,,web-01,198.51.100.124,64768,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,640,25633,normal
+2026-12-10T13:44:15Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,60539,10.20.1.10,443,TCP,EG,,,2590,34062,normal
+2026-12-10T13:46:01Z,network,connection,allowed,svc-app,app-01,10.20.2.20,51622,10.20.2.30,5432,TCP,EG,,,33226,58339,normal
+2026-12-10T13:46:56Z,dns,dns_query,allowed,karim.fathy,ws-105,10.20.5.105,62732,10.20.3.53,53,UDP,EG,cdn.example.test,,112,173,normal
+2026-12-10T13:47:41Z,auth,login,success,karim.fathy,dc-01,10.20.5.105,63326,10.20.3.5,389,TCP,EG,,,275,364,normal
+2026-12-10T13:53:35Z,network,data_transfer,allowed,mona.salah,ws-103,10.20.5.103,49365,10.20.1.11,443,TCP,EG,,,38344909,5244,normal
+2026-12-10T13:55:00Z,firewall,connection,allowed,hany.mostafa,fw-int-01,10.20.5.107,54206,10.20.2.20,21,TCP,EG,,,,,suspicious
+2026-12-10T13:55:10Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,62535,10.20.2.20,22,TCP,EG,,,,,suspicious
+2026-12-10T13:55:20Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,51990,10.20.2.20,23,TCP,EG,,,,,suspicious
+2026-12-10T13:55:30Z,firewall,connection,allowed,hany.mostafa,fw-int-01,10.20.5.107,55435,10.20.2.20,25,TCP,EG,,,,,suspicious
+2026-12-10T13:55:40Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,59169,10.20.2.20,80,TCP,EG,,,,,suspicious
+2026-12-10T13:55:50Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,50043,10.20.2.20,88,TCP,EG,,,,,suspicious
+2026-12-10T13:56:00Z,firewall,connection,allowed,hany.mostafa,fw-int-01,10.20.5.107,54950,10.20.2.20,110,TCP,EG,,,,,suspicious
+2026-12-10T13:56:10Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,63628,10.20.2.20,135,TCP,EG,,,,,suspicious
+2026-12-10T13:56:20Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,55345,10.20.2.20,139,TCP,EG,,,,,suspicious
+2026-12-10T13:56:30Z,firewall,connection,allowed,hany.mostafa,fw-int-01,10.20.5.107,60969,10.20.2.20,143,TCP,EG,,,,,suspicious
+2026-12-10T13:56:40Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,63759,10.20.2.20,389,TCP,EG,,,,,suspicious
+2026-12-10T13:56:50Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,64236,10.20.2.20,443,TCP,EG,,,,,suspicious
+2026-12-10T13:57:00Z,firewall,connection,allowed,hany.mostafa,fw-int-01,10.20.5.107,53792,10.20.2.20,445,TCP,EG,,,,,suspicious
+2026-12-10T13:57:10Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,50578,10.20.2.20,636,TCP,EG,,,,,suspicious
+2026-12-10T13:57:20Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,56236,10.20.2.20,993,TCP,EG,,,,,suspicious
+2026-12-10T13:57:30Z,firewall,connection,allowed,hany.mostafa,fw-int-01,10.20.5.107,52920,10.20.2.20,1433,TCP,EG,,,,,suspicious
+2026-12-10T13:57:40Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,63673,10.20.2.20,1521,TCP,EG,,,,,suspicious
+2026-12-10T13:57:50Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,50934,10.20.2.20,3306,TCP,EG,,,,,suspicious
+2026-12-10T13:57:55Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,62419,10.20.2.20,993,TCP,EG,,,3792,21903,normal
+2026-12-10T13:58:00Z,firewall,connection,allowed,hany.mostafa,fw-int-01,10.20.5.107,59603,10.20.2.20,3389,TCP,EG,,,,,suspicious
+2026-12-10T13:58:10Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,58336,10.20.2.20,5432,TCP,EG,,,,,suspicious
+2026-12-10T13:58:20Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,55788,10.20.2.20,5985,TCP,EG,,,,,suspicious
+2026-12-10T13:58:30Z,firewall,connection,allowed,hany.mostafa,fw-int-01,10.20.5.107,58802,10.20.2.20,8080,TCP,EG,,,,,suspicious
+2026-12-10T13:58:40Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,52214,10.20.2.20,8443,TCP,EG,,,,,suspicious
+2026-12-10T13:58:50Z,firewall,connection,blocked,hany.mostafa,fw-int-01,10.20.5.107,51341,10.20.2.20,9200,TCP,EG,,,,,suspicious
+2026-12-10T14:03:11Z,network,connection,allowed,,web-01,203.0.113.108,61339,10.20.1.10,443,TCP,NL,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2520,84854,normal
+2026-12-10T14:04:56Z,network,connection,allowed,,web-01,203.0.113.135,54535,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,1436,48479,normal
+2026-12-10T14:14:33Z,network,connection,allowed,svc-app,app-01,10.20.2.20,64965,10.20.2.30,5432,TCP,EG,,,14715,103180,normal
+2026-12-10T14:16:34Z,dns,dns_query,allowed,omar.farouk,ws-102,10.20.5.102,63249,10.20.3.53,53,UDP,EG,intranet.example.test,,78,142,normal
+2026-12-10T14:16:43Z,dns,dns_query,allowed,youssef.adel,ws-104,10.20.5.104,55048,10.20.3.53,53,UDP,EG,updates.example.net,,103,101,normal
+2026-12-10T14:17:34Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,58672,10.20.4.10,993,TCP,EG,,,5462,59888,normal
+2026-12-10T14:18:13Z,network,connection,allowed,,web-01,203.0.113.129,55232,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1775,44743,normal
+2026-12-10T14:19:47Z,network,connection,allowed,alice.hassan,ws-101,10.20.5.101,65354,10.20.1.10,8443,TCP,EG,,,3948,36505,normal
+2026-12-10T14:22:08Z,dns,dns_query,allowed,omar.farouk,ws-102,10.20.5.102,60187,10.20.3.53,53,UDP,EG,cdn.example.test,,73,214,normal
+2026-12-10T14:24:00Z,dns,dns_query,allowed,youssef.adel,ws-104,10.20.5.104,61301,10.20.3.53,53,UDP,EG,files-share.example.net,,80,160,suspicious
+2026-12-10T14:27:02Z,dns,dns_query,allowed,youssef.adel,ws-104,10.20.5.104,52617,10.20.3.53,53,UDP,EG,portal.example.test,,87,254,normal
+2026-12-10T14:27:29Z,auth,login,success,hany.mostafa,dc-01,10.20.5.107,62257,10.20.3.5,389,TCP,EG,,,125,349,normal
+2026-12-10T14:28:21Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,62182,10.20.4.10,993,TCP,EG,,,1472,53527,normal
+2026-12-10T14:28:27Z,dns,dns_query,allowed,hany.mostafa,ws-107,10.20.5.107,55607,10.20.3.53,53,UDP,EG,time.example.net,,65,279,normal
+2026-12-10T14:30:00Z,network,data_transfer,allowed,youssef.adel,ws-104,10.20.5.104,63371,192.0.2.88,443,TCP,EG,,,1240000000,45000,suspicious
+2026-12-10T14:33:23Z,dns,dns_query,allowed,mona.salah,ws-103,10.20.5.103,57467,10.20.3.53,53,UDP,EG,updates.example.net,,78,126,normal
+2026-12-10T14:33:42Z,dns,dns_query,allowed,karim.fathy,ws-105,10.20.5.105,57208,10.20.3.53,53,UDP,EG,mail.example.test,,63,268,normal
+2026-12-10T14:33:47Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,54657,10.20.4.10,443,TCP,EG,,,4275,57972,normal
+2026-12-10T14:36:37Z,dns,dns_query,allowed,sara.nabil,ws-108,10.20.5.108,49506,10.20.3.53,53,UDP,EG,intranet.example.test,,81,259,normal
+2026-12-10T14:37:48Z,auth,login,success,omar.farouk,dc-01,10.20.5.102,57467,10.20.3.5,389,TCP,EG,,,272,160,normal
+2026-12-10T14:40:00Z,auth,login,failed,alice.hassan,dc-01,10.20.5.101,57106,10.20.3.5,389,TCP,EG,,,140,90,normal
+2026-12-10T14:40:02Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,58458,10.20.4.10,443,TCP,EG,,,904,18682,normal
+2026-12-10T14:40:13Z,dns,dns_query,allowed,sara.nabil,ws-108,10.20.5.108,58899,10.20.3.53,53,UDP,EG,updates.example.net,,76,129,normal
+2026-12-10T14:42:00Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,55906,10.20.4.10,8443,TCP,EG,,,458,862,normal
+2026-12-10T14:42:34Z,dns,dns_query,allowed,sara.nabil,ws-108,10.20.5.108,57041,10.20.3.53,53,UDP,EG,portal.example.test,,82,290,normal
+2026-12-10T14:43:24Z,network,connection,allowed,svc-app,app-01,10.20.2.20,51120,10.20.2.30,5432,TCP,EG,,,9750,40393,normal
+2026-12-10T14:45:02Z,dns,dns_query,allowed,sara.nabil,ws-108,10.20.5.108,52453,10.20.3.53,53,UDP,EG,intranet.example.test,,61,296,normal
+2026-12-10T14:52:42Z,network,data_transfer,allowed,omar.farouk,ws-102,10.20.5.102,59898,10.20.1.11,443,TCP,EG,,,26515234,52849,normal
+2026-12-10T14:54:41Z,dns,dns_query,allowed,karim.fathy,ws-105,10.20.5.105,64711,10.20.3.53,53,UDP,EG,time.example.net,,67,226,normal
+2026-12-10T14:57:35Z,network,connection,allowed,hany.mostafa,ws-107,10.20.5.107,53456,10.20.4.10,443,TCP,EG,,,8125,51658,normal
+2026-12-10T15:05:03Z,network,connection,allowed,alice.hassan,ws-101,10.20.5.101,51160,10.20.2.20,993,TCP,EG,,,806,21698,normal
+2026-12-10T15:05:15Z,dns,dns_query,allowed,hany.mostafa,ws-107,10.20.5.107,50193,10.20.3.53,53,UDP,EG,mail.example.test,,95,182,normal
+2026-12-10T15:05:15Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,57047,10.20.1.10,8443,TCP,EG,,,5544,56946,normal
+2026-12-10T15:07:32Z,network,connection,allowed,,web-01,203.0.113.138,63235,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1415,78854,normal
+2026-12-10T15:08:17Z,dns,dns_query,allowed,youssef.adel,ws-104,10.20.5.104,56506,10.20.3.53,53,UDP,EG,mail.example.test,,88,225,normal
+2026-12-10T15:10:01Z,network,connection,allowed,svc-app,app-01,10.20.2.20,57455,10.20.2.30,5432,TCP,EG,,,35789,57260,normal
+2026-12-10T15:13:25Z,network,connection,allowed,alice.hassan,ws-101,10.20.5.101,59872,10.20.4.10,993,TCP,EG,,,477,54579,normal
+2026-12-10T15:15:01Z,network,connection,allowed,,web-01,198.51.100.127,57377,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,506,39661,normal
+2026-12-10T15:21:55Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,56542,10.20.1.10,993,TCP,EG,,,5707,51830,normal
+2026-12-10T15:22:30Z,network,connection,allowed,,web-01,203.0.113.139,53421,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2722,76540,normal
+2026-12-10T15:24:29Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,56513,10.20.2.20,993,TCP,EG,,,4097,11775,normal
+2026-12-10T15:26:29Z,auth,login,success,hany.mostafa,dc-01,10.20.5.107,50926,10.20.3.5,389,TCP,EG,,,200,334,normal
+2026-12-10T15:33:47Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,60236,10.20.2.20,993,TCP,EG,,,6463,8278,normal
+2026-12-10T15:34:06Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,61221,10.20.1.10,443,TCP,EG,,,6105,13989,normal
+2026-12-10T15:35:09Z,network,connection,allowed,svc-app,app-01,10.20.2.20,60574,10.20.2.30,5432,TCP,EG,,,27726,11182,normal
+2026-12-10T15:36:49Z,network,connection,allowed,,web-01,198.51.100.112,58561,10.20.1.10,443,TCP,US,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2264,48193,normal
+2026-12-10T15:41:16Z,network,data_transfer,allowed,mona.salah,ws-103,10.20.5.103,54691,10.20.1.11,443,TCP,EG,,,9259732,7623,normal
+2026-12-10T15:41:18Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,60367,10.20.2.20,993,TCP,EG,,,5955,40487,normal
+2026-12-10T15:43:03Z,network,connection,allowed,,web-01,203.0.113.125,61181,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1448,22105,normal
+2026-12-10T15:44:05Z,network,connection,allowed,hany.mostafa,ws-107,10.20.5.107,60268,10.20.1.10,8443,TCP,EG,,,1890,23390,normal
+2026-12-10T15:44:15Z,network,data_transfer,allowed,alice.hassan,ws-101,10.20.5.101,51455,10.20.1.11,443,TCP,EG,,,8138324,36937,normal
+2026-12-10T15:44:47Z,dns,dns_query,allowed,omar.farouk,ws-102,10.20.5.102,56915,10.20.3.53,53,UDP,EG,cdn.example.test,,65,266,normal
+2026-12-10T15:51:17Z,network,connection,allowed,,web-01,198.51.100.121,65463,10.20.1.10,443,TCP,NL,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,2338,30476,normal
+2026-12-10T15:53:19Z,network,connection,allowed,alice.hassan,ws-101,10.20.5.101,53586,10.20.1.10,8443,TCP,EG,,,2314,2777,normal
+2026-12-10T15:54:22Z,network,data_transfer,allowed,hany.mostafa,ws-107,10.20.5.107,62235,10.20.1.11,443,TCP,EG,,,16805910,61516,normal
+2026-12-10T15:56:17Z,auth,login,success,mona.salah,dc-01,10.20.5.103,59894,10.20.3.5,389,TCP,EG,,,171,369,normal
+2026-12-10T15:56:49Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,65245,10.20.1.10,443,TCP,EG,,,6754,39924,normal
+2026-12-10T16:02:35Z,network,connection,allowed,svc-app,app-01,10.20.2.20,60339,10.20.2.30,5432,TCP,EG,,,20563,187361,normal
+2026-12-10T16:28:18Z,network,connection,allowed,,web-01,203.0.113.185,58409,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2563,43296,normal
+2026-12-10T16:30:46Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,62223,10.20.2.20,443,TCP,EG,,,8942,10125,normal
+2026-12-10T16:49:20Z,network,connection,allowed,svc-app,app-01,10.20.2.20,62515,10.20.2.30,5432,TCP,EG,,,5850,73216,normal
+2026-12-10T16:59:52Z,auth,login,success,karim.fathy,dc-01,10.20.5.105,58095,10.20.3.5,389,TCP,EG,,,202,390,normal
+2026-12-10T17:00:21Z,network,data_transfer,allowed,hany.mostafa,ws-107,10.20.5.107,56701,10.20.1.11,443,TCP,EG,,,3170087,8520,normal
+2026-12-10T17:08:16Z,network,data_transfer,allowed,youssef.adel,ws-104,10.20.5.104,59327,10.20.1.11,443,TCP,EG,,,48243135,64203,normal
+2026-12-10T17:24:50Z,network,connection,allowed,,web-01,198.51.100.156,62556,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1505,17031,normal
+2026-12-10T17:44:01Z,network,connection,allowed,,web-01,203.0.113.197,49700,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1769,24656,normal
+2026-12-10T17:46:06Z,dns,dns_query,allowed,mona.salah,ws-103,10.20.5.103,55775,10.20.3.53,53,UDP,EG,portal.example.test,,75,149,normal
+2026-12-10T17:51:04Z,network,connection,allowed,svc-app,app-01,10.20.2.20,56404,10.20.2.30,5432,TCP,EG,,,22432,20978,normal
+2026-12-10T17:57:07Z,network,connection,allowed,svc-app,app-01,10.20.2.20,53482,10.20.2.30,5432,TCP,EG,,,8454,164849,normal
+2026-12-10T18:14:42Z,network,connection,allowed,youssef.adel,ws-104,10.20.5.104,64909,10.20.2.20,8443,TCP,EG,,,8434,44544,normal
+2026-12-10T18:21:17Z,dns,dns_query,allowed,karim.fathy,ws-105,10.20.5.105,65206,10.20.3.53,53,UDP,EG,portal.example.test,,103,180,normal
+2026-12-10T18:23:11Z,network,connection,allowed,,web-01,203.0.113.173,59180,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2244,31270,normal
+2026-12-10T18:30:14Z,network,connection,allowed,,web-01,198.51.100.176,60684,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1582,89454,normal
+2026-12-10T18:44:15Z,auth,login,success,mona.salah,dc-01,10.20.5.103,52399,10.20.3.5,389,TCP,EG,,,299,372,normal
+2026-12-10T18:53:42Z,network,connection,allowed,svc-app,app-01,10.20.2.20,51013,10.20.2.30,5432,TCP,EG,,,35563,167275,normal
+2026-12-10T19:16:48Z,network,connection,allowed,svc-app,app-01,10.20.2.20,50425,10.20.2.30,5432,TCP,EG,,,31284,139751,normal
+2026-12-10T19:19:46Z,network,connection,allowed,,web-01,198.51.100.178,61858,10.20.1.10,443,TCP,US,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,2257,19507,normal
+2026-12-10T19:25:19Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,55110,10.20.4.10,8443,TCP,EG,,,7785,18413,normal
+2026-12-10T19:34:47Z,dns,dns_query,allowed,youssef.adel,ws-104,10.20.5.104,51931,10.20.3.53,53,UDP,EG,time.example.net,,74,240,normal
+2026-12-10T20:03:19Z,network,connection,allowed,svc-app,app-01,10.20.2.20,58230,10.20.2.30,5432,TCP,EG,,,19071,20098,normal
+2026-12-10T20:21:34Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,54968,10.20.2.20,443,TCP,EG,,,5411,57324,normal
+2026-12-10T20:25:09Z,network,connection,allowed,svc-app,app-01,10.20.2.20,61055,10.20.2.30,5432,TCP,EG,,,6409,58536,normal
+2026-12-10T20:30:15Z,network,connection,allowed,mona.salah,ws-103,10.20.5.103,52964,10.20.1.10,443,TCP,EG,,,3387,28810,normal
+2026-12-10T20:31:15Z,network,connection,allowed,,web-01,198.51.100.180,52526,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,2739,52484,normal
+2026-12-10T20:34:17Z,network,connection,allowed,,web-01,203.0.113.187,63250,10.20.1.10,443,TCP,FR,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,825,73331,normal
+2026-12-10T20:40:55Z,auth,login,success,hany.mostafa,dc-01,10.20.5.107,50111,10.20.3.5,389,TCP,EG,,,293,215,normal
+2026-12-10T21:11:14Z,network,connection,allowed,,web-01,198.51.100.179,51870,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,1274,31610,normal
+2026-12-10T21:34:57Z,network,connection,allowed,,web-01,198.51.100.107,54057,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1751,78011,normal
+2026-12-10T21:38:49Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,53304,10.20.1.10,993,TCP,EG,,,4470,30528,normal
+2026-12-10T21:39:53Z,dns,dns_query,allowed,mona.salah,ws-103,10.20.5.103,55828,10.20.3.53,53,UDP,EG,cdn.example.test,,73,199,normal
+2026-12-10T21:54:20Z,network,connection,allowed,svc-app,app-01,10.20.2.20,52676,10.20.2.30,5432,TCP,EG,,,19320,42399,normal
+2026-12-10T22:08:28Z,network,connection,allowed,,web-01,198.51.100.113,64409,10.20.1.10,443,TCP,US,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2731,62484,normal
+2026-12-10T22:21:54Z,dns,dns_query,allowed,youssef.adel,ws-104,10.20.5.104,49743,10.20.3.53,53,UDP,EG,mail.example.test,,112,232,normal
+2026-12-10T22:23:31Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,58906,10.20.4.10,443,TCP,EG,,,5034,44997,normal
+2026-12-10T22:31:01Z,network,connection,allowed,,web-01,203.0.113.107,53531,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,735,34891,normal
+2026-12-10T22:46:17Z,network,connection,allowed,svc-app,app-01,10.20.2.20,56821,10.20.2.30,5432,TCP,EG,,,12290,193744,normal
+2026-12-10T22:50:59Z,dns,dns_query,allowed,sara.nabil,ws-108,10.20.5.108,65302,10.20.3.53,53,UDP,EG,docs.example.org,,70,269,normal
+2026-12-10T23:04:36Z,network,connection,allowed,svc-app,app-01,10.20.2.20,50635,10.20.2.30,5432,TCP,EG,,,34722,162962,normal
+2026-12-10T23:06:08Z,dns,dns_query,allowed,mona.salah,ws-103,10.20.5.103,56939,10.20.3.53,53,UDP,EG,mail.example.test,,102,221,normal
+2026-12-10T23:42:10Z,network,connection,allowed,,web-01,198.51.100.107,56559,10.20.1.10,443,TCP,NL,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,1178,68983,normal
+2026-12-10T23:46:02Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,49657,10.20.1.10,443,TCP,EG,,,2511,7868,normal
+2026-12-10T23:50:22Z,network,connection,allowed,,web-01,203.0.113.127,54369,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,1090,2009,normal
+2026-12-10T23:54:21Z,network,data_transfer,allowed,alice.hassan,ws-101,10.20.5.101,61620,10.20.1.11,443,TCP,EG,,,30434415,69413,normal
+2026-12-11T00:10:28Z,network,connection,allowed,,web-01,198.51.100.155,57212,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2241,50874,normal
+2026-12-11T00:15:02Z,network,connection,allowed,svc-app,app-01,10.20.2.20,59659,10.20.2.30,5432,TCP,EG,,,17896,57332,normal
+2026-12-11T00:18:25Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,55013,10.20.1.10,993,TCP,EG,,,1162,7197,normal
+2026-12-11T00:18:29Z,network,connection,allowed,,web-01,198.51.100.147,54856,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,853,57232,normal
+2026-12-11T00:21:16Z,dns,dns_query,allowed,nour.ibrahim,ws-106,10.20.5.106,58583,10.20.3.53,53,UDP,EG,docs.example.org,,101,83,normal
+2026-12-11T00:58:44Z,dns,dns_query,allowed,omar.farouk,ws-102,10.20.5.102,57932,10.20.3.53,53,UDP,EG,cdn.example.test,,84,125,normal
+2026-12-11T01:06:00Z,network,connection,allowed,svc-app,app-01,10.20.2.20,62764,10.20.2.30,5432,TCP,EG,,,18807,174981,normal
+2026-12-11T01:08:39Z,network,connection,allowed,hany.mostafa,ws-107,10.20.5.107,49339,10.20.4.10,8443,TCP,EG,,,4347,11867,normal
+2026-12-11T01:18:27Z,network,connection,allowed,,web-01,203.0.113.176,52366,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,1351,13753,normal
+2026-12-11T01:42:00Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,56797,10.20.1.10,21,TCP,CN,,,,,suspicious
+2026-12-11T01:42:06Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,60389,10.20.1.10,22,TCP,CN,,,,,suspicious
+2026-12-11T01:42:12Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,49171,10.20.1.10,23,TCP,CN,,,,,suspicious
+2026-12-11T01:42:18Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,56968,10.20.1.10,25,TCP,CN,,,,,suspicious
+2026-12-11T01:42:24Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,52710,10.20.1.10,53,TCP,CN,,,,,suspicious
+2026-12-11T01:42:30Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,51451,10.20.1.10,69,TCP,CN,,,,,suspicious
+2026-12-11T01:42:36Z,firewall,connection,allowed,,fw-edge-01,203.0.113.45,59757,10.20.1.10,80,TCP,CN,,,,,suspicious
+2026-12-11T01:42:42Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,63269,10.20.1.10,110,TCP,CN,,,,,suspicious
+2026-12-11T01:42:48Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,53622,10.20.1.10,111,TCP,CN,,,,,suspicious
+2026-12-11T01:42:54Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,57331,10.20.1.10,135,TCP,CN,,,,,suspicious
+2026-12-11T01:43:00Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,52134,10.20.1.10,139,TCP,CN,,,,,suspicious
+2026-12-11T01:43:06Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,65356,10.20.1.10,143,TCP,CN,,,,,suspicious
+2026-12-11T01:43:12Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,50568,10.20.1.10,161,TCP,CN,,,,,suspicious
+2026-12-11T01:43:18Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,49742,10.20.1.10,389,TCP,CN,,,,,suspicious
+2026-12-11T01:43:24Z,firewall,connection,allowed,,fw-edge-01,203.0.113.45,56186,10.20.1.10,443,TCP,CN,,,,,suspicious
+2026-12-11T01:43:30Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,57449,10.20.1.10,445,TCP,CN,,,,,suspicious
+2026-12-11T01:43:36Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,54123,10.20.1.10,512,TCP,CN,,,,,suspicious
+2026-12-11T01:43:42Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,55945,10.20.1.10,513,TCP,CN,,,,,suspicious
+2026-12-11T01:43:48Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,51722,10.20.1.10,514,TCP,CN,,,,,suspicious
+2026-12-11T01:43:54Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,61203,10.20.1.10,993,TCP,CN,,,,,suspicious
+2026-12-11T01:44:00Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,50693,10.20.1.10,995,TCP,CN,,,,,suspicious
+2026-12-11T01:44:06Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,62932,10.20.1.10,1433,TCP,CN,,,,,suspicious
+2026-12-11T01:44:12Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,49573,10.20.1.10,1521,TCP,CN,,,,,suspicious
+2026-12-11T01:44:18Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,56173,10.20.1.10,3306,TCP,CN,,,,,suspicious
+2026-12-11T01:44:24Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,62156,10.20.1.10,3389,TCP,CN,,,,,suspicious
+2026-12-11T01:44:30Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,54949,10.20.1.10,5432,TCP,CN,,,,,suspicious
+2026-12-11T01:44:36Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,53009,10.20.1.10,5900,TCP,CN,,,,,suspicious
+2026-12-11T01:44:42Z,firewall,connection,blocked,,fw-edge-01,203.0.113.45,63194,10.20.1.10,8080,TCP,CN,,,,,suspicious
+2026-12-11T02:00:00Z,network,data_transfer,allowed,svc-backup,backup-01,10.20.2.40,59919,10.20.9.9,873,TCP,EG,,,820000000,40000,normal
+2026-12-11T02:07:12Z,network,connection,allowed,,web-01,203.0.113.139,64510,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,1448,20685,normal
+2026-12-11T02:30:55Z,auth,login,success,youssef.adel,dc-01,10.20.5.104,56722,10.20.3.5,389,TCP,EG,,,155,166,normal
+2026-12-11T02:33:32Z,auth,login,success,sara.nabil,dc-01,10.20.5.108,54086,10.20.3.5,389,TCP,EG,,,162,198,normal
+2026-12-11T02:35:36Z,auth,login,success,sara.nabil,dc-01,10.20.5.108,53447,10.20.3.5,389,TCP,EG,,,221,276,normal
+2026-12-11T02:36:48Z,network,connection,allowed,,web-01,203.0.113.197,55653,10.20.1.10,443,TCP,US,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,2611,37637,normal
+2026-12-11T02:51:35Z,network,connection,allowed,svc-app,app-01,10.20.2.20,52933,10.20.2.30,5432,TCP,EG,,,36872,121585,normal
+2026-12-11T02:55:00Z,auth,login,failed,svc-backup,bastion-01,203.0.113.77,54333,192.0.2.11,22,TCP,BR,,,180,100,suspicious
+2026-12-11T02:55:48Z,auth,login,failed,svc-backup,bastion-01,203.0.113.77,59508,192.0.2.11,22,TCP,BR,,,180,100,suspicious
+2026-12-11T02:56:36Z,auth,login,failed,svc-backup,bastion-01,203.0.113.77,59296,192.0.2.11,22,TCP,BR,,,180,100,suspicious
+2026-12-11T02:57:24Z,auth,login,failed,svc-backup,bastion-01,203.0.113.77,63903,192.0.2.11,22,TCP,BR,,,180,100,suspicious
+2026-12-11T02:58:12Z,auth,login,failed,svc-backup,bastion-01,203.0.113.77,51496,192.0.2.11,22,TCP,BR,,,180,100,suspicious
+2026-12-11T02:59:00Z,auth,login,failed,svc-backup,bastion-01,203.0.113.77,54000,192.0.2.11,22,TCP,BR,,,180,100,suspicious
+2026-12-11T03:08:51Z,network,connection,allowed,,web-01,203.0.113.185,54556,10.20.1.10,443,TCP,NL,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,1812,15287,normal
+2026-12-11T03:15:00Z,network,data_transfer,allowed,svc-app,db-01,10.20.2.30,52742,192.0.2.50,443,TCP,EG,,,1850000000,20000,suspicious
+2026-12-11T03:21:22Z,network,data_transfer,allowed,alice.hassan,ws-101,10.20.5.101,62244,10.20.1.11,443,TCP,EG,,,31884301,73645,normal
+2026-12-11T03:34:44Z,network,connection,allowed,,web-01,198.51.100.172,63732,10.20.1.10,443,TCP,SE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,2609,28280,normal
+2026-12-11T03:45:34Z,network,connection,allowed,svc-app,app-01,10.20.2.20,52401,10.20.2.30,5432,TCP,EG,,,29340,120476,normal
+2026-12-11T04:05:00Z,auth,login,failed,karim.fathy,dc-01,10.20.5.105,52436,10.20.3.5,389,TCP,EG,,,140,90,normal
+2026-12-11T04:09:55Z,auth,login,success,mona.salah,dc-01,10.20.5.103,51301,10.20.3.5,389,TCP,EG,,,283,285,normal
+2026-12-11T04:24:51Z,network,connection,allowed,svc-app,app-01,10.20.2.20,53189,10.20.2.30,5432,TCP,EG,,,16701,85101,normal
+2026-12-11T04:36:11Z,network,connection,allowed,,web-01,203.0.113.188,65398,10.20.1.10,443,TCP,FR,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,489,24607,normal
+2026-12-11T04:38:20Z,network,data_transfer,allowed,omar.farouk,ws-102,10.20.5.102,49309,10.20.1.11,443,TCP,EG,,,32651096,82716,normal
+2026-12-11T04:59:05Z,network,connection,allowed,,web-01,198.51.100.183,62979,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1171,74262,normal
+2026-12-11T05:06:31Z,auth,login,success,hany.mostafa,dc-01,10.20.5.107,61906,10.20.3.5,389,TCP,EG,,,246,169,normal
+2026-12-11T05:10:00Z,network,connection,allowed,,web-01,203.0.113.99,60171,10.20.1.10,443,TCP,NL,,sqlmap/1.7.2#stable (https://sqlmap.org),1500,800,suspicious
+2026-12-11T05:12:38Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,51399,10.20.1.10,993,TCP,EG,,,6557,22654,normal
+2026-12-11T05:14:00Z,network,connection,blocked,,web-01,203.0.113.99,63959,10.20.1.10,443,TCP,NL,,sqlmap/1.7.2#stable (https://sqlmap.org),1500,800,suspicious
+2026-12-11T05:18:00Z,network,connection,blocked,,web-01,203.0.113.99,57988,10.20.1.10,443,TCP,NL,,sqlmap/1.7.2#stable (https://sqlmap.org),1500,800,suspicious
+2026-12-11T05:22:00Z,network,connection,allowed,,web-01,203.0.113.99,59113,10.20.1.10,443,TCP,NL,,sqlmap/1.7.2#stable (https://sqlmap.org),1500,800,suspicious
+2026-12-11T05:30:40Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,64732,10.20.1.10,993,TCP,EG,,,7798,9499,normal
+2026-12-11T05:40:59Z,network,connection,allowed,svc-app,app-01,10.20.2.20,57610,10.20.2.30,5432,TCP,EG,,,24485,159983,normal
+2026-12-11T05:41:09Z,network,connection,allowed,,web-01,203.0.113.122,51786,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1960,42396,normal
+2026-12-11T05:51:58Z,network,connection,allowed,svc-app,app-01,10.20.2.20,56401,10.20.2.30,5432,TCP,EG,,,26280,185708,normal
+2026-12-11T06:03:20Z,network,connection,allowed,,web-01,198.51.100.119,51956,10.20.1.10,443,TCP,FR,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,2998,59081,normal
+2026-12-11T06:08:36Z,network,connection,allowed,,web-01,203.0.113.112,64537,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,1203,53102,normal
+2026-12-11T06:14:23Z,network,connection,allowed,svc-app,app-01,10.20.2.20,57243,10.20.2.30,5432,TCP,EG,,,31319,89931,normal
+2026-12-11T06:20:00Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,63132,10.20.1.11,21,TCP,US,,,,,suspicious
+2026-12-11T06:20:15Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,50884,10.20.1.11,22,TCP,US,,,,,suspicious
+2026-12-11T06:20:16Z,network,connection,allowed,mona.salah,ws-103,10.20.5.103,56610,10.20.4.10,443,TCP,EG,,,4236,2181,normal
+2026-12-11T06:20:30Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,63321,10.20.1.11,23,TCP,US,,,,,suspicious
+2026-12-11T06:20:45Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,56366,10.20.1.11,25,TCP,US,,,,,suspicious
+2026-12-11T06:21:00Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,55335,10.20.1.11,80,TCP,US,,,,,suspicious
+2026-12-11T06:21:15Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,57251,10.20.1.11,110,TCP,US,,,,,suspicious
+2026-12-11T06:21:30Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,60872,10.20.1.11,143,TCP,US,,,,,suspicious
+2026-12-11T06:21:45Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,55266,10.20.1.11,443,TCP,US,,,,,suspicious
+2026-12-11T06:22:00Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,63559,10.20.1.11,445,TCP,US,,,,,suspicious
+2026-12-11T06:22:15Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,61502,10.20.1.11,3306,TCP,US,,,,,suspicious
+2026-12-11T06:22:30Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,49171,10.20.1.11,3389,TCP,US,,,,,suspicious
+2026-12-11T06:22:45Z,firewall,connection,blocked,,fw-edge-01,198.51.100.77,61723,10.20.1.11,8080,TCP,US,,,,,suspicious
+2026-12-11T06:23:43Z,network,connection,allowed,svc-app,app-01,10.20.2.20,65100,10.20.2.30,5432,TCP,EG,,,31546,174361,normal
+2026-12-11T07:00:48Z,auth,login,success,sara.nabil,dc-01,10.20.5.108,60836,10.20.3.5,389,TCP,EG,,,297,248,normal
+2026-12-11T07:01:35Z,dns,dns_query,allowed,nour.ibrahim,ws-106,10.20.5.106,58313,10.20.3.53,53,UDP,EG,portal.example.test,,101,259,normal
+2026-12-11T07:04:49Z,network,connection,allowed,,web-01,198.51.100.111,50464,10.20.1.10,443,TCP,FR,,Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0,1793,5997,normal
+2026-12-11T07:04:58Z,auth,login,success,omar.farouk,dc-01,10.20.5.102,50785,10.20.3.5,389,TCP,EG,,,289,280,normal
+2026-12-11T07:05:27Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,49984,10.20.4.10,443,TCP,EG,,,786,19208,normal
+2026-12-11T07:06:26Z,network,connection,allowed,,web-01,203.0.113.130,57662,10.20.1.10,443,TCP,DE,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1192,83716,normal
+2026-12-11T07:08:23Z,auth,login,success,nour.ibrahim,dc-01,10.20.5.106,54200,10.20.3.5,389,TCP,EG,,,119,170,normal
+2026-12-11T07:09:58Z,network,connection,allowed,karim.fathy,ws-105,10.20.5.105,63133,10.20.4.10,993,TCP,EG,,,7712,5289,normal
+2026-12-11T07:11:06Z,network,connection,allowed,nour.ibrahim,ws-106,10.20.5.106,55303,10.20.1.10,993,TCP,EG,,,5656,46035,normal
+2026-12-11T07:11:47Z,network,connection,allowed,youssef.adel,ws-104,10.20.5.104,53862,10.20.2.20,993,TCP,EG,,,5697,55293,normal
+2026-12-11T07:13:20Z,network,connection,allowed,mona.salah,ws-103,10.20.5.103,54032,10.20.4.10,8443,TCP,EG,,,6164,33792,normal
+2026-12-11T07:22:15Z,network,data_transfer,allowed,omar.farouk,ws-102,10.20.5.102,56502,10.20.1.11,443,TCP,EG,,,40236053,87901,normal
+2026-12-11T07:24:51Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,53006,10.20.2.20,443,TCP,EG,,,1804,54056,normal
+2026-12-11T07:26:06Z,dns,dns_query,allowed,hany.mostafa,ws-107,10.20.5.107,55412,10.20.3.53,53,UDP,EG,portal.example.test,,74,260,normal
+2026-12-11T07:35:37Z,dns,dns_query,allowed,nour.ibrahim,ws-106,10.20.5.106,56897,10.20.3.53,53,UDP,EG,intranet.example.test,,100,197,normal
+2026-12-11T07:37:31Z,network,connection,allowed,,web-01,203.0.113.159,60566,10.20.1.10,443,TCP,NL,,Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0,1796,89573,normal
+2026-12-11T07:38:20Z,network,connection,allowed,hany.mostafa,ws-107,10.20.5.107,62072,10.20.2.20,993,TCP,EG,,,4782,46193,normal
+2026-12-11T07:43:50Z,network,connection,allowed,omar.farouk,ws-102,10.20.5.102,58837,10.20.1.10,443,TCP,EG,,,2049,52568,normal
+2026-12-11T07:45:10Z,network,data_transfer,allowed,nour.ibrahim,ws-106,10.20.5.106,51778,10.20.1.11,443,TCP,EG,,,19584498,20105,normal
+2026-12-11T07:46:19Z,network,connection,allowed,sara.nabil,ws-108,10.20.5.108,52790,10.20.4.10,993,TCP,EG,,,8435,6586,normal
+2026-12-11T07:47:52Z,network,data_transfer,allowed,omar.farouk,ws-102,10.20.5.102,60339,10.20.1.11,443,TCP,EG,,,41586057,49056,normal
+2026-12-11T07:56:21Z,network,connection,allowed,svc-app,app-01,10.20.2.20,55516,10.20.2.30,5432,TCP,EG,,,33526,132598,normal
+2026-12-11T07:56:59Z,network,connection,allowed,,web-01,203.0.113.188,61920,10.20.1.10,443,TCP,GB,,Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17.2,2856,41324,normal
+2026-12-11T07:58:01Z,dns,dns_query,allowed,nour.ibrahim,ws-106,10.20.5.106,59873,10.20.3.53,53,UDP,EG,portal.example.test,,87,108,normal

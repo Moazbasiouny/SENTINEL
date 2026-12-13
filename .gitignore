@@ -1,9 +1,33 @@
+# Virtual environments
 .venv/
 venv/
+env/
+
+# Python caches
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Coverage reports
+.coverage
+.coverage.*
+htmlcov/
+
+# Local database and runtime files (never commit real or demo data)
 instance/
 *.sqlite
+*.sqlite3
 *.db
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.log
+
+# Secrets and local settings
 .env
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

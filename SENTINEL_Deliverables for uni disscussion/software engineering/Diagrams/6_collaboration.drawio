@@ -1,0 +1,113 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="41ccrDxFQfgoqb2N5Qoo">
+    <mxGraphModel dx="933" dy="553" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="3H-65tx0zms-N3BmzTjM-1" parent="1" style="html=1;whiteSpace=wrap;" value="&lt;code&gt;D:SQLite Database&lt;/code&gt;" vertex="1">
+          <mxGeometry height="50" width="110" x="414" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-2" parent="1" style="html=1;whiteSpace=wrap;" value="&lt;code&gt;E:Event Repository&lt;/code&gt;" vertex="1">
+          <mxGeometry height="50" width="110" x="50" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-3" parent="1" style="html=1;whiteSpace=wrap;" value="&lt;code&gt;S:Log Import Service&lt;/code&gt;" vertex="1">
+          <mxGeometry height="70" width="120" x="400" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-4" parent="1" style="html=1;whiteSpace=wrap;" value="&lt;code&gt;C:Log Import Controller&lt;/code&gt;" vertex="1">
+          <mxGeometry height="50" width="135" x="30" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-5" parent="1" style="html=1;whiteSpace=wrap;" value="&lt;code&gt;W:Web Interface&lt;/code&gt;" vertex="1">
+          <mxGeometry height="50" width="110" x="360" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-6" parent="1" style="html=1;whiteSpace=wrap;" value="&lt;code&gt;S:Security Analyst&lt;/code&gt;" vertex="1">
+          <mxGeometry height="50" width="145" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-7" edge="1" parent="1" source="3H-65tx0zms-N3BmzTjM-2" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.75;entryDx=0;entryDy=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" target="3H-65tx0zms-N3BmzTjM-3" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="250" y="290" as="sourcePoint" />
+            <mxPoint x="300" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-15" connectable="0" parent="3H-65tx0zms-N3BmzTjM-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;rotation=-15;" value="&lt;code&gt;4: saveEvents(events)&lt;/code&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0193" y="1" as="geometry">
+            <mxPoint x="-19" y="-25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-8" edge="1" parent="1" source="3H-65tx0zms-N3BmzTjM-4" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.026;entryY=0.614;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="3H-65tx0zms-N3BmzTjM-3" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="250" y="290" as="sourcePoint" />
+            <mxPoint x="300" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-14" connectable="0" parent="3H-65tx0zms-N3BmzTjM-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;rotation=10;" value="&lt;code&gt;3: validateAndNormalize(file)&lt;/code&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0024" y="2" as="geometry">
+            <mxPoint x="9" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-9" edge="1" parent="1" source="3H-65tx0zms-N3BmzTjM-4" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=1;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="3H-65tx0zms-N3BmzTjM-5" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="250" y="290" as="sourcePoint" />
+            <mxPoint x="300" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-13" connectable="0" parent="3H-65tx0zms-N3BmzTjM-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;rotation=-30;" value="&lt;code&gt;2: uploadCSV(file)&lt;/code&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0035" y="-2" as="geometry">
+            <mxPoint x="-31" y="-19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-10" edge="1" parent="1" source="3H-65tx0zms-N3BmzTjM-6" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;strokeColor=default;" target="3H-65tx0zms-N3BmzTjM-5" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="250" y="290" as="sourcePoint" />
+            <mxPoint x="300" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-12" connectable="0" parent="3H-65tx0zms-N3BmzTjM-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;code&gt;1: Select Import CSV&lt;/code&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0222" as="geometry">
+            <mxPoint x="-1" y="-25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-11" edge="1" parent="1" source="3H-65tx0zms-N3BmzTjM-2" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="3H-65tx0zms-N3BmzTjM-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="250" y="290" as="sourcePoint" />
+            <mxPoint x="300" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-16" connectable="0" parent="3H-65tx0zms-N3BmzTjM-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;rotation=15;" value="&lt;code&gt;5: insertEvents(events)&lt;/code&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1514" y="3" as="geometry">
+            <mxPoint x="12" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-17" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="50" as="sourcePoint" />
+            <mxPoint x="280" y="50" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-18" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="280" y="130" as="sourcePoint" />
+            <mxPoint x="240" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-19" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="250" y="230" as="sourcePoint" />
+            <mxPoint x="300" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-20" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="257" y="380" as="sourcePoint" />
+            <mxPoint x="317" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3H-65tx0zms-N3BmzTjM-21" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="290" y="290" as="sourcePoint" />
+            <mxPoint x="240" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

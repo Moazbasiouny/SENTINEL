@@ -1,0 +1,130 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="SSUJtTweSOcRNF-gzWrw">
+    <mxGraphModel dx="933" dy="553" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="TFEDcp-lliTFrHnPX79d-1" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="&lt;code&gt;Security Analyst&lt;/code&gt;" vertex="1">
+          <mxGeometry height="300" width="100" x="30" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-2" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="&lt;code&gt;Web Interface&lt;/code&gt;" vertex="1">
+          <mxGeometry height="300" width="100" x="180" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-20" parent="TFEDcp-lliTFrHnPX79d-2" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="80" width="10" x="45" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="&lt;code&gt;Event Repository&lt;/code&gt;" vertex="1">
+          <mxGeometry height="300" width="100" x="680" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-31" parent="TFEDcp-lliTFrHnPX79d-3" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="80" width="10" x="45" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="&lt;code&gt;Log Import Service&lt;/code&gt;" vertex="1">
+          <mxGeometry height="300" width="100" x="530" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-28" parent="TFEDcp-lliTFrHnPX79d-4" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="80" width="10" x="45" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-5" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="&lt;code&gt;Log Import Controller&lt;/code&gt;" vertex="1">
+          <mxGeometry height="300" width="100" x="314" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-25" parent="TFEDcp-lliTFrHnPX79d-5" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="80" width="10" x="45" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-6" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="&lt;code&gt;SQLite Database&lt;/code&gt;" vertex="1">
+          <mxGeometry height="300" width="100" x="840" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-34" parent="TFEDcp-lliTFrHnPX79d-6" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="80" width="10" x="45" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-21" edge="1" parent="1" source="TFEDcp-lliTFrHnPX79d-1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="TFEDcp-lliTFrHnPX79d-20" value="&lt;span style=&quot;font-family: monospace;&quot;&gt;Select Import CSV&lt;/span&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="165" y="184.9999999999999" />
+            </Array>
+            <mxPoint x="110" y="265" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-22" edge="1" parent="1" source="TFEDcp-lliTFrHnPX79d-20" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=-5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="TFEDcp-lliTFrHnPX79d-1" value="&lt;code&gt;Import Successful&lt;/code&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="165" y="255.00000000000034" />
+            </Array>
+            <mxPoint x="110" y="335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-26" edge="1" parent="1" source="TFEDcp-lliTFrHnPX79d-20" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="TFEDcp-lliTFrHnPX79d-25" value="&lt;span style=&quot;font-family: monospace;&quot;&gt;uploadCSV(file)&lt;/span&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="315" y="185.0000000000008" />
+            </Array>
+            <mxPoint x="280" y="185" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-27" edge="1" parent="1" source="TFEDcp-lliTFrHnPX79d-25" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=-5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="TFEDcp-lliTFrHnPX79d-20" value="&lt;code&gt;displayImportStatus&lt;/code&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="315" y="254.9999999999992" />
+            </Array>
+            <mxPoint x="280" y="255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-29" edge="1" parent="1" source="TFEDcp-lliTFrHnPX79d-25" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0;exitDx=0;exitDy=5;exitPerimeter=0;" target="TFEDcp-lliTFrHnPX79d-28" value="&lt;span style=&quot;font-family: monospace;&quot;&gt;validateAndNormalize(file)&lt;/span&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="185.0000000000008" />
+            </Array>
+            <mxPoint x="510" y="185" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-30" edge="1" parent="1" source="TFEDcp-lliTFrHnPX79d-28" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=-5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="TFEDcp-lliTFrHnPX79d-25" value="&lt;code&gt;importResult&lt;/code&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="545" y="254.9999999999992" />
+            </Array>
+            <mxPoint x="510" y="255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-32" edge="1" parent="1" source="TFEDcp-lliTFrHnPX79d-28" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="TFEDcp-lliTFrHnPX79d-31" value="&lt;code&gt;saveEvents(events)&lt;/code&gt;">
+          <mxGeometry relative="1" x="0.1111" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="685.0000000000002" y="185.0000000000008" />
+            </Array>
+            <mxPoint x="650" y="185" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-33" edge="1" parent="1" source="TFEDcp-lliTFrHnPX79d-31" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=-5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="TFEDcp-lliTFrHnPX79d-28" value="&lt;code&gt;savedEvents&lt;/code&gt;">
+          <mxGeometry relative="1" x="-0.1111" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="685.0000000000002" y="254.9999999999992" />
+            </Array>
+            <mxPoint x="650" y="255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-35" edge="1" parent="1" source="TFEDcp-lliTFrHnPX79d-31" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="TFEDcp-lliTFrHnPX79d-34" value="&lt;code&gt;insertEvents(events)&lt;/code&gt;">
+          <mxGeometry relative="1" x="0.125" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="855" y="185.0000000000008" />
+            </Array>
+            <mxPoint x="820" y="185" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TFEDcp-lliTFrHnPX79d-36" edge="1" parent="1" source="TFEDcp-lliTFrHnPX79d-34" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=-5;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="TFEDcp-lliTFrHnPX79d-31" value="&lt;code&gt;saveConfirmation&lt;/code&gt;">
+          <mxGeometry relative="1" x="-0.25" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="855" y="254.9999999999992" />
+            </Array>
+            <mxPoint x="820" y="255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{#
+  Incident detail. Alerts, events, notes and history are all read from the
+  database. Notes written by the app (status changes, assignments, linking)
+  are labelled by their stored note_type. Untrusted text is escaped by Jinja.
+#}
+
+{% block title %}{% if incident %}{{ incident.display_id }}{% else %}Incident{% endif %}{% endblock %}
+
+{% block crumbs %}
+  <li>Respond</li>
+  <li><a href="{{ url_for('incidents.incidents_page') }}">Incidents</a></li>
+  <li aria-current="page">{% if incident %}{{ incident.display_id }}{% else %}Not found{% endif %}</li>
+{% endblock %}
+
+{% macro sev_badge(sev) -%}
+  <span class="sev is-{{ sev }}">{{ sev|capitalize }}</span>
+{%- endmacro %}
+
+{% macro stamp(value) -%}
+  {%- if value %}{{ value[:10] }} {{ value[11:19] }} UTC{% else %}—{% endif -%}
+{%- endmacro %}
+
+{% macro form_error(name) -%}
+  {%- if error and form and form.form == name %}
+  <p class="flash is-error form-error" role="alert">{{ error }}
+    {% if existing_incident %}<a href="{{ url_for('incidents.incident_detail', incident_id=existing_incident) }}">Open that incident</a>{% endif %}
+  </p>
+  {%- endif %}
+{%- endmacro %}
+
+{% block content %}
+
+<p class="back-link"><a href="{{ url_for('incidents.incidents_page') }}">‹ Back to incidents</a></p>
+
+{% if load_error %}
+
+<p class="flash is-error" role="alert">{{ load_error }}</p>
+
+{% elif not incident %}
+
+<section class="panel">
+  <div class="empty-block">
+    <p class="empty-title">Incident not found</p>
+    <p class="empty-text">No incident has ID {{ missing_id }}.</p>
+    <a class="btn" href="{{ url_for('incidents.incidents_page') }}">Back to incidents</a>
+  </div>
+</section>
+
+{% else %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <p class="flash is-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<header class="page-head">
+  <div>
+    <h1>{{ incident.title }}</h1>
+    <p class="page-lead"><span class="mono">{{ incident.display_id }}</span> · {{ sev_badge(incident.severity) }}</p>
+  </div>
+  <p><span class="status-chip inc-status is-{{ incident.status_key }}" id="incident-status">{{ incident.status_label }}</span></p>
+</header>
+
+<div class="event-grid">
+
+  <section class="panel" aria-labelledby="inc-facts">
+    <div class="panel-head"><h2 class="panel-title" id="inc-facts">Overview</h2></div>
+    <dl class="kv event-kv">
+      <dt>Status</dt><dd>{{ incident.status_label }}</dd>
+      <dt>Severity</dt><dd>{{ incident.severity|capitalize }}</dd>
+      <dt>Assignee</dt><dd>{% if incident.assigned_to %}{{ incident.assigned_to }}{% else %}<span class="muted">Unassigned</span>{% endif %}</dd>
+      <dt>Risk score</dt><dd class="mono">{{ incident.risk if incident.risk is not none else '—' }}</dd>
+      <dt>Linked alerts</dt><dd class="mono">{{ incident.alert_count }}</dd>
+      <dt>Created</dt><dd class="mono">{{ stamp(incident.created_at) }}</dd>
+      <dt>Updated</dt><dd class="mono">{{ stamp(incident.updated_at) }}</dd>
+      {% if incident.is_resolved %}
+      <dt>Resolution</dt><dd>{{ incident.resolution_label }}</dd>
+      <dt>Resolved</dt><dd class="mono">{{ stamp(incident.closed_at) }}</dd>
+      {% endif %}
+    </dl>
+    {% if incident.summary %}<p class="event-note">{{ incident.summary }}</p>{% endif %}
+  </section>
+
+  <section class="panel" aria-labelledby="inc-status-h">
+    <div class="panel-head"><h2 class="panel-title" id="inc-status-h">Change status</h2></div>
+    <form class="side-form" action="{{ url_for('incidents.update_status', incident_id=incident.id) }}" method="POST" novalidate>
+      {{ form_error('status') }}
+      <div class="field">
+        <label for="s-status">New status</label>
+        <select id="s-status" name="status" required>
+          {% for key, db_value, label in status_choices %}
+          <option value="{{ key }}"{% if (form.status if form.form == 'status' else incident.status_key) == key %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-res">Resolution (when resolving)</label>
+        <select id="s-res" name="resolution">
+          <option value="">Choose…</option>
+          {% for key, label in resolutions.items() %}
+          <option value="{{ key }}"{% if form.form == 'status' and form.resolution == key %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-comment">Comment (optional)</label>
+        <textarea id="s-comment" name="comment" rows="2" maxlength="3000">{{ form.comment if form.form == 'status' else '' }}</textarea>
+      </div>
+      <div class="field">
+        <label for="s-analyst">Your name</label>
+        <input id="s-analyst" name="analyst" type="text" maxlength="100" required value="{{ form.analyst if form.form == 'status' else analyst }}">
+      </div>
+      <button type="submit" class="btn">Update status</button>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="inc-assign-h">
+    <div class="panel-head"><h2 class="panel-title" id="inc-assign-h">Assignee</h2></div>
+    <form class="side-form" action="{{ url_for('incidents.assign', incident_id=incident.id) }}" method="POST" novalidate>
+      {{ form_error('assign') }}
+      <div class="field">
+        <label for="a-owner">Assign to (empty = unassign)</label>
+        <input id="a-owner" name="assigned_to" type="text" maxlength="100" value="{{ form.assigned_to if form.form == 'assign' else (incident.assigned_to or '') }}">
+      </div>
+      <div class="field">
+        <label for="a-analyst">Your name</label>
+        <input id="a-analyst" name="analyst" type="text" maxlength="100" required value="{{ form.analyst if form.form == 'assign' else analyst }}">
+      </div>
+      <button type="submit" class="btn">Save assignee</button>
+    </form>
+  </section>
+
+</div>
+
+<section class="panel" aria-labelledby="inc-alerts-h" id="alerts">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="inc-alerts-h">Linked alerts</h2>
+      <p class="panel-sub">{{ incident.alert_count }} alert{{ '' if incident.alert_count == 1 else 's' }} in this incident</p>
+    </div>
+  </div>
+  <div class="table-wrap" role="region" aria-labelledby="inc-alerts-h" tabindex="0">
+    <table class="alerts-table incidents-table">
+      <caption class="visually-hidden">Alerts linked to this incident.</caption>
+      <thead><tr>
+        <th scope="col">Alert</th><th scope="col">Detection</th><th scope="col">Severity</th><th scope="col">Risk</th>
+        <th scope="col">Source</th><th scope="col">Events</th><th scope="col">Alert status</th><th scope="col">Linked</th>
+      </tr></thead>
+      <tbody>
+        {% for a in incident.alerts %}
+        <tr>
+          <td class="mono nowrap">{{ a.display_id }}</td>
+          <td><span class="cell-primary">{{ a.rule_name or a.rule_id }}</span><span class="cell-note">{{ a.summary }}</span></td>
+          <td>{{ sev_badge(a.severity) }}</td>
+          <td class="mono">{{ a.risk_score }}</td>
+          <td class="mono">{{ a.src_ip or a.username or a.host or '—' }}</td>
+          <td class="mono">{{ a.event_count }}</td>
+          <td>{{ a.status|replace('_', ' ')|capitalize }}</td>
+          <td class="mono nowrap">{{ a.linked_at[:10] }} {{ a.linked_at[11:16] }}<span class="cell-note">by {{ a.linked_by }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if form and form.form == 'link' and error %}<div class="link-error">{{ form_error('link') }}</div>{% endif %}
+  {% if not incident.is_resolved %}
+  <form class="inline-fields" action="{{ url_for('incidents.link_alert', incident_id=incident.id) }}" method="POST" novalidate>
+    {% if link_choices %}
+    <div class="field field--grow">
+      <label for="l-alert">Link another alert</label>
+      <select id="l-alert" name="alert_id" required>
+        <option value="">Choose an alert…</option>
+        {% for a in link_choices %}
+        <option value="{{ a.id }}">{{ a.display_id }} · {{ a.severity|capitalize }} · {{ a.rule_name or 'Alert' }} · {{ a.src_ip or a.username or a.host or '—' }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="l-analyst">Your name</label>
+      <input id="l-analyst" name="analyst" type="text" maxlength="100" required value="{{ form.analyst if form.form == 'link' else analyst }}">
+    </div>
+    <div class="field field--actions"><button type="submit" class="btn">Link alert</button></div>
+    {% else %}
+    <p class="event-empty">Every alert is already part of an incident.</p>
+    {% endif %}
+  </form>
+  {% endif %}
+</section>
+
+<section class="panel" aria-labelledby="inc-events-h" id="events">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="inc-events-h">Related events</h2>
+      <p class="panel-sub">Events that triggered the linked alerts{% if incident.event_total > incident.events|length %} · latest {{ incident.events|length }} of {{ incident.event_total }}{% else %} · {{ incident.event_total }} total{% endif %}</p>
+    </div>
+  </div>
+  {% if incident.events %}
+  <div class="table-wrap" role="region" aria-labelledby="inc-events-h" tabindex="0">
+    <table class="alerts-table incidents-table">
+      <caption class="visually-hidden">Related security events.</caption>
+      <thead><tr><th scope="col">ID</th><th scope="col">Time (UTC)</th><th scope="col">Event type</th><th scope="col">Source IP</th><th scope="col">Destination IP</th><th scope="col">Host</th><th scope="col">Outcome</th></tr></thead>
+      <tbody>
+        {% for e in incident.events %}
+        <tr>
+          <td class="mono"><a href="{{ url_for('events.event_detail', event_id=e.id) }}" aria-label="Open event {{ e.id }}">{{ e.id }}</a></td>
+          <td class="mono nowrap">{{ e.event_time[:10] }} {{ e.event_time[11:19] }}</td>
+          <td><span class="mono">{{ e.event_type }}</span><span class="cell-note">{{ e.log_source }}</span></td>
+          <td class="mono">{{ e.src_ip or '—' }}</td>
+          <td class="mono">{{ e.dst_ip or '—' }}</td>
+          <td class="mono">{{ e.host or '—' }}</td>
+          <td><span class="outcome is-{{ e.outcome }}">{{ e.outcome|capitalize }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="event-empty">The linked alerts have no stored events.</p>
+  {% endif %}
+</section>
+
+<section class="panel" aria-labelledby="inc-timeline-h" id="timeline">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="inc-timeline-h">Notes and history</h2>
+      <p class="panel-sub">Newest first · UTC · notes cannot be edited</p>
+    </div>
+  </div>
+
+  <form class="note-form" action="{{ url_for('incidents.add_note', incident_id=incident.id) }}" method="POST" novalidate>
+    {{ form_error('note') }}
+    <div class="field field--wide">
+      <label for="note-body">Add an investigation note</label>
+      <textarea id="note-body" name="body" rows="3" maxlength="4000" required>{{ form.body if form.form == 'note' else '' }}</textarea>
+    </div>
+    <div class="field">
+      <label for="note-analyst">Your name</label>
+      <input id="note-analyst" name="analyst" type="text" maxlength="100" required value="{{ form.analyst if form.form == 'note' else analyst }}">
+    </div>
+    <div class="field field--actions"><button type="submit" class="btn">Add note</button></div>
+  </form>
+
+  {% if incident.notes %}
+  <ol class="notes">
+    {% for n in incident.notes %}
+    <li class="note is-{{ n.note_type }}">
+      <p class="note-head">
+        <span class="note-type">{{ n.note_type|replace('_', ' ') }}</span>
+        <span class="note-author">{{ n.author }}</span>
+        <time class="mono" datetime="{{ n.created_at }}">{{ n.created_at[:10] }} {{ n.created_at[11:19] }}</time>
+      </p>
+      <p class="note-body">{{ n.body }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="event-empty">No notes yet.</p>
+  {% endif %}
+</section>
+
+{% endif %}
+
+{% endblock %}

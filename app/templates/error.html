@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Something went wrong · SENTINEL</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .setup-wrap { max-width: 640px; margin: 8vh auto; padding: 0 16px; }
+    .setup-wrap .panel { padding: 24px; }
+    .setup-wrap h1 { font-size: 18px; margin-bottom: 8px; }
+    .setup-wrap p { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <main class="setup-wrap" id="main">
+    <section class="panel" aria-labelledby="error-title">
+      <h1 id="error-title">Something went wrong</h1>
+      <p>The request could not be completed. The problem has been written to the server log (the terminal window running SENTINEL, or the file set in <span class="mono">SENTINEL_LOG_FILE</span>). Nothing is shown here on purpose.</p>
+      <p>Your data was not changed by this page. Go back and try again; if it keeps happening, restart the application.</p>
+      <p><a class="btn" href="{{ url_for('main.dashboard') }}">Open Overview</a></p>
+    </section>
+  </main>
+</body>
+</html>

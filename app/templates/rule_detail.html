@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{#
+  Detection rule detail. Stored fields, stored parameters and alert statistics
+  come from the database. The matching logic itself lives in detection.py and
+  is not stored, so it is not shown here.
+#}
+
+{% block title %}{% if rule %}{{ rule.rule_id }}{% else %}Rule{% endif %}{% endblock %}
+
+{% block crumbs %}
+  <li>Configure</li>
+  <li><a href="{{ url_for('rules.rules_page', **filters.as_args()) }}">Detection rules</a></li>
+  <li aria-current="page">{% if rule %}{{ rule.rule_id }}{% else %}Not found{% endif %}</li>
+{% endblock %}
+
+{% macro sev_badge(sev) -%}
+  <span class="sev is-{{ sev }}">{{ sev|capitalize }}</span>
+{%- endmacro %}
+
+{% macro stamp(value) -%}
+  {%- if value %}{{ value[:10] }} {{ value[11:19] }} UTC{% else %}—{% endif -%}
+{%- endmacro %}
+
+{% block content %}
+
+<p class="back-link"><a href="{{ url_for('rules.rules_page', **filters.as_args()) }}">‹ Back to rules</a></p>
+
+{% if load_error %}
+
+<p class="flash is-error" role="alert">{{ load_error }}</p>
+
+{% elif not rule %}
+
+<section class="panel">
+  <div class="empty-block">
+    <p class="empty-title">Rule not found</p>
+    <p class="empty-text">No detection rule has the ID {{ missing_id }}.</p>
+    <a class="btn" href="{{ url_for('rules.rules_page') }}">Back to rules</a>
+  </div>
+</section>
+
+{% else %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <p class="flash is-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<header class="page-head">
+  <div>
+    <h1>{{ rule.name }}</h1>
+    <p class="page-lead"><span class="mono">{{ rule.rule_id }}</span> · {{ sev_badge(rule.severity) }}</p>
+  </div>
+  <div class="rule-head-actions">
+    <span class="status-chip rule-state is-{{ 'enabled' if rule.enabled else 'disabled' }}" id="rule-status">{{ 'Enabled' if rule.enabled else 'Disabled' }}</span>
+    <form class="inline-form" action="{{ url_for('rules.set_enabled', rule_id=rule.rule_id) }}" method="POST">
+      <input type="hidden" name="enabled" value="{{ 0 if rule.enabled else 1 }}">
+      <input type="hidden" name="next" value="detail">
+      {% for key, value in filters.as_args().items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+      <button type="submit" class="btn{% if rule.enabled %} btn--quiet{% endif %}">{{ 'Disable rule' if rule.enabled else 'Enable rule' }}</button>
+    </form>
+  </div>
+</header>
+
+<div class="event-grid">
+
+  <section class="panel" aria-labelledby="r-def">
+    <div class="panel-head"><h2 class="panel-title" id="r-def">Definition</h2></div>
+    <dl class="kv event-kv">
+      <dt>Rule ID</dt><dd class="mono">{{ rule.rule_id }}</dd>
+      <dt>Severity</dt><dd>{{ rule.severity|capitalize }}</dd>
+      <dt>Base risk score</dt><dd class="mono">{{ rule.base_score }}</dd>
+      <dt>Tactic</dt><dd>{{ rule.tactic_label or '—' }}</dd>
+      <dt>Technique</dt><dd class="mono">{{ rule.technique_id or '—' }}</dd>
+      <dt>Created</dt><dd class="mono">{{ stamp(rule.created_at) }}</dd>
+      <dt>Updated</dt><dd class="mono">{{ stamp(rule.updated_at) }}</dd>
+    </dl>
+    <p class="event-note">{{ rule.description }}</p>
+  </section>
+
+  <section class="panel" aria-labelledby="r-params">
+    <div class="panel-head"><h2 class="panel-title" id="r-params">Parameters</h2></div>
+    {% if rule.parameter_items %}
+    <dl class="kv event-kv">
+      {% for key, value in rule.parameter_items %}
+      <dt class="mono">{{ key }}</dt><dd class="mono">{{ value }}</dd>
+      {% endfor %}
+    </dl>
+    {% else %}
+    <p class="event-empty">This rule has no stored parameters.</p>
+    {% endif %}
+    <p class="event-note">Parameters are read-only here. The matching logic is part of the detection engine and is not stored in the database.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="r-stats">
+    <div class="panel-head"><h2 class="panel-title" id="r-stats">Alerts generated</h2></div>
+    <dl class="kv event-kv">
+      <dt>Total</dt><dd class="mono" data-stat="alerts">{{ rule.alert_count }}</dd>
+      <dt>New (unacknowledged)</dt><dd class="mono">{{ rule.new_alert_count }}</dd>
+      <dt>Last alert</dt><dd class="mono">{{ stamp(rule.last_alert_time) }}</dd>
+      {% for s, n in rule.by_severity.items() %}<dt>{{ s|capitalize }}</dt><dd class="mono">{{ n }}</dd>{% endfor %}
+    </dl>
+  </section>
+
+</div>
+
+<section class="panel" aria-labelledby="r-alerts" id="alerts">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="r-alerts">Recent alerts</h2>
+      <p class="panel-sub">{% if rule.alert_count > rule.recent_alerts|length %}Latest {{ rule.recent_alerts|length }} of {{ rule.alert_count }}{% else %}{{ rule.alert_count }} total{% endif %}</p>
+    </div>
+  </div>
+  {% if rule.recent_alerts %}
+  <div class="table-wrap" role="region" aria-labelledby="r-alerts" tabindex="0">
+    <table class="alerts-table rules-table">
+      <caption class="visually-hidden">Most recent alerts raised by this rule.</caption>
+      <thead><tr><th scope="col">Alert</th><th scope="col">Last seen (UTC)</th><th scope="col">Severity</th><th scope="col">Risk</th><th scope="col">Source</th><th scope="col">Events</th><th scope="col">Status</th><th scope="col">Incident</th></tr></thead>
+      <tbody>
+        {% for a in rule.recent_alerts %}
+        <tr>
+          <td class="mono nowrap">{{ a.display_id }}<span class="cell-note">{{ a.summary }}</span></td>
+          <td class="mono nowrap">{{ a.last_event_time[:10] }} {{ a.last_event_time[11:19] }}</td>
+          <td>{{ sev_badge(a.severity) }}</td>
+          <td class="mono">{{ a.risk_score }}</td>
+          <td class="mono">{{ a.src_ip or a.username or a.host or '—' }}</td>
+          <td class="mono">{{ a.event_count }}</td>
+          <td>{{ a.status|replace('_', ' ')|capitalize }}</td>
+          <td>{% if a.incident_id %}<a class="mono" href="{{ url_for('incidents.incident_detail', incident_id=a.incident_id) }}">#{{ a.incident_id }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="event-empty">This rule has not generated any alerts yet.</p>
+  {% endif %}
+</section>
+
+{% endif %}
+
+{% endblock %}

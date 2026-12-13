@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{#
+  Threat intelligence watchlist. Every value comes from threat_indicators and the
+  alerts / events that reference it (app/services/intel.py):
+    indicators / total / total_all / pages   current page, matches, unfiltered count
+    stats      watchlist totals       rule   the SNT-1004 row (None if missing)
+    filters    validated IndicatorFilters     load_error   message or None
+  Nothing on this page is demo data.
+#}
+
+{% block title %}Threat intelligence{% endblock %}
+
+{% block crumbs %}
+  <li>Respond</li>
+  <li aria-current="page">Threat intel</li>
+{% endblock %}
+
+{% macro status_chip(i) -%}
+  <span class="status-chip intel-state is-{{ i.status }}">{{ i.status_label }}</span>
+{%- endmacro %}
+
+{% macro conf_chip(c) -%}
+  <span class="conf is-{{ c }}">{{ c|capitalize }}</span>
+{%- endmacro %}
+
+{% macro stamp(value) -%}
+  {%- if value %}{{ value[:10] }} {{ value[11:16] }}{% else %}—{% endif -%}
+{%- endmacro %}
+
+{% macro toggle_form(i, back) -%}
+  <form class="inline-form" action="{{ url_for('intel.set_active', indicator_id=i.id) }}" method="POST">
+    <input type="hidden" name="active" value="{{ 0 if i.is_active else 1 }}">
+    <input type="hidden" name="next" value="{{ back }}">
+    {% for key, value in filters.as_args().items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    <button type="submit" class="btn{% if i.is_active %} btn--quiet{% endif %}"
+            aria-label="{{ 'Disable' if i.is_active else 'Activate' }} {{ i.value }}">{{ 'Disable' if i.is_active else 'Activate' }}</button>
+  </form>
+{%- endmacro %}
+
+{% macro pager(position) -%}
+  {%- if pages > 1 %}
+  <nav class="pager" aria-label="Indicator pages ({{ position }})">
+    {% if filters.page > 1 %}
+    <a class="btn" href="{{ url_for('intel.intel_page', **filters.as_args(page=filters.page - 1)) }}" rel="prev">‹ Previous</a>
+    {% endif %}
+    <span class="pager-status mono">Page {{ filters.page }} of {{ pages }}</span>
+    {% if filters.page < pages %}
+    <a class="btn" href="{{ url_for('intel.intel_page', **filters.as_args(page=filters.page + 1)) }}" rel="next">Next ›</a>
+    {% endif %}
+  </nav>
+  {%- endif %}
+{%- endmacro %}
+
+{% block content %}
+
+<header class="page-head">
+  <div>
+    <h1>Threat intelligence</h1>
+    <p class="page-lead">The indicator watchlist that detection rule SNT-1004 matches against stored events.</p>
+  </div>
+  <div class="rule-head-actions">
+    {% if not load_error %}
+    <p class="page-meta mono">{{ stats.active }} active · {{ stats.expired }} expired · {{ stats.disabled }} disabled</p>
+    {% endif %}
+    <a class="btn" href="{{ url_for('intel.intel_new') }}">Add indicator</a>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <p class="flash is-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+{% if load_error %}
+<p class="flash is-error" role="alert">{{ load_error }}</p>
+{% else %}
+
+{% for notice in filters.notices %}
+<p class="flash is-warning" role="status">{{ notice }}</p>
+{% endfor %}
+
+<section class="panel intel-how" aria-labelledby="how-title">
+  <div class="panel-head"><h2 class="panel-title" id="how-title">How indicators are used in detection</h2></div>
+  <div class="intel-how-body">
+    <p>Only one rule reads this watchlist:
+      {% if rule %}<strong>{{ rule.name }}</strong> (<span class="mono">{{ rule.rule_id }}</span>,
+      <span class="status-chip rule-state is-{{ 'enabled' if rule.enabled else 'disabled' }}">{{ 'Enabled' if rule.enabled else 'Disabled' }}</span>){% else %}<span class="mono">SNT-1004</span> (not found in the rule table){% endif %}.
+      On each detection run it loads the <em>active</em> indicators, skips any whose expiry has passed, and compares each stored event by exact equality:
+      an IP indicator against the event’s source or destination IP, a domain indicator against its domain, a user-agent indicator against its user agent.
+      Every match becomes one alert that points back to its indicator.</p>
+    <p class="muted">Disabled and expired indicators are ignored. Adding or changing an indicator affects alerts only after the next detection run; existing alerts are never changed.
+      {% if rule and not rule.enabled %}<strong>SNT-1004 is currently disabled</strong>, so no indicator will raise alerts until it is enabled on the <a href="{{ url_for('rules.rule_detail', rule_id=rule.rule_id) }}">Detection rules</a> page.{% endif %}</p>
+  </div>
+</section>
+
+{% if total_all == 0 %}
+
+<section class="panel" aria-labelledby="ind-title">
+  <div class="panel-head"><h2 class="panel-title" id="ind-title">Indicators</h2></div>
+  <div class="empty-block">
+    <p class="empty-title">The watchlist is empty</p>
+    <p class="empty-text">No threat indicators are stored, so SNT-1004 has nothing to match. Add one, or load the synthetic set with <span class="mono">flask --app app seed-db</span>.</p>
+    <a class="btn" href="{{ url_for('intel.intel_new') }}">Add indicator</a>
+  </div>
+</section>
+
+{% else %}
+
+<section class="panel" id="indicators" aria-labelledby="ind-title">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="ind-title">Indicators</h2>
+      <p class="panel-sub" aria-live="polite">
+        {% if total %}Showing {{ indicators|length }} of {{ total }}{% if filters.active_count %} matching ({{ total_all }} in total){% endif %}{% else %}No indicators match the current filters{% endif %}
+        · {{ stats.alerts }} alert{{ '' if stats.alerts == 1 else 's' }} raised from indicators
+      </p>
+    </div>
+  </div>
+
+  <form class="events-filters panel-toolbar" method="GET" action="{{ url_for('intel.intel_page') }}" role="search" aria-label="Filter indicators">
+    <div class="field field--search">
+      <label for="f-q">Search</label>
+      <input id="f-q" name="q" type="search" value="{{ filters.q }}" maxlength="100"
+             placeholder="Value, category, description, source, TI-0001" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="f-type">Type</label>
+      <select id="f-type" name="type">
+        <option value="">All</option>
+        {% for t in types %}<option value="{{ t }}"{% if filters.type == t %} selected{% endif %}>{{ type_labels[t] }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-status">Status</label>
+      <select id="f-status" name="status">
+        <option value="">All</option>
+        {% for s in statuses %}<option value="{{ s }}"{% if filters.status == s %} selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-conf">Confidence</label>
+      <select id="f-conf" name="confidence">
+        <option value="">All</option>
+        {% for c in confidences %}<option value="{{ c }}"{% if filters.confidence == c %} selected{% endif %}>{{ c|capitalize }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-cat">Category</label>
+      <select id="f-cat" name="category">
+        <option value="">All</option>
+        {% for c in options.categories %}<option value="{{ c.value }}"{% if filters.category == c.value %} selected{% endif %}>{{ c.label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-src">Source</label>
+      <select id="f-src" name="source">
+        <option value="">All</option>
+        {% for s in options.sources %}<option value="{{ s.value }}"{% if filters.source == s.value %} selected{% endif %}>{{ s.label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-alerts">Alerts</label>
+      <select id="f-alerts" name="alerts">
+        <option value="">Any</option>
+        <option value="yes"{% if filters.alerts == 'yes' %} selected{% endif %}>Has alerts</option>
+        <option value="no"{% if filters.alerts == 'no' %} selected{% endif %}>No alerts</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-sort">Order</label>
+      <select id="f-sort" name="sort">
+        <option value="newest"{% if filters.sort == 'newest' %} selected{% endif %}>Newest</option>
+        <option value="value"{% if filters.sort == 'value' %} selected{% endif %}>Value</option>
+        <option value="confidence"{% if filters.sort == 'confidence' %} selected{% endif %}>Highest confidence</option>
+        <option value="alerts"{% if filters.sort == 'alerts' %} selected{% endif %}>Most alerts</option>
+        <option value="expires"{% if filters.sort == 'expires' %} selected{% endif %}>Expiring soonest</option>
+      </select>
+    </div>
+    <div class="field field--actions">
+      <button type="submit" class="btn">Apply filters</button>
+      {% if filters.active_count %}<a class="btn btn--quiet" href="{{ url_for('intel.intel_page') }}">Reset</a>{% endif %}
+    </div>
+  </form>
+
+  {% if not indicators %}
+  <div class="empty-block">
+    <p class="empty-title">No matching indicators</p>
+    <p class="empty-text">No indicator matches the current filters. Widen the search or reset the filters.</p>
+    <a class="btn" href="{{ url_for('intel.intel_page') }}">Reset filters</a>
+  </div>
+  {% else %}
+
+  <div class="table-wrap" role="region" aria-labelledby="ind-title" tabindex="0">
+    <table class="alerts-table intel-table" id="intel-table">
+      <caption class="visually-hidden">Threat indicators. Open an indicator value to see its alerts and matching events.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Indicator</th>
+          <th scope="col">Type</th>
+          <th scope="col">Category</th>
+          <th scope="col">Confidence</th>
+          <th scope="col">Source</th>
+          <th scope="col">Expires (UTC)</th>
+          <th scope="col">Events</th>
+          <th scope="col">Alerts</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in indicators %}
+        <tr class="intel-row is-{{ i.status }}" data-indicator="{{ i.id }}">
+          <td class="intel-cell">
+            <a class="cell-primary mono" href="{{ url_for('intel.intel_detail', indicator_id=i.id, **filters.as_args()) }}">{{ i.value }}</a>
+            <span class="cell-secondary mono">{{ i.display_id }}</span>
+            {% if i.description %}<span class="rule-desc">{{ i.description }}</span>{% endif %}
+          </td>
+          <td>{{ i.type_label }}</td>
+          <td>{{ i.category_label }}</td>
+          <td>{{ conf_chip(i.confidence) }}</td>
+          <td>{{ i.source }}</td>
+          <td class="mono nowrap">{{ stamp(i.expires_at) }}</td>
+          <td class="mono">{{ i.event_count }}</td>
+          <td class="mono">{{ i.alert_count }}{% if i.new_alert_count %}<span class="cell-note">{{ i.new_alert_count }} new</span>{% endif %}</td>
+          <td>
+            {{ status_chip(i) }}
+            {{ toggle_form(i, 'list') }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {{ pager('bottom') }}
+  {% endif %}
+</section>
+
+{% endif %}
+{% endif %}
+
+{% endblock %}

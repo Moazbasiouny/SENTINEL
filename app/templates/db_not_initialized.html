@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Database not initialized · SENTINEL</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .setup-wrap { max-width: 640px; margin: 8vh auto; padding: 0 16px; }
+    .setup-wrap .panel { padding: 24px; }
+    .setup-wrap h1 { font-size: 18px; margin-bottom: 8px; }
+    .setup-wrap p { margin-bottom: 12px; color: var(--text-dim, var(--text)); }
+    .setup-wrap pre { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <main class="setup-wrap" id="main">
+    <section class="panel" aria-labelledby="setup-title">
+      <h1 id="setup-title">Database not initialized</h1>
+      <p>The data could not be loaded because this SENTINEL database has not been initialized yet (its tables do not exist). SENTINEL never creates, resets or fills a database by itself, so nothing has been changed.</p>
+      <p>Open a terminal in the project folder (with the virtual environment active) and create the tables once:</p>
+      <pre class="mono">python -m flask --app app init-db</pre>
+      <p>Optional: load the built-in detection rules and synthetic threat indicators:</p>
+      <pre class="mono">python -m flask --app app seed-db</pre>
+      <p>Then reload this page. Running <span class="mono">init-db</span> on an existing database is safe: it only adds missing tables and keeps your data.</p>
+      <p>Using a different database file? Check the <span class="mono">SENTINEL_DATABASE</span> environment variable.</p>
+      <p><a class="btn" href="{{ url_for('main.dashboard') }}">Open Overview</a></p>
+    </section>
+  </main>
+</body>
+</html>

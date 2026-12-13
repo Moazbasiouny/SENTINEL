@@ -1,223 +1,23 @@
-
 {% extends "base.html" %}
 
 {#
-  DEMO DATA. Every hardcoded value on this page is defined in this section.
-  When the backend exists, the route passes the same names and this whole
-  section is deleted.
-
-  Derived here:
-    alerts_24h, events_24h <- chart_data.rows
-    open incident total <- priority + incidents
-    nav badges <- kpis.awaiting_triage and open incident total
+  Every value on this page comes from the database. The route builds it with
+  app.services.dashboard.build_dashboard() and passes these names in:
+    feed, kpis, chart_data, open_incident_total, open_by_severity,
+    priority, incidents, activity, platform_status
+  main.py also passes database_alerts (latest alerts) and alert_total.
+  Where the database has no records the page shows an honest empty state.
+  There is no analyst chip: the app has no user accounts yet.
 #}
 
 {% set active_page = "overview" %}
 {% set search_hint = "Filter alerts: IP, user, host, rule ID" %}
 
-{% set analyst = {"initials": "SO", "name": "S. Okafor", "role": "Tier 2 analyst"} %}
-
-{% set platform_status = [
-  ("Data source", "Synthetic generator", false),
-  ("Seed", "20261128", true),
-  ("Rules enabled", "26 / 26", true),
-] %}
-
-{% set feed = {"as_of": "2026-11-28T15:29:00Z", "assets": 41, "log_sources": 6} %}
-
-{% set kpis = {
-  "alerts_prev_24h_change_pct": 9,
-  "awaiting_triage": 17,
-  "oldest_waiting": "4 h 12 min",
-  "mtta_minutes": 11,
-  "mtta_target_minutes": 15,
-} %}
-
-{# 24 hourly UTC buckets, oldest first. The last bucket is partial. #}
-{% set chart_data = {
-  "as_of": feed.as_of,
-  "rows": [
-    {"start": "2026-11-27T16:00:00Z", "events": 1980, "critical": 0, "high": 0, "medium": 1, "low": 3},
-    {"start": "2026-11-27T17:00:00Z", "events": 1850, "critical": 0, "high": 0, "medium": 2, "low": 2},
-    {"start": "2026-11-27T18:00:00Z", "events": 1420, "critical": 0, "high": 1, "medium": 1, "low": 3},
-    {"start": "2026-11-27T19:00:00Z", "events": 1100, "critical": 0, "high": 0, "medium": 1, "low": 2},
-    {"start": "2026-11-27T20:00:00Z", "events": 910, "critical": 0, "high": 0, "medium": 0, "low": 2},
-    {"start": "2026-11-27T21:00:00Z", "events": 820, "critical": 0, "high": 1, "medium": 1, "low": 1},
-    {"start": "2026-11-27T22:00:00Z", "events": 760, "critical": 0, "high": 0, "medium": 0, "low": 1},
-    {"start": "2026-11-27T23:00:00Z", "events": 740, "critical": 0, "high": 0, "medium": 1, "low": 2},
-    {"start": "2026-11-28T00:00:00Z", "events": 720, "critical": 0, "high": 1, "medium": 2, "low": 1},
-    {"start": "2026-11-28T01:00:00Z", "events": 700, "critical": 0, "high": 2, "medium": 3, "low": 2},
-    {"start": "2026-11-28T02:00:00Z", "events": 690, "critical": 0, "high": 4, "medium": 5, "low": 3},
-    {"start": "2026-11-28T03:00:00Z", "events": 710, "critical": 1, "high": 5, "medium": 6, "low": 3},
-    {"start": "2026-11-28T04:00:00Z", "events": 880, "critical": 0, "high": 2, "medium": 3, "low": 2},
-    {"start": "2026-11-28T05:00:00Z", "events": 1320, "critical": 0, "high": 1, "medium": 2, "low": 2},
-    {"start": "2026-11-28T06:00:00Z", "events": 2140, "critical": 0, "high": 0, "medium": 2, "low": 3},
-    {"start": "2026-11-28T07:00:00Z", "events": 2890, "critical": 1, "high": 2, "medium": 3, "low": 2},
-    {"start": "2026-11-28T08:00:00Z", "events": 3310, "critical": 0, "high": 1, "medium": 4, "low": 4},
-    {"start": "2026-11-28T09:00:00Z", "events": 3560, "critical": 0, "high": 2, "medium": 3, "low": 5},
-    {"start": "2026-11-28T10:00:00Z", "events": 3720, "critical": 1, "high": 2, "medium": 4, "low": 3},
-    {"start": "2026-11-28T11:00:00Z", "events": 3390, "critical": 0, "high": 1, "medium": 3, "low": 4},
-    {"start": "2026-11-28T12:00:00Z", "events": 3050, "critical": 0, "high": 2, "medium": 4, "low": 3},
-    {"start": "2026-11-28T13:00:00Z", "events": 4210, "critical": 1, "high": 4, "medium": 2, "low": 2},
-    {"start": "2026-11-28T14:00:00Z", "events": 3640, "critical": 0, "high": 1, "medium": 0, "low": 2},
-    {"start": "2026-11-28T15:00:00Z", "events": 1960, "critical": 0, "high": 1, "medium": 2, "low": 0}
-  ],
-  "annotations": [
-    {"start": "2026-11-28T03:00:00Z", "id": "INC-2026-0142", "text": "Credential attack on vpn-gw-02"},
-    {"start": "2026-11-28T13:00:00Z", "id": "INC-2026-0144", "text": "Outbound transfer from db-prod-01"}
-  ]
-} %}
-
 {# Latest 12 alerts, newest first. #}
-{% set alerts = [
-  {"id": "ALT-88231", "time": "15:21:07", "iso": "2026-11-28T15:21:07Z", "sev": "high",
-   "rule": "SNT-2002", "name": "Horizontal port scan", "tech": "T1046",
-   "src": "10.20.4.37", "src_note": "ws-0412", "dst": "10.20.8.0/24", "dst_note": "23 hosts · admin ports",
-   "risk": 74, "status": "In incident", "incident": "INC-2026-0146",
-   "logic": "≥ 15 distinct destination hosts on admin ports within 60 s (observed: 23).",
-   "raw": "2026-11-28T15:21:07Z fw-core-01 action=allow proto=tcp src=10.20.4.37 dst_net=10.20.8.0/24 dports=445,3389,5985 unique_dst=23 window=60s",
-   "factors": [["Rule severity", 30], ["Repetition", 14], ["Asset criticality", 15], ["Off-baseline behaviour", 15]]},
-
-  {"id": "ALT-88226", "time": "15:12:44", "iso": "2026-11-28T15:12:44Z", "sev": "medium",
-   "rule": "SNT-1001", "name": "Repeated failed logins", "tech": "T1110",
-   "src": "203.0.113.114", "src_note": "external", "dst": "web-app-03", "dst_note": "admin · 18 attempts",
-   "risk": 58, "status": "In incident", "incident": "INC-2026-0143",
-   "logic": "≥ 10 failed logins for one account from one source within 5 min (observed: 18).",
-   "raw": "2026-11-28T15:12:44Z web-app-03 auth.failed user=admin src=203.0.113.114 attempts=18 window=300s method=password",
-   "factors": [["Rule severity", 20], ["Repetition", 26], ["Asset criticality", 12]]},
-
-  {"id": "ALT-88219", "time": "15:03:30", "iso": "2026-11-28T15:03:30Z", "sev": "medium",
-   "rule": "SNT-2010", "name": "Watchlist IP match (inbound)", "tech": "Intel",
-   "src": "192.0.2.66", "src_note": "external · TI-0019", "dst": "web-app-03", "dst_note": "tcp/443 · /login",
-   "risk": 49, "status": "New", "incident": none,
-   "logic": "Source IP is on the active watchlist (TI-0019, confidence: medium).",
-   "raw": "2026-11-28T15:03:30Z waf-edge-01 action=allow src=192.0.2.66 dst=web-app-03 dport=443 uri=/login ua=\"python-requests/2.31\" ti_match=TI-0019",
-   "factors": [["Rule severity", 15], ["Asset criticality", 12], ["Off-baseline behaviour", 7], ["Threat intel match", 15]]},
-
-  {"id": "ALT-88204", "time": "14:48:19", "iso": "2026-11-28T14:48:19Z", "sev": "high",
-   "rule": "SNT-5002", "name": "Privileged group change", "tech": "T1098",
-   "src": "10.20.2.15", "src_note": "adm-jump-01", "dst": "dc-01", "dst_note": "Server Operators",
-   "risk": 71, "status": "In incident", "incident": "INC-2026-0145",
-   "logic": "Membership change to a privileged group outside the approved change window.",
-   "raw": "2026-11-28T14:48:19Z dc-01 EventID=4732 actor=a.reyes src=10.20.2.15 member=tmp-contractor group=\"Server Operators\" change_ticket=none",
-   "factors": [["Rule severity", 30], ["Asset criticality", 25], ["Off-baseline behaviour", 16]]},
-
-  {"id": "ALT-88192", "time": "14:31:05", "iso": "2026-11-28T14:31:05Z", "sev": "low",
-   "rule": "SNT-1012", "name": "Account lockout threshold", "tech": "T1110",
-   "src": "198.51.100.168", "src_note": "external", "dst": "vpn-gw-02", "dst_note": "s.nasser",
-   "risk": 24, "status": "Triaged", "incident": none,
-   "logic": "Account lockout threshold (5 failures) reached.",
-   "raw": "2026-11-28T14:31:05Z vpn-gw-02 auth.lockout user=s.nasser src=198.51.100.168 failures=5 window=600s",
-   "factors": [["Rule severity", 10], ["Repetition", 6], ["Asset criticality", 8]]},
-
-  {"id": "ALT-88181", "time": "14:09:37", "iso": "2026-11-28T14:09:37Z", "sev": "low",
-   "rule": "SNT-3004", "name": "Login from new country", "tech": "T1078",
-   "src": "192.0.2.141", "src_note": "external · PL", "dst": "vpn-gw-02", "dst_note": "t.novak",
-   "risk": 31, "status": "Triaged", "incident": none,
-   "logic": "First login from a country not seen for this user in 90 days.",
-   "raw": "2026-11-28T14:09:37Z vpn-gw-02 auth.success user=t.novak src=192.0.2.141 geo=PL prev_geo=EG,DE mfa=push",
-   "factors": [["Rule severity", 10], ["Asset criticality", 8], ["Off-baseline behaviour", 13]]},
-
-  {"id": "ALT-88174", "time": "13:58:40", "iso": "2026-11-28T13:58:40Z", "sev": "critical",
-   "rule": "SNT-4003", "name": "Large outbound transfer", "tech": "T1048",
-   "src": "10.20.8.14", "src_note": "db-prod-01", "dst": "198.51.100.77", "dst_note": "tcp/443 · 2.4 GB",
-   "risk": 94, "status": "In incident", "incident": "INC-2026-0144",
-   "logic": "Outbound volume ≥ 1 GB to a single external host within 30 min (observed: 2.4 GB in 18 min).",
-   "raw": "2026-11-28T13:58:40Z fw-edge-01 action=allow proto=tcp src=10.20.8.14 dst=198.51.100.77 dport=443 bytes_out=2400000000 duration=1080s",
-   "factors": [["Rule severity", 30], ["Asset criticality", 25], ["Off-baseline behaviour", 14], ["Threat intel match", 25]]},
-
-  {"id": "ALT-88170", "time": "13:52:16", "iso": "2026-11-28T13:52:16Z", "sev": "high",
-   "rule": "SNT-2011", "name": "Watchlist IP match (outbound)", "tech": "Intel",
-   "src": "10.20.8.14", "src_note": "db-prod-01", "dst": "198.51.100.77", "dst_note": "external · TI-0031",
-   "risk": 79, "status": "In incident", "incident": "INC-2026-0144",
-   "logic": "Destination IP is on the active watchlist (TI-0031, confidence: high).",
-   "raw": "2026-11-28T13:52:16Z fw-edge-01 action=allow src=10.20.8.14 dst=198.51.100.77 dport=443 ti_match=TI-0031 ti_tag=staging-host",
-   "factors": [["Rule severity", 20], ["Asset criticality", 25], ["Off-baseline behaviour", 9], ["Threat intel match", 25]]},
-
-  {"id": "ALT-88166", "time": "13:47:02", "iso": "2026-11-28T13:47:02Z", "sev": "high",
-   "rule": "SNT-1008", "name": "Service account interactive logon", "tech": "T1078",
-   "src": "10.20.6.91", "src_note": "ws-0388", "dst": "db-prod-01", "dst_note": "svc-backup",
-   "risk": 78, "status": "In incident", "incident": "INC-2026-0144",
-   "logic": "Interactive logon (type 2 or 10) by an account classified as non-interactive.",
-   "raw": "2026-11-28T13:47:02Z db-prod-01 EventID=4624 LogonType=2 account=svc-backup src=10.20.6.91 workstation=ws-0388",
-   "factors": [["Rule severity", 25], ["Repetition", 3], ["Asset criticality", 25], ["Off-baseline behaviour", 25]]},
-
-  {"id": "ALT-88161", "time": "13:41:55", "iso": "2026-11-28T13:41:55Z", "sev": "low",
-   "rule": "SNT-1012", "name": "Account lockout threshold", "tech": "T1110",
-   "src": "10.20.5.105", "src_note": "ws-0105", "dst": "print-srv-01", "dst_note": "l.moreau",
-   "risk": 19, "status": "Suppressed", "incident": none,
-   "logic": "Account lockout threshold (5 failures) reached.",
-   "raw": "2026-11-28T13:41:55Z print-srv-01 auth.lockout user=l.moreau src=10.20.5.105 failures=5 window=600s",
-   "factors": [["Rule severity", 10], ["Repetition", 5], ["Asset criticality", 4]]},
-
-  {"id": "ALT-88152", "time": "13:27:09", "iso": "2026-11-28T13:27:09Z", "sev": "medium",
-   "rule": "SNT-4001", "name": "Anomalous DNS query volume", "tech": "T1071",
-   "src": "10.20.5.62", "src_note": "ws-0291", "dst": "dns-resolver-01", "dst_note": "1,940 queries",
-   "risk": 46, "status": "New", "incident": none,
-   "logic": "DNS queries per host ≥ 1,500 in 5 min (observed: 1,940 across 1,712 unique domains).",
-   "raw": "2026-11-28T13:27:09Z dns-resolver-01 client=10.20.5.62 queries=1940 window=300s unique_domains=1712 avg_len=41",
-   "factors": [["Rule severity", 15], ["Asset criticality", 11], ["Off-baseline behaviour", 20]]},
-
-  {"id": "ALT-88147", "time": "13:20:31", "iso": "2026-11-28T13:20:31Z", "sev": "high",
-   "rule": "SNT-6001", "name": "Endpoint protection disabled", "tech": "T1562",
-   "src": "10.20.7.23", "src_note": "ws-0177", "dst": "ws-0177", "dst_note": "EDR Sensor",
-   "risk": 68, "status": "New", "incident": none,
-   "logic": "Endpoint protection service stopped outside of a maintenance window.",
-   "raw": "2026-11-28T13:20:31Z ws-0177 EventID=7036 service=\"EDR Sensor\" state=stopped initiator=SYSTEM maint_window=none",
-   "factors": [["Rule severity", 30], ["Asset criticality", 12], ["Off-baseline behaviour", 26]]}
-] %}
-
-{% set priority = {
-  "id": "INC-2026-0142", "title": "Compromised VPN account: m.haddad",
-  "sev": "critical", "status": "Investigating", "risk": 92,
-  "owner": "S. Okafor", "opened": "07:19", "alerts": 11,
-  "affected": "vpn-gw-02 · dc-01 · m.haddad", "related": "INC-2026-0145",
-  "summary": "Brute-force attempts against vpn-gw-02 from 203.0.113.58 (watchlist TI-0007) were followed by a successful login for m.haddad at 03:47 UTC. A second session from a different country opened at 07:12 UTC, and directory queries against dc-01 followed.",
-  "stages": [
-    ["Initial access", true], ["Credential access", true], ["Discovery", true],
-    ["Lateral movement", false], ["Exfiltration", false]
-  ],
-  "next_action": "Confirm MFA re-enrolment for m.haddad, then review dc-01 directory queries since 07:12 UTC."
-} %}
-
-{% set incidents = [
-  {"id": "INC-2026-0146", "title": "Internal reconnaissance from ws-0412", "sev": "high",
-   "status": "Investigating", "owner": "J. Lindqvist", "alerts": 6, "updated": "15:21"},
-  {"id": "INC-2026-0145", "title": "Privileged group change outside change window", "sev": "high",
-   "status": "New", "owner": "Unassigned", "alerts": 2, "updated": "14:48"},
-  {"id": "INC-2026-0144", "title": "Anomalous outbound transfer from db-prod-01", "sev": "critical",
-   "status": "Contained", "owner": "M. Brandt", "alerts": 7, "updated": "14:12"},
-  {"id": "INC-2026-0143", "title": "Repeated failed logins against web-app-03", "sev": "medium",
-   "status": "Investigating", "owner": "P. Dumont", "alerts": 14, "updated": "15:12"}
-] %}
-
-{% set activity = [
-  {"iso": "2026-11-28T15:24:00Z", "kind": "analyst", "sev": none,
-   "text": "S. Okafor revoked all active VPN sessions for m.haddad on INC-2026-0142."},
-  {"iso": "2026-11-28T15:21:00Z", "kind": "detection", "sev": "high",
-   "text": "SNT-2002 horizontal port scan from ws-0412 (High). Linked to INC-2026-0146."},
-  {"iso": "2026-11-28T15:12:00Z", "kind": "automation", "sev": none,
-   "text": "18 failed logins against web-app-03 aggregated into a single alert (5 min window)."},
-  {"iso": "2026-11-28T15:03:00Z", "kind": "intel", "sev": none,
-   "text": "Inbound request from 192.0.2.66 matched watchlist entry TI-0019."},
-  {"iso": "2026-11-28T14:48:00Z", "kind": "detection", "sev": "high",
-   "text": "SNT-5002 tmp-contractor added to Server Operators on dc-01 outside a change window (High)."},
-  {"iso": "2026-11-28T14:12:00Z", "kind": "analyst", "sev": none,
-   "text": "M. Brandt set INC-2026-0144 to Contained after blocking egress to 198.51.100.77."},
-  {"iso": "2026-11-28T13:58:00Z", "kind": "detection", "sev": "critical",
-   "text": "SNT-4003 2.4 GB outbound from db-prod-01 to 198.51.100.77 (Critical)."},
-  {"iso": "2026-11-28T13:52:00Z", "kind": "intel", "sev": none,
-   "text": "Outbound connection from db-prod-01 matched watchlist entry TI-0031."},
-  {"iso": "2026-11-28T12:05:00Z", "kind": "automation", "sev": none,
-   "text": "Log batch 2026-11-28T11 ingested: 3,390 events, 0 parse errors."}
-] %}
-
-{# Derived values #}
-{% set rows = chart_data.rows %}
-{% set alerts_24h = rows|sum(attribute='critical') + rows|sum(attribute='high') + rows|sum(attribute='medium') + rows|sum(attribute='low') %}
-{% set events_24h = rows|sum(attribute='events') %}
-{% set all_open = incidents + [priority] %}
-{% set nav_counts = {"alerts": kpis.awaiting_triage, "incidents": all_open|length} %}
+{% set alerts = database_alerts %}
+{% set rows = chart_data.rows if chart_data else [] %}
+{% set alerts_24h = kpis.alerts_24h %}
+{% set nav_counts = {"alerts": alert_total, "incidents": open_incident_total} %}
 
 {% block title %}Overview{% endblock %}
 
@@ -227,7 +27,7 @@
 {% endblock %}
 
 {% block topbar_status %}
-  <p class="feed-status"><span class="feed-dot" aria-hidden="true"></span>Synthetic feed · as of <time datetime="{{ feed.as_of }}">{{ feed.as_of[11:16] }} UTC</time></p>
+  <p class="feed-status"><span class="feed-dot" aria-hidden="true"></span>Last refreshed <time id="last-refreshed" datetime="{{ feed.refreshed_at }}">{{ feed.refreshed_at[:10] }} {{ feed.refreshed_at[11:19] }} UTC</time>{% if not feed.as_of %} · No events ingested yet{% endif %}</p>
 {% endblock %}
 
 {% block content %}
@@ -245,20 +45,38 @@
 <header class="page-head">
   <div>
     <h1>Security overview</h1>
-    <p class="page-lead">Detections and incident activity across {{ feed.assets }} monitored assets.</p>
+    <p class="page-lead">Detections and incident activity {% if kpis.hosts %}across {{ kpis.hosts }} observed host{{ '' if kpis.hosts == 1 else 's' }}{% else %}from imported security logs{% endif %}.</p>
   </div>
-  <p class="page-meta mono">Window: {{ rows[0].start[:10] }} {{ rows[0].start[11:16] }} → {{ feed.as_of[:10] }} {{ feed.as_of[11:16] }} UTC</p>
+  <p class="page-meta mono">
+    <span class="meta-line">{% if feed.as_of %}Event data window: {{ rows[0].start[:10] }} {{ rows[0].start[11:16] }} → {{ feed.as_of[:10] }} {{ feed.as_of[11:16] }} UTC{% else %}No data window yet{% endif %}</span>
+    <span class="meta-line meta-refreshed">Last refreshed: <time datetime="{{ feed.refreshed_at }}">{{ feed.refreshed_at[:10] }} {{ feed.refreshed_at[11:19] }} UTC</time></span>
+  </p>
 </header>
+
+<form action="{{ url_for('main.run_detection_route') }}" method="POST" style="margin: 16px 0;">
+  <input type="hidden" name="next" value="overview">
+  <button type="submit">
+    Run Detection Analysis
+  </button>
+</form>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p>{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
 
 <section class="panel summary" aria-label="Key metrics">
   <dl class="summary-grid">
     <div class="metric">
       <dt>Open incidents</dt>
-      <dd class="metric-value">{{ all_open|length }}</dd>
+      <dd class="metric-value">{{ open_incident_total }}</dd>
       {% set ns = namespace(first=true) -%}
       <dd class="metric-note">
+        {%- if not open_incident_total %}None open{% endif -%}
         {%- for s in ['critical', 'high', 'medium', 'low'] -%}
-          {%- set n = all_open|selectattr('sev', 'equalto', s)|list|length -%}
+          {%- set n = open_by_severity[s] -%}
           {%- if n -%}
             {%- if not ns.first %} · {% endif -%}
             <span{% if s == 'critical' %} class="txt-sev is-critical"{% endif %}>{{ n }} {{ s }}</span>
@@ -269,24 +87,35 @@
     </div>
     <div class="metric">
       <dt>Alerts, last 24 h</dt>
-      <dd class="metric-value">{{ alerts_24h }}</dd>
-      {% set delta = kpis.alerts_prev_24h_change_pct -%}
-      <dd class="metric-note"><span aria-hidden="true">{{ '▲' if delta >= 0 else '▼' }} </span><span class="visually-hidden">{{ 'Up' if delta >= 0 else 'Down' }} </span>{{ delta|abs }}% vs previous 24 h</dd>
+      <dd class="metric-value">{{ alerts_24h if alerts_24h is not none else '—' }}</dd>
+      {% set delta = kpis.alerts_change_pct -%}
+      <dd class="metric-note">
+        {%- if alerts_24h is none %}No data window yet
+        {%- elif delta is none %}No alerts in previous 24 h
+        {%- elif delta == 0 %}No change vs previous 24 h
+        {%- else %}<span aria-hidden="true">{{ '▲' if delta > 0 else '▼' }} </span><span class="visually-hidden">{{ 'Up' if delta > 0 else 'Down' }} </span>{{ delta|abs }}% vs previous 24 h
+        {%- endif -%}
+      </dd>
     </div>
     <div class="metric">
       <dt>Awaiting triage</dt>
       <dd class="metric-value">{{ kpis.awaiting_triage }}</dd>
-      <dd class="metric-note">Oldest waiting {{ kpis.oldest_waiting }}</dd>
+      <dd class="metric-note">{% if kpis.oldest_waiting %}Oldest waiting {{ kpis.oldest_waiting }}{% else %}No alerts waiting{% endif %}</dd>
     </div>
     <div class="metric">
       <dt>Median time to acknowledge</dt>
+      {% if kpis.mtta_minutes is none -%}
+      <dd class="metric-value">—</dd>
+      <dd class="metric-note">No acknowledged alerts yet · target ≤ {{ kpis.mtta_target_minutes }} min</dd>
+      {%- else -%}
       <dd class="metric-value">{{ kpis.mtta_minutes }}<span class="metric-unit"> min</span></dd>
       <dd class="metric-note">Target ≤ {{ kpis.mtta_target_minutes }} min</dd>
+      {%- endif %}
     </div>
     <div class="metric">
       <dt>Events ingested</dt>
-      <dd class="metric-value">{{ "{:,}".format(events_24h) }}</dd>
-      <dd class="metric-note">{{ feed.assets }} assets · {{ feed.log_sources }} log sources</dd>
+      <dd class="metric-value">{{ "{:,}".format(kpis.events_24h) }}</dd>
+      <dd class="metric-note">{% if kpis.events_24h %}{{ kpis.hosts }} observed host{{ '' if kpis.hosts == 1 else 's' }} · {{ kpis.log_sources }} log source{{ '' if kpis.log_sources == 1 else 's' }}{% else %}No events ingested yet{% endif %}</dd>
     </div>
   </dl>
 </section>
@@ -298,9 +127,10 @@
       <div class="panel-head">
         <div>
           <h2 class="panel-title" id="volume-title">Event volume and alert activity</h2>
-          <p class="panel-sub">Hourly buckets · UTC · last bucket ends at {{ feed.as_of[11:16] }}</p>
+          <p class="panel-sub">Hourly buckets · UTC{% if feed.as_of %} · last bucket ends at {{ feed.as_of[11:16] }}{% endif %}</p>
         </div>
       </div>
+      {% if chart_data %}
       <figure class="chart" id="volume-figure">
         <figcaption class="chart-legend">
           <span class="legend-item"><span class="legend-swatch legend-swatch--line"></span>Events ingested</span>
@@ -314,17 +144,24 @@
         <div class="chart-tooltip" id="volume-tooltip" role="status" hidden></div>
         <script type="application/json" id="volume-data">{{ chart_data|tojson }}</script>
       </figure>
+      {% else %}
+      <div class="empty-block">
+        <p class="empty-title">No events ingested yet</p>
+        <p class="empty-text">The chart appears after a log file has been imported.</p>
+      </div>
+      {% endif %}
     </section>
 
     <section class="panel" id="alerts" aria-labelledby="alerts-title">
       <div class="panel-head">
         <div>
           <h2 class="panel-title" id="alerts-title">Latest alerts</h2>
-          <p class="panel-sub"><span id="alert-count" aria-live="polite" aria-atomic="true">Showing {{ alerts|length }} of {{ alerts|length }} loaded alerts</span> · {{ alerts_24h }} alerts in this window</p>
+          <p class="panel-sub"><span id="alert-count" aria-live="polite" aria-atomic="true">Showing {{ alerts|length }} of {{ alerts|length }} loaded alerts</span> {%- if alerts_24h is not none %} · {{ alerts_24h }} alerts in this window{% endif %}</p>
         </div>
-        <a class="panel-link" href="#" aria-disabled="true" data-planned>Open alert queue →<span class="visually-hidden"> (not available yet)</span></a>
+        <a class="panel-link" href="{{ url_for('main.alerts_page') }}">Open alert queue →</a>
       </div>
 
+      {% if alerts %}
       <div class="panel-toolbar">
         <div class="seg" role="group" aria-label="Filter by severity">
           <button class="seg-btn" type="button" data-severity-filter="all" aria-pressed="true">All <span class="seg-count mono">{{ alerts|length }}</span></button>
@@ -410,7 +247,8 @@
                     <h3 class="detail-label">Risk breakdown</h3>
                     <ul class="factors">
                       {% for label, points in a.factors %}
-                      <li><span>{{ label }}</span><span class="mono">+{{ points }}</span></li>
+                      {% set p = points or 0 %}
+                      <li><span>{{ label }}</span><span class="mono">{{ ('+' ~ p) if p > 0 else p }}</span></li>
                       {% endfor %}
                       <li class="factors-total"><span>Risk score</span><span class="mono">{{ a.risk }}</span></li>
                     </ul>
@@ -422,6 +260,12 @@
           {% endfor %}
         </table>
       </div>
+      {% else %}
+      <div class="empty-block">
+        <p class="empty-title">No alerts yet</p>
+        <p class="empty-text">Alerts appear after the detection rules run over imported security events.</p>
+      </div>
+      {% endif %}
     </section>
   </div>
 
@@ -429,9 +273,10 @@
     <section class="panel" aria-labelledby="incidents-title">
       <div class="panel-head">
         <h2 class="panel-title" id="incidents-title">Incident summary</h2>
-        <a class="panel-link" href="#" aria-disabled="true" data-planned>All incidents →<span class="visually-hidden"> (not available yet)</span></a>
+        <a class="panel-link" href="{{ url_for('incidents.incidents_page') }}">All incidents →</a>
       </div>
 
+      {% if priority %}
       <article class="priority" aria-labelledby="priority-title">
         <p class="priority-id mono">{{ priority.id }} · Priority</p>
         <h3 class="priority-title" id="priority-title">{{ priority.title }}</h3>
@@ -442,24 +287,30 @@
         <p class="priority-text">{{ priority.summary }}</p>
 
         <dl class="facts">
-          <div><dt>Risk score</dt><dd><span class="mono">{{ priority.risk }}</span> {{ risk_meter(priority.risk) }}</dd></div>
+          {% if priority.risk is not none %}<div><dt>Risk score</dt><dd><span class="mono">{{ priority.risk }}</span> {{ risk_meter(priority.risk) }}</dd></div>{% endif %}
           <div><dt>Owner</dt><dd>{{ priority.owner }}</dd></div>
           <div><dt>Opened</dt><dd class="mono">{{ priority.opened }} UTC</dd></div>
           <div><dt>Linked alerts</dt><dd class="mono">{{ priority.alerts }}</dd></div>
           <div class="facts-wide"><dt>Affected</dt><dd class="mono">{{ priority.affected }}</dd></div>
-          <div class="facts-wide"><dt>Related</dt><dd class="mono">{{ priority.related }}</dd></div>
         </dl>
 
+        {% if priority.stages %}
         <h4 class="detail-label">Stages observed</h4>
         <ol class="tactics">
           {% for stage, observed in priority.stages %}
           <li{% if observed %} class="is-observed"{% endif %}>{{ stage }}<span class="visually-hidden"> ({{ 'observed' if observed else 'not observed' }})</span></li>
           {% endfor %}
         </ol>
-
-        <p class="next-action"><strong>Next action</strong> {{ priority.next_action }}</p>
+        {% endif %}
       </article>
+      {% else %}
+      <div class="empty-block">
+        <p class="empty-title">No open incidents</p>
+        <p class="empty-text">Incidents opened from alerts will appear here.</p>
+      </div>
+      {% endif %}
 
+      {% if incidents %}
       <h3 class="list-heading">Other open incidents</h3>
       <ul class="incident-list">
         {% for i in incidents %}
@@ -475,6 +326,7 @@
         </li>
         {% endfor %}
       </ul>
+      {% endif %}
     </section>
 
     <section class="panel" aria-labelledby="activity-title">
@@ -484,15 +336,22 @@
           <p class="panel-sub">Newest first · UTC</p>
         </div>
       </div>
+      {% if activity %}
       <ol class="timeline">
         {% for item in activity %}
         <li class="timeline-item{% if item.sev %} is-{{ item.sev }}{% endif %}" data-kind="{{ item.kind }}">
           <span class="timeline-marker" aria-hidden="true"></span>
-          <p class="timeline-head"><time class="mono" datetime="{{ item.iso }}">{{ item.iso[11:16] }}</time><span class="timeline-kind">{{ item.kind|capitalize }}</span></p>
+          <p class="timeline-head"><time class="mono" datetime="{{ item.iso }}">{{ item.label }}</time><span class="timeline-kind">{{ item.kind|capitalize }}</span></p>
           <p class="timeline-text">{{ item.text }}</p>
         </li>
         {% endfor %}
       </ol>
+      {% else %}
+      <div class="empty-block">
+        <p class="empty-title">No activity yet</p>
+        <p class="empty-text">Imports, detections and incident notes will be listed here.</p>
+      </div>
+      {% endif %}
     </section>
   </div>
 </div>

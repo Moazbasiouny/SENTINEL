@@ -61,6 +61,13 @@
     });
   }
 
+  /* Print / Save as PDF buttons on report pages (the browser does the printing). */
+  function initPrintButtons() {
+    $$('[data-print]').forEach((button) => {
+      button.addEventListener('click', () => window.print());
+    });
+  }
+
   /* Topbar search */
   function initGlobalSearch() {
     const input = $('#global-search');
@@ -76,7 +83,8 @@
     });
 
     const form = input.closest('form');
-    if (form) {
+    // Server-side search (Events, Incidents, Rules, Threat intel) is a normal GET form.
+    if (form && form.dataset.searchMode === 'local') {
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         const target = $('#alerts');
@@ -98,11 +106,13 @@
     const bodies = $$('tbody.alert', table);
     const emptyState = $('#alert-empty', table);
     const filterButtons = $$('[data-severity-filter]');
+    const statusButtons = $$('[data-status-filter]');   // only on the Alerts page
     const searchInputs = [$('#alert-search'), $('#global-search')].filter(Boolean);
     const counter = $('#alert-count');
 
     const state = {
       severity: 'all',
+      status: 'all',
       query: '',
       sortKey: 'time',
       sortDir: 'desc'
@@ -124,10 +134,14 @@
           state.severity === 'all' ||
           body.dataset.severity === state.severity;
 
+        const matchesStatus =
+          state.status === 'all' ||
+          body.dataset.status === state.status;
+
         const matchesQuery =
           !query || haystack.get(body).includes(query);
 
-        const show = matchesSeverity && matchesQuery;
+        const show = matchesSeverity && matchesStatus && matchesQuery;
         body.hidden = !show;
 
         if (show) visible += 1;
@@ -144,9 +158,13 @@
     function applySort() {
       const direction = state.sortDir === 'asc' ? 1 : -1;
 
+      // Numeric sort keys and the data attribute holding each one.
+      // Anything else (time) sorts on the ISO timestamp text.
+      const numeric = { risk: 'risk', events: 'events', severity: 'sevRank' };
+
       const value = (body) =>
-        state.sortKey === 'risk'
-          ? Number(body.dataset.risk)
+        state.sortKey in numeric
+          ? Number(body.dataset[numeric[state.sortKey]])
           : body.dataset.time;
 
       const sorted = [...bodies].sort((a, b) => {
@@ -190,6 +208,18 @@
         state.severity = button.dataset.severityFilter;
 
         filterButtons.forEach((other) => {
+          other.setAttribute('aria-pressed', String(other === button));
+        });
+
+        applyFilters();
+      });
+    });
+
+    statusButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        state.status = button.dataset.statusFilter;
+
+        statusButtons.forEach((other) => {
           other.setAttribute('aria-pressed', String(other === button));
         });
 
@@ -411,6 +441,25 @@
       tooltip.hidden = true;
     };
 
+    // Top of the events axis: a round number just above the data, so the line
+    // uses the plot height at any volume. The middle tick (max / 2) stays a whole
+    // number: even values up to 20, then 12, 15, 20, 30, 40, 50, 60, 80 or 100 tenths
+    // of a power of ten.
+    function niceMax(peak) {
+      const padded = peak * 1.15;
+
+      if (padded <= 20) {
+        return Math.max(4, 2 * Math.ceil(padded / 2));
+      }
+
+      const tenth = Math.pow(10, Math.floor(Math.log10(padded)) - 1);
+      const step = [10, 12, 15, 20, 30, 40, 50, 60, 80, 100].find(
+        (multiple) => multiple * tenth >= padded
+      );
+
+      return step * tenth;
+    }
+
     function draw() {
       const width = Math.max(canvas.clientWidth, 300);
       const height = 252;
@@ -427,8 +476,7 @@
       const xCenter = (index) =>
         margin.left + band * (index + 0.5);
 
-      const eventsMax =
-        Math.ceil((Math.max(...rows.map((r) => r.events)) * 1.15) / 1000) * 1000;
+      const eventsMax = niceMax(Math.max(...rows.map((r) => r.events)));
 
       const alertsMax =
         Math.ceil((Math.max(...rows.map((r) => r.alerts)) + 1) / 5) * 5;
@@ -766,6 +814,7 @@
 
   initNavigation();
   initPlannedLinks();
+  initPrintButtons();
   initGlobalSearch();
   initAlertTable();
   initVolumeChart();

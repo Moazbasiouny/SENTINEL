@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{#
+  Detection rules. Every value comes from the detection_rules table and the
+  alerts that reference it (app/services/rules.py):
+    rules / total / total_all   matching rules and the unfiltered count
+    stats      rule and alert totals
+    filters    validated RuleFilters (filters.notices lists ignored inputs)
+    load_error message when the database query failed, else None
+  Nothing on this page is demo data.
+#}
+
+{% block title %}Detection rules{% endblock %}
+
+{% block crumbs %}
+  <li>Configure</li>
+  <li aria-current="page">Detection rules</li>
+{% endblock %}
+
+{% macro sev_badge(sev) -%}
+  <span class="sev is-{{ sev }}">{{ sev|capitalize }}</span>
+{%- endmacro %}
+
+{% macro toggle_form(rule, back) -%}
+  <form class="inline-form" action="{{ url_for('rules.set_enabled', rule_id=rule.rule_id) }}" method="POST">
+    <input type="hidden" name="enabled" value="{{ 0 if rule.enabled else 1 }}">
+    <input type="hidden" name="next" value="{{ back }}">
+    {% for key, value in filters.as_args().items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    <button type="submit" class="btn{% if rule.enabled %} btn--quiet{% endif %}"
+            aria-label="{{ 'Disable' if rule.enabled else 'Enable' }} {{ rule.name }}">{{ 'Disable' if rule.enabled else 'Enable' }}</button>
+  </form>
+{%- endmacro %}
+
+{% block content %}
+
+<header class="page-head">
+  <div>
+    <h1>Detection rules</h1>
+    <p class="page-lead">The rules the detection engine runs over stored events. Disabled rules are skipped on the next run.</p>
+  </div>
+  {% if not load_error %}
+  <p class="page-meta mono">{{ stats.enabled }} of {{ stats.rules }} enabled · {{ stats.alerts }} alert{{ '' if stats.alerts == 1 else 's' }} generated</p>
+  {% endif %}
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <p class="flash is-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+{% if load_error %}
+<p class="flash is-error" role="alert">{{ load_error }}</p>
+{% else %}
+
+{% for notice in filters.notices %}
+<p class="flash is-warning" role="status">{{ notice }}</p>
+{% endfor %}
+
+{% if total_all == 0 %}
+
+<section class="panel" aria-labelledby="rules-title">
+  <div class="panel-head"><h2 class="panel-title" id="rules-title">Rule catalogue</h2></div>
+  <div class="empty-block">
+    <p class="empty-title">No detection rules found</p>
+    <p class="empty-text">The rule table is empty, so detection has nothing to run. Load the rules with <span class="mono">flask --app app seed-db</span>.</p>
+  </div>
+</section>
+
+{% else %}
+
+<section class="panel" id="rules" aria-labelledby="rules-title">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="rules-title">Rule catalogue</h2>
+      <p class="panel-sub" aria-live="polite">
+        {% if total %}Showing {{ total }}{% if filters.active_count %} of {{ total_all }}{% endif %} rule{{ '' if total == 1 else 's' }}{% else %}No rules match the current filters{% endif %}
+      </p>
+    </div>
+  </div>
+
+  <form class="events-filters panel-toolbar" method="GET" action="{{ url_for('rules.rules_page') }}" role="search" aria-label="Filter rules">
+    <div class="field field--search">
+      <label for="f-q">Search</label>
+      <input id="f-q" name="q" type="search" value="{{ filters.q }}" maxlength="100"
+             placeholder="Name, ID, description, technique" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="f-status">Status</label>
+      <select id="f-status" name="status">
+        <option value="">All</option>
+        <option value="enabled"{% if filters.status == 'enabled' %} selected{% endif %}>Enabled</option>
+        <option value="disabled"{% if filters.status == 'disabled' %} selected{% endif %}>Disabled</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-sev">Severity</label>
+      <select id="f-sev" name="severity">
+        <option value="">All</option>
+        {% for s in severities %}<option value="{{ s }}"{% if filters.severity == s %} selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-tactic">Tactic</label>
+      <select id="f-tactic" name="tactic">
+        <option value="">All</option>
+        {% for t in options.tactics %}<option value="{{ t.value }}"{% if filters.tactic == t.value %} selected{% endif %}>{{ t.label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-alerts">Alerts</label>
+      <select id="f-alerts" name="alerts">
+        <option value="">Any</option>
+        <option value="yes"{% if filters.alerts == 'yes' %} selected{% endif %}>Has alerts</option>
+        <option value="no"{% if filters.alerts == 'no' %} selected{% endif %}>No alerts</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-sort">Order</label>
+      <select id="f-sort" name="sort">
+        <option value="id"{% if filters.sort == 'id' %} selected{% endif %}>Rule ID</option>
+        <option value="name"{% if filters.sort == 'name' %} selected{% endif %}>Name</option>
+        <option value="alerts"{% if filters.sort == 'alerts' %} selected{% endif %}>Most alerts</option>
+        <option value="score"{% if filters.sort == 'score' %} selected{% endif %}>Highest base score</option>
+        <option value="severity"{% if filters.sort == 'severity' %} selected{% endif %}>Highest severity</option>
+      </select>
+    </div>
+    <div class="field field--actions">
+      <button type="submit" class="btn">Apply filters</button>
+      {% if filters.active_count %}<a class="btn btn--quiet" href="{{ url_for('rules.rules_page') }}">Reset</a>{% endif %}
+    </div>
+  </form>
+
+  {% if not rules %}
+  <div class="empty-block">
+    <p class="empty-title">No matching rules</p>
+    <p class="empty-text">No detection rule matches the current filters. Widen the search or reset the filters.</p>
+    <a class="btn" href="{{ url_for('rules.rules_page') }}">Reset filters</a>
+  </div>
+  {% else %}
+
+  <div class="table-wrap" role="region" aria-labelledby="rules-title" tabindex="0">
+    <table class="alerts-table rules-table" id="rule-table">
+      <caption class="visually-hidden">Detection rules. Open a rule name to see its parameters and recent alerts.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rule</th>
+          <th scope="col">Technique</th>
+          <th scope="col">Severity</th>
+          <th scope="col">Base score</th>
+          <th scope="col">Threshold</th>
+          <th scope="col">Window</th>
+          <th scope="col">Alerts</th>
+          <th scope="col">Last alert (UTC)</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rules %}
+        <tr class="rule-row{% if not r.enabled %} is-disabled{% endif %}" data-rule="{{ r.rule_id }}">
+          <td class="rule-cell">
+            <a class="cell-primary" href="{{ url_for('rules.rule_detail', rule_id=r.rule_id, **filters.as_args()) }}">{{ r.name }}</a>
+            <span class="cell-secondary mono">{{ r.rule_id }}</span>
+            <span class="rule-desc">{{ r.description }}</span>
+          </td>
+          <td>{% if r.technique_id %}<span class="mono">{{ r.technique_id }}</span>{% else %}—{% endif %}{% if r.tactic_label %}<span class="cell-note">{{ r.tactic_label }}</span>{% endif %}</td>
+          <td>{{ sev_badge(r.severity) }}</td>
+          <td class="mono">{{ r.base_score }}</td>
+          <td class="mono">{{ r.threshold or '—' }}</td>
+          <td class="mono">{{ r.window or '—' }}</td>
+          <td class="mono">{{ r.alert_count }}{% if r.new_alert_count %}<span class="cell-note">{{ r.new_alert_count }} new</span>{% endif %}</td>
+          <td class="mono nowrap">{% if r.last_alert_time %}{{ r.last_alert_time[:10] }} {{ r.last_alert_time[11:16] }}{% else %}—{% endif %}</td>
+          <td>
+            <span class="status-chip rule-state is-{{ 'enabled' if r.enabled else 'disabled' }}">{{ 'Enabled' if r.enabled else 'Disabled' }}</span>
+            {{ toggle_form(r, 'list') }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+
+{% endif %}
+{% endif %}
+
+{% endblock %}

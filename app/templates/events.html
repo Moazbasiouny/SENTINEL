@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{#
+  Events page. Every value comes from the security_events table through
+  app/services/events.py:
+    rows / total / total_all / pages / first / last   one page of results
+    filters    validated EventFilters (filters.notices lists ignored inputs)
+    options    values for the drop-downs (log sources, event types, batches)
+    load_error message when the database query failed, else None
+  Nothing on this page is demo data.
+#}
+
+{% block title %}Events{% endblock %}
+
+{% block crumbs %}
+  <li>Monitor</li>
+  <li aria-current="page">Events</li>
+{% endblock %}
+
+{% macro outcome_chip(outcome) -%}
+  <span class="outcome is-{{ outcome }}">{{ outcome|capitalize }}</span>
+{%- endmacro %}
+
+{% macro pager(position) -%}
+  {%- if pages > 1 %}
+  <nav class="pager" aria-label="Events pages ({{ position }})">
+    {% if filters.page > 1 %}
+    <a class="btn" href="{{ url_for('events.events_page', **filters.as_args(page=1)) }}" aria-label="First page">« First</a>
+    <a class="btn" href="{{ url_for('events.events_page', **filters.as_args(page=filters.page - 1)) }}" rel="prev">‹ Previous</a>
+    {% endif %}
+    <span class="pager-status mono">Page {{ filters.page }} of {{ pages }}</span>
+    {% if filters.page < pages %}
+    <a class="btn" href="{{ url_for('events.events_page', **filters.as_args(page=filters.page + 1)) }}" rel="next">Next ›</a>
+    <a class="btn" href="{{ url_for('events.events_page', **filters.as_args(page=pages)) }}" aria-label="Last page">Last »</a>
+    {% endif %}
+  </nav>
+  {%- endif %}
+{%- endmacro %}
+
+{% block content %}
+
+<header class="page-head">
+  <div>
+    <h1>Events</h1>
+    <p class="page-lead">Security events imported from CSV files and stored in the database.</p>
+  </div>
+  {% if not load_error %}
+  <p class="page-meta mono">{{ total_all }} event{{ '' if total_all == 1 else 's' }} in database</p>
+  {% endif %}
+</header>
+
+{% if load_error %}
+<p class="flash is-error" role="alert">{{ load_error }}</p>
+{% else %}
+
+{% for notice in filters.notices %}
+<p class="flash is-warning" role="status">{{ notice }}</p>
+{% endfor %}
+
+{% if total_all == 0 %}
+
+<section class="panel" id="events" aria-labelledby="events-title">
+  <div class="panel-head"><h2 class="panel-title" id="events-title">Event log</h2></div>
+  <div class="empty-block">
+    <p class="empty-title">No events yet</p>
+    <p class="empty-text">Events appear here after a CSV file is imported. Upload a log file on the Data ingestion page.</p>
+    <a class="btn" href="{{ url_for('ingestion.ingestion_page') }}">Go to data ingestion</a>
+  </div>
+</section>
+
+{% else %}
+
+<section class="panel" id="events" aria-labelledby="events-title">
+  <div class="panel-head panel-head--actions">
+    <div>
+      <h2 class="panel-title" id="events-title">Event log</h2>
+      <p class="panel-sub" aria-live="polite">
+        {% if total %}Showing {{ first }}–{{ last }} of {{ total }}{% if filters.active_count %} matching{% endif %} event{{ '' if total == 1 else 's' }}{% else %}No events match the current filters{% endif %}
+      </p>
+    </div>
+    {# Exports ALL events matching the filters (not just this page); paging is left out of the link. #}
+    <a class="btn" id="export-csv" href="{{ url_for('events.events_export', **filters.as_args(page='', per_page='')) }}"
+       aria-label="Export {{ total }} {{ 'matching ' if filters.active_count else '' }}event{{ '' if total == 1 else 's' }} as CSV (all pages)">Export CSV</a>
+  </div>
+
+  <form class="events-filters panel-toolbar" method="GET" action="{{ url_for('events.events_page') }}" role="search" aria-label="Filter events">
+    <div class="field field--search">
+      <label for="f-q">Search</label>
+      <input id="f-q" name="q" type="search" value="{{ filters.q }}" maxlength="100"
+             placeholder="IP, user, host, domain, type, ID" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="f-outcome">Outcome</label>
+      <select id="f-outcome" name="outcome">
+        <option value="">All</option>
+        {% for o in outcomes %}<option value="{{ o }}"{% if filters.outcome == o %} selected{% endif %}>{{ o|capitalize }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-source">Log source</label>
+      <select id="f-source" name="log_source">
+        <option value="">All</option>
+        {% for s in options.log_sources %}<option value="{{ s }}"{% if filters.log_source == s %} selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-type">Event type</label>
+      <select id="f-type" name="event_type">
+        <option value="">All</option>
+        {% for t in options.event_types %}<option value="{{ t }}"{% if filters.event_type == t %} selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-batch">Import</label>
+      <select id="f-batch" name="batch">
+        <option value="">All imports</option>
+        {% for b in options.batches %}<option value="{{ b.id }}"{% if filters.batch_id == b.id %} selected{% endif %}>#{{ b.id }} · {{ b.source_name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-from">From (UTC)</label>
+      <input id="f-from" name="date_from" type="date" value="{{ filters.date_from }}">
+    </div>
+    <div class="field">
+      <label for="f-to">To (UTC)</label>
+      <input id="f-to" name="date_to" type="date" value="{{ filters.date_to }}">
+    </div>
+    <div class="field">
+      <label for="f-alerted">Alerts</label>
+      <select id="f-alerted" name="alerted">
+        <option value="">Any</option>
+        <option value="yes"{% if filters.alerted == 'yes' %} selected{% endif %}>Triggered an alert</option>
+        <option value="no"{% if filters.alerted == 'no' %} selected{% endif %}>No alert</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-sort">Order</label>
+      <select id="f-sort" name="sort">
+        <option value="newest"{% if filters.sort == 'newest' %} selected{% endif %}>Newest first</option>
+        <option value="oldest"{% if filters.sort == 'oldest' %} selected{% endif %}>Oldest first</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-per">Per page</label>
+      <select id="f-per" name="per_page">
+        {% for n in per_page_choices %}<option value="{{ n }}"{% if filters.per_page == n %} selected{% endif %}>{{ n }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field field--actions">
+      <button type="submit" class="btn">Apply filters</button>
+      {% if filters.active_count %}<a class="btn btn--quiet" href="{{ url_for('events.events_page') }}">Reset</a>{% endif %}
+    </div>
+  </form>
+
+  {% if not rows %}
+  <div class="empty-block">
+    <p class="empty-title">No matching events</p>
+    <p class="empty-text">No stored event matches the current filters. Widen the search or reset the filters.</p>
+    <a class="btn" href="{{ url_for('events.events_page') }}">Reset filters</a>
+  </div>
+  {% else %}
+
+  <div class="table-wrap" role="region" aria-labelledby="events-title" tabindex="0">
+    <table class="alerts-table events-table" id="event-table">
+      <caption class="visually-hidden">Stored security events. Open an event ID to see all of its stored fields.</caption>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Time (UTC)</th>
+          <th scope="col">Source IP</th>
+          <th scope="col">Destination IP</th>
+          <th scope="col">Event type</th>
+          <th scope="col">Host</th>
+          <th scope="col">Outcome</th>
+          <th scope="col">Alerts</th>
+          <th scope="col">Import</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in rows %}
+        <tr>
+          <td class="mono"><a href="{{ url_for('events.event_detail', event_id=e.id, **filters.as_args()) }}" aria-label="Open event {{ e.id }}">{{ e.id }}</a></td>
+          <td class="mono nowrap">{{ e.event_time[:10] }} {{ e.event_time[11:19] }}</td>
+          <td class="mono">{{ e.src_ip or '—' }}</td>
+          <td class="mono">{{ e.dst_ip or '—' }}{% if e.dst_ip and e.dst_port is not none %}:{{ e.dst_port }}{% endif %}</td>
+          <td><span class="mono">{{ e.event_type }}</span><span class="cell-note">{{ e.log_source }}</span></td>
+          <td class="mono">{{ e.host or '—' }}</td>
+          <td>{{ outcome_chip(e.outcome) }}</td>
+          <td>{% if e.alert_count %}<span class="sev is-{{ e.top_severity }}">{{ e.top_severity|capitalize }}</span> <span class="mono cell-note-inline">×{{ e.alert_count }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+          <td><a class="mono" href="{{ url_for('ingestion.ingestion_page', batch=e.batch_id) }}">#{{ e.batch_id }}</a><span class="cell-note">{{ e.source_name }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {{ pager('bottom') }}
+  {% endif %}
+</section>
+
+{% endif %}
+{% endif %}
+
+{% endblock %}

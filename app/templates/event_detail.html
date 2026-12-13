@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{#
+  Event detail. Shows every stored column of one security_events row, its
+  import information, the original CSV row and the alerts it triggered.
+  Values with no data show "—". Untrusted text is escaped by Jinja.
+#}
+
+{% block title %}{% if event %}Event {{ event.id }}{% else %}Event{% endif %}{% endblock %}
+
+{% block crumbs %}
+  <li>Monitor</li>
+  <li><a href="{{ url_for('events.events_page', **filters.as_args()) }}">Events</a></li>
+  <li aria-current="page">{% if event %}Event {{ event.id }}{% else %}Not found{% endif %}</li>
+{% endblock %}
+
+{% macro row(label, value, mono=true) -%}
+  <dt>{{ label }}</dt>
+  <dd{% if mono and value is not none %} class="mono"{% endif %}>{% if value is none or value == '' %}—{% else %}{{ value }}{% endif %}</dd>
+{%- endmacro %}
+
+{% block content %}
+
+<p class="back-link"><a href="{{ url_for('events.events_page', **filters.as_args()) }}">‹ Back to events</a></p>
+
+{% if load_error %}
+
+<p class="flash is-error" role="alert">{{ load_error }}</p>
+
+{% elif not event %}
+
+<section class="panel">
+  <div class="empty-block">
+    <p class="empty-title">Event not found</p>
+    <p class="empty-text">No stored event has ID {{ missing_id }}.</p>
+    <a class="btn" href="{{ url_for('events.events_page') }}">Back to events</a>
+  </div>
+</section>
+
+{% else %}
+
+<header class="page-head">
+  <div>
+    <h1>Event {{ event.id }}</h1>
+    <p class="page-lead"><span class="mono">{{ event.event_type }}</span> from <span class="mono">{{ event.log_source }}</span></p>
+  </div>
+  <p class="page-meta mono">{{ event.event_time[:10] }} {{ event.event_time[11:19] }} UTC</p>
+</header>
+
+<div class="event-grid">
+
+  <section class="panel" aria-labelledby="ev-core">
+    <div class="panel-head"><h2 class="panel-title" id="ev-core">Event</h2>
+      <span class="outcome is-{{ event.outcome }}">{{ event.outcome|capitalize }}</span></div>
+    <dl class="kv event-kv">
+      {{ row('Event time (UTC)', event.event_time) }}
+      {{ row('Log source', event.log_source) }}
+      {{ row('Event type', event.event_type) }}
+      {{ row('Outcome', event.outcome) }}
+      {{ row('Username', event.username) }}
+      {{ row('Host', event.host) }}
+      {{ row('Domain', event.domain) }}
+      {{ row('User agent', event.user_agent) }}
+      {{ row('Country', event.geo_country) }}
+    </dl>
+  </section>
+
+  <section class="panel" aria-labelledby="ev-net">
+    <div class="panel-head"><h2 class="panel-title" id="ev-net">Network</h2></div>
+    <dl class="kv event-kv">
+      {{ row('Source IP', event.src_ip) }}
+      {{ row('Source port', event.src_port) }}
+      {{ row('Destination IP', event.dst_ip) }}
+      {{ row('Destination port', event.dst_port) }}
+      {{ row('Protocol', event.protocol) }}
+      {{ row('Bytes out', event.bytes_out) }}
+      {{ row('Bytes in', event.bytes_in) }}
+    </dl>
+  </section>
+
+  <section class="panel" aria-labelledby="ev-import">
+    <div class="panel-head"><h2 class="panel-title" id="ev-import">Import</h2></div>
+    <dl class="kv event-kv">
+      <dt>Batch</dt>
+      <dd class="mono"><a href="{{ url_for('ingestion.ingestion_page', batch=event.batch_id) }}">#{{ event.batch_id }}</a></dd>
+      {{ row('File', event.source_name, false) }}
+      {{ row('CSV line', event.source_line) }}
+      {{ row('Ingested at (UTC)', event.ingested_at) }}
+      {{ row('Batch started (UTC)', event.batch_started_at) }}
+      {{ row('Scenario label', event.ground_truth_label) }}
+    </dl>
+    <p class="event-note">The scenario label comes from the synthetic CSV. It is for evaluation only and is never used by detection.</p>
+  </section>
+
+</div>
+
+<section class="panel" aria-labelledby="ev-alerts">
+  <div class="panel-head"><h2 class="panel-title" id="ev-alerts">Related alerts</h2></div>
+  {% if event.alerts %}
+  <div class="table-wrap" role="region" aria-labelledby="ev-alerts" tabindex="0">
+    <table class="alerts-table events-table">
+      <caption class="visually-hidden">Alerts that include this event as evidence.</caption>
+      <thead><tr><th scope="col">Alert</th><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col">Risk</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        {% for a in event.alerts %}
+        <tr>
+          <td class="mono">ALT-{{ '%05d'|format(a.id) }}</td>
+          <td><span class="mono">{{ a.rule_id }}</span><span class="cell-note">{{ a.rule_name or '—' }}</span></td>
+          <td><span class="sev is-{{ a.severity }}">{{ a.severity|capitalize }}</span></td>
+          <td class="mono">{{ a.risk_score }}</td>
+          <td>{{ a.status|replace('_', ' ')|capitalize }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="event-empty">No alert has used this event as evidence.</p>
+  {% endif %}
+</section>
+
+<section class="panel" aria-labelledby="ev-raw">
+  <div class="panel-head"><h2 class="panel-title" id="ev-raw">Original stored row</h2>
+    <span class="panel-sub">As read from the CSV file</span></div>
+  <pre class="event-pre" tabindex="0">{{ event.raw_line }}</pre>
+</section>
+
+<section class="panel" aria-labelledby="ev-extra">
+  <div class="panel-head"><h2 class="panel-title" id="ev-extra">Additional fields</h2>
+    <span class="panel-sub">Extra CSV columns kept with the event</span></div>
+  {% if event.has_details %}
+  <pre class="event-pre" tabindex="0">{{ event.details_pretty }}</pre>
+  {% else %}
+  <p class="event-empty">This file had no columns beyond the standard event fields.</p>
+  {% endif %}
+</section>
+
+{% endif %}
+
+{% endblock %}

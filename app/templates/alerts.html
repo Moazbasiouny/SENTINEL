@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{#
+  Alerts page. Every value comes from the database through the alerts_page route:
+    alerts       list of dicts built by _format_alert() (newest first, capped)
+    alert_total  real number of rows in the alerts table
+  Nothing on this page is demo data.
+#}
+
+{% block title %}Alerts{% endblock %}
+
+{% block crumbs %}
+  <li>Monitor</li>
+  <li aria-current="page">Alerts</li>
+{% endblock %}
+
+{% block content %}
+
+{% macro sev_badge(sev) -%}
+  <span class="sev is-{{ sev }}">{{ sev|capitalize }}</span>
+{%- endmacro %}
+
+{% macro risk_meter(score) -%}
+  {%- set band = 'critical' if score >= 80 else 'high' if score >= 60 else 'medium' if score >= 40 else 'low' -%}
+  {%- set filled = score // 10 -%}
+  <span class="risk-meter is-{{ band }}" aria-hidden="true">{% for i in range(10) %}<i{% if i < filled %} class="on"{% endif %}></i>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro run_detection_form(label) -%}
+  <form action="{{ url_for('main.run_detection_route') }}" method="POST" class="inline-form">
+    <input type="hidden" name="next" value="alerts">
+    <button type="submit" class="btn">{{ label }}</button>
+  </form>
+{%- endmacro %}
+
+{% set sev_rank = {"critical": 4, "high": 3, "medium": 2, "low": 1} %}
+{#- Only statuses the application can actually set are offered as filters: an alert is New until it is
+    linked to an incident, and then Triaged. A status that is not one of those but is present in the
+    loaded data (for example one written by another tool) still gets a chip, so no alert is unreachable. -#}
+{% set known_labels = {"new": "New", "triaged": "Triaged", "suppressed": "Suppressed", "false_positive": "False positive"} %}
+{% set ns = namespace(keys=["new", "triaged"]) %}
+{% for a in alerts %}{% if a.status_key not in ns.keys %}{% set ns.keys = ns.keys + [a.status_key] %}{% endif %}{% endfor %}
+{% set statuses = [] %}
+{% for key in ns.keys %}{% set _ = statuses.append((key, known_labels.get(key, key|replace("_", " ")|capitalize))) %}{% endfor %}
+
+<header class="page-head">
+  <div>
+    <h1>Alerts</h1>
+    <p class="page-lead">Detections raised by the rule engine from ingested security events.</p>
+  </div>
+  <p class="page-meta mono">{{ alert_total }} alert{{ '' if alert_total == 1 else 's' }} in database</p>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <p class="flash is-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+{% if not alerts %}
+
+<section class="panel" id="alerts" aria-labelledby="alerts-title">
+  <div class="panel-head">
+    <h2 class="panel-title" id="alerts-title">Alert queue</h2>
+  </div>
+  <div class="empty-block">
+    <p class="empty-title">No alerts yet</p>
+    <p class="empty-text">Alerts appear after the detection rules run over ingested security events. Import a log file first, then run detection.</p>
+    {{ run_detection_form("Run detection analysis") }}
+  </div>
+</section>
+
+{% else %}
+
+<section class="panel" id="alerts" aria-labelledby="alerts-title">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="alerts-title">Alert queue</h2>
+      <p class="panel-sub">
+        <span id="alert-count" aria-live="polite" aria-atomic="true">Showing {{ alerts|length }} of {{ alerts|length }} loaded alerts</span>
+        {%- if alert_total > alerts|length %} · latest {{ alerts|length }} of {{ alert_total }} stored{% endif %}
+      </p>
+    </div>
+    {{ run_detection_form("Run detection analysis") }}
+  </div>
+
+  <div class="panel-toolbar">
+    <div class="toolbar-group">
+      <span class="toolbar-label" id="severity-label">Severity</span>
+      <div class="seg" role="group" aria-labelledby="severity-label">
+        <button class="seg-btn" type="button" data-severity-filter="all" aria-pressed="true">All <span class="seg-count mono">{{ alerts|length }}</span></button>
+        {% for s in ['critical', 'high', 'medium', 'low'] %}
+        <button class="seg-btn" type="button" data-severity-filter="{{ s }}" aria-pressed="false">{{ s|capitalize }} <span class="seg-count mono">{{ alerts|selectattr('sev', 'equalto', s)|list|length }}</span></button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="toolbar-group">
+      <span class="toolbar-label" id="status-label">Status</span>
+      <div class="seg" role="group" aria-labelledby="status-label">
+        <button class="seg-btn" type="button" data-status-filter="all" aria-pressed="true">All</button>
+        {% for key, label in statuses %}
+        <button class="seg-btn" type="button" data-status-filter="{{ key }}" aria-pressed="false">{{ label }} <span class="seg-count mono">{{ alerts|selectattr('status_key', 'equalto', key)|list|length }}</span></button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="search-field">
+      <label class="visually-hidden" for="alert-search">Filter the loaded alerts</label>
+      <input id="alert-search" type="search" placeholder="Filter loaded alerts…" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="table-wrap" role="region" aria-labelledby="alerts-title" tabindex="0">
+    <table class="alerts-table alerts-table--full" id="alert-table">
+      <caption class="visually-hidden">Alerts. Use the button at the start of a row to show its triggering log, details and risk breakdown.</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="col-toggle"><span class="visually-hidden">Details</span></th>
+          <th scope="col" class="col-time" aria-sort="descending"><button class="sort-btn" type="button" data-sort="time">Last seen (UTC)</button></th>
+          <th scope="col" class="col-sev" aria-sort="none"><button class="sort-btn" type="button" data-sort="severity">Severity</button></th>
+          <th scope="col" class="col-detection">Detection</th>
+          <th scope="col" class="col-src">Source</th>
+          <th scope="col" class="col-dst">Target</th>
+          <th scope="col" class="col-events" aria-sort="none"><button class="sort-btn" type="button" data-sort="events">Events</button></th>
+          <th scope="col" class="col-risk" aria-sort="none"><button class="sort-btn" type="button" data-sort="risk">Risk</button></th>
+          <th scope="col" class="col-status">Status</th>
+        </tr>
+      </thead>
+
+      <tbody id="alert-empty" hidden>
+        <tr><td colspan="9" class="empty-state">No loaded alerts match the current filters. The search covers only the alerts listed here.</td></tr>
+      </tbody>
+
+      {% for a in alerts %}
+      <tbody class="alert" data-severity="{{ a.sev }}" data-status="{{ a.status_key }}" data-time="{{ a.iso }}"
+             data-risk="{{ a.risk }}" data-events="{{ a.event_count }}" data-sev-rank="{{ sev_rank.get(a.sev, 0) }}"
+             data-search="{{ [a.id, a.rule, a.name, a.tech, a.src, a.src_note, a.dst, a.dst_note, a.sev, a.status, a.status_key, a.logic, a.raw]|map('string')|join(' ')|lower }}">
+        <tr class="alert-row">
+          <td class="col-toggle">
+            <button class="row-toggle" type="button" aria-expanded="false"
+                    aria-controls="detail-{{ a.id }}" aria-label="Details for {{ a.id }}">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"></use></svg>
+            </button>
+          </td>
+          <td class="col-time">
+            <time class="mono" datetime="{{ a.iso }}">{{ a.time }}</time>
+            <span class="cell-secondary mono">{{ a.iso[:10] }}</span>
+          </td>
+          <td class="col-sev">{{ sev_badge(a.sev) }}</td>
+          <td class="col-detection">
+            <span class="cell-primary">{{ a.name }}</span>
+            <span class="cell-secondary mono">{{ a.rule }} · {{ a.tech }}</span>
+          </td>
+          <td class="col-src">
+            <span class="cell-primary mono">{{ a.src }}</span>
+            <span class="cell-secondary">{{ a.src_note }}</span>
+          </td>
+          <td class="col-dst">
+            <span class="cell-primary mono">{{ a.dst }}</span>
+            <span class="cell-secondary">{{ a.dst_note }}</span>
+          </td>
+          <td class="col-events"><span class="mono">{{ a.event_count }}</span></td>
+          <td class="col-risk">
+            <span class="risk"><span class="risk-score mono">{{ a.risk }}</span>{{ risk_meter(a.risk) }}</span>
+          </td>
+          <td class="col-status">
+            <span class="cell-primary">{{ a.status }}</span>
+            {% if a.incident %}<span class="cell-secondary mono">{{ a.incident }}</span>{% endif %}
+          </td>
+        </tr>
+        <tr class="alert-detail" id="detail-{{ a.id }}" hidden>
+          <td colspan="9" class="detail-cell">
+            <div class="detail-grid">
+              <div>
+                <h3 class="detail-label">Triggering log (latest linked event)</h3>
+                <pre class="rawlog">{{ a.raw|trim }}</pre>
+                <h3 class="detail-label detail-label--spaced">Evidence</h3>
+                <pre class="rawlog">{{ a.evidence }}</pre>
+              </div>
+              <div>
+                <h3 class="detail-label">Detection</h3>
+                <dl class="kv">
+                  <dt>Alert</dt><dd class="mono">{{ a.id }}</dd>
+                  <dt>Rule</dt><dd class="mono">{{ a.rule }}</dd>
+                  <dt>Technique</dt><dd class="mono">{{ a.tech }}</dd>
+                  <dt>Events</dt><dd class="mono">{{ a.event_count }}</dd>
+                  <dt>First seen</dt><dd class="mono">{{ a.first_iso[:10] }} {{ a.first_iso[11:19] }}</dd>
+                  <dt>Last seen</dt><dd class="mono">{{ a.iso[:10] }} {{ a.iso[11:19] }}</dd>
+                </dl>
+                <p class="detail-logic">{{ a.logic }}</p>
+                <p class="detail-incident">
+                  {% if a.incident_id %}<a class="btn" href="{{ url_for('incidents.incident_detail', incident_id=a.incident_id) }}">Open incident {{ a.incident }}</a>
+                  {% else %}<a class="btn" href="{{ url_for('incidents.new_incident', alert=a.alert_id) }}">Create incident</a>{% endif %}
+                </p>
+              </div>
+              <div>
+                <h3 class="detail-label">Risk breakdown</h3>
+                <ul class="factors">
+                  {% for label, points in a.factors %}
+                  <li><span>{{ label }}</span><span class="mono">{{ '%+d'|format(points) }}</span></li>
+                  {% endfor %}
+                  <li class="factors-total"><span>Risk score</span><span class="mono">{{ a.risk }}</span></li>
+                </ul>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+
+{% endif %}
+
+{% endblock %}

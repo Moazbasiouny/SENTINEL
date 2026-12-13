@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{#
+  New incident, always created from one existing alert.
+    alert     the chosen alert (pre-fills the form) or None
+    choices   alerts that are not in an incident yet (when no alert is chosen)
+    values    submitted / suggested field values
+    error, error_field, existing_incident   validation message and the incident
+                                            that already owns the alert, if any
+#}
+
+{% block title %}New incident{% endblock %}
+
+{% block crumbs %}
+  <li>Respond</li>
+  <li><a href="{{ url_for('incidents.incidents_page') }}">Incidents</a></li>
+  <li aria-current="page">New</li>
+{% endblock %}
+
+{% macro sev_badge(sev) -%}
+  <span class="sev is-{{ sev }}">{{ sev|capitalize }}</span>
+{%- endmacro %}
+
+{% block content %}
+
+<p class="back-link"><a href="{{ url_for('incidents.incidents_page') }}">‹ Back to incidents</a></p>
+
+<header class="page-head">
+  <div>
+    <h1>New incident</h1>
+    <p class="page-lead">Open an investigation from an alert. More alerts can be linked later.</p>
+  </div>
+</header>
+
+{% if load_error %}
+
+<p class="flash is-error" role="alert">{{ load_error }}</p>
+
+{% else %}
+
+{% if error %}
+<p class="flash is-error" role="alert">{{ error }}
+  {% if existing_incident %}<a href="{{ url_for('incidents.incident_detail', incident_id=existing_incident) }}">Open that incident</a>{% endif %}
+</p>
+{% endif %}
+
+{% if alert and alert.incident_id %}
+<section class="panel">
+  <div class="empty-block">
+    <p class="empty-title">{{ alert.display_id }} already has an incident</p>
+    <p class="empty-text">An alert can belong to only one incident.</p>
+    <a class="btn" href="{{ url_for('incidents.incident_detail', incident_id=alert.incident_id) }}">Open the incident</a>
+  </div>
+</section>
+
+{% elif not alert and not choices %}
+
+<section class="panel">
+  <div class="empty-block">
+    <p class="empty-title">No alerts available</p>
+    <p class="empty-text">There is no alert without an incident. Run detection on imported events to create alerts, then come back.</p>
+    <a class="btn" href="{{ url_for('main.alerts_page') }}">Go to alerts</a>
+  </div>
+</section>
+
+{% else %}
+
+<form class="panel incident-form" action="{{ url_for('incidents.create_incident') }}" method="POST" novalidate>
+  <div class="panel-head"><h2 class="panel-title">Incident details</h2></div>
+  <div class="form-body">
+
+    {% if alert %}
+    <input type="hidden" name="alert_id" value="{{ alert.id }}">
+    <div class="alert-card is-{{ alert.severity }}">
+      <p class="mono">{{ alert.display_id }} · {{ sev_badge(alert.severity) }} · risk {{ alert.risk_score }}</p>
+      <p class="alert-card-title">{{ alert.rule_name or 'Alert' }}</p>
+      <p class="muted">{{ alert.summary }}</p>
+    </div>
+    {% else %}
+    <div class="field field--wide">
+      <label for="n-alert">Alert</label>
+      <select id="n-alert" name="alert_id" required{% if error_field == 'alert_id' %} aria-invalid="true"{% endif %}>
+        <option value="">Choose an alert…</option>
+        {% for a in choices %}
+        <option value="{{ a.id }}"{% if values.alert_id|string == a.id|string %} selected{% endif %}>{{ a.display_id }} · {{ a.severity|capitalize }} · {{ a.rule_name or 'Alert' }} · {{ a.src_ip or a.username or a.host or '—' }}</option>
+        {% endfor %}
+      </select>
+      <p class="field-hint">Only alerts that are not in an incident are listed.</p>
+    </div>
+    {% endif %}
+
+    <div class="field field--wide">
+      <label for="n-title">Title</label>
+      <input id="n-title" name="title" type="text" maxlength="200" required value="{{ values.title or '' }}"{% if error_field == 'title' %} aria-invalid="true"{% endif %}>
+    </div>
+    <div class="field">
+      <label for="n-sev">Severity</label>
+      <select id="n-sev" name="severity"{% if error_field == 'severity' %} aria-invalid="true"{% endif %}>
+        {% for s in severities %}<option value="{{ s }}"{% if values.severity == s %} selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="n-owner">Assign to (optional)</label>
+      <input id="n-owner" name="assigned_to" type="text" maxlength="100" value="{{ values.assigned_to or '' }}"{% if error_field == 'assigned_to' %} aria-invalid="true"{% endif %}>
+    </div>
+    <div class="field field--wide">
+      <label for="n-summary">Summary (optional)</label>
+      <textarea id="n-summary" name="summary" rows="4" maxlength="4000"{% if error_field == 'summary' %} aria-invalid="true"{% endif %}>{{ values.summary or '' }}</textarea>
+    </div>
+    <div class="field">
+      <label for="n-analyst">Your name</label>
+      <input id="n-analyst" name="analyst" type="text" maxlength="100" required value="{{ values.analyst or '' }}"{% if error_field == 'analyst' %} aria-invalid="true"{% endif %}>
+      <p class="field-hint">Recorded as the author in the incident history.</p>
+    </div>
+    <div class="field field--actions">
+      <button type="submit" class="btn">Create incident</button>
+      <a class="btn btn--quiet" href="{{ url_for('incidents.incidents_page') }}">Cancel</a>
+    </div>
+  </div>
+</form>
+
+{% endif %}
+{% endif %}
+
+{% endblock %}

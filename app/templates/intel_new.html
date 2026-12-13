@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{#
+  Add one threat indicator. Validation lives in app/services/intel.py.
+    values        submitted (or default) field values
+    error, error_field, existing   message, the field to flag, and the id of the
+                                   indicator that already holds this value
+#}
+
+{% block title %}Add indicator{% endblock %}
+
+{% block crumbs %}
+  <li>Respond</li>
+  <li><a href="{{ url_for('intel.intel_page') }}">Threat intel</a></li>
+  <li aria-current="page">Add</li>
+{% endblock %}
+
+{% block content %}
+
+<p class="back-link"><a href="{{ url_for('intel.intel_page') }}">‹ Back to indicators</a></p>
+
+<header class="page-head">
+  <div>
+    <h1>Add indicator</h1>
+    <p class="page-lead">Add one value to the watchlist. Detection rule SNT-1004 uses it the next time detection runs.</p>
+  </div>
+</header>
+
+{% if error %}
+<p class="flash is-error" role="alert">{{ error }}
+  {% if existing %}<a href="{{ url_for('intel.intel_detail', indicator_id=existing) }}">Open the existing indicator</a>{% endif %}
+</p>
+{% endif %}
+
+<form class="panel intel-form" action="{{ url_for('intel.intel_new') }}" method="POST" novalidate>
+  <div class="panel-head"><h2 class="panel-title">Indicator details</h2></div>
+  <div class="form-body">
+    <div class="field">
+      <label for="n-type">Type</label>
+      <select id="n-type" name="indicator_type" required{% if error_field == 'indicator_type' %} aria-invalid="true"{% endif %}>
+        <option value="">Choose a type…</option>
+        {% for t in types %}<option value="{{ t }}"{% if values.indicator_type == t %} selected{% endif %}>{{ type_labels[t] }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="n-conf">Confidence</label>
+      <select id="n-conf" name="confidence" required{% if error_field == 'confidence' %} aria-invalid="true"{% endif %}>
+        {% for c in confidences %}<option value="{{ c }}"{% if values.confidence == c %} selected{% endif %}>{{ c|capitalize }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field field--wide">
+      <label for="n-value">Value</label>
+      <input id="n-value" name="value" type="text" maxlength="512" required autocomplete="off" spellcheck="false"
+             value="{{ values.value or '' }}"{% if error_field == 'value' %} aria-invalid="true"{% endif %}>
+      <p class="field-hint">An IP address, a domain such as <span class="mono">bad.example.test</span>, or a full user-agent string. Values are stored in lowercase and matched exactly.</p>
+    </div>
+    <div class="field">
+      <label for="n-cat">Category (optional)</label>
+      <input id="n-cat" name="threat_category" type="text" maxlength="64" placeholder="scanner, c2, brute_force …"
+             value="{{ values.threat_category or '' }}"{% if error_field == 'threat_category' %} aria-invalid="true"{% endif %}>
+    </div>
+    <div class="field">
+      <label for="n-src">Source</label>
+      <input id="n-src" name="source" type="text" maxlength="100" value="{{ values.source if values.source is not none else default_source }}"{% if error_field == 'source' %} aria-invalid="true"{% endif %}>
+    </div>
+    <div class="field">
+      <label for="n-exp">Expires (optional)</label>
+      <input id="n-exp" name="expires" type="date" value="{{ values.expires or '' }}"{% if error_field == 'expires' %} aria-invalid="true"{% endif %}>
+      <p class="field-hint">Ends at 23:59:59 UTC on that day. Leave empty for no expiry.</p>
+    </div>
+    <div class="field field--wide">
+      <label for="n-desc">Description (optional)</label>
+      <textarea id="n-desc" name="description" rows="4" maxlength="{{ max_description }}"{% if error_field == 'description' %} aria-invalid="true"{% endif %}>{{ values.description or '' }}</textarea>
+    </div>
+    <div class="field field--actions">
+      <button type="submit" class="btn">Add indicator</button>
+      <a class="btn btn--quiet" href="{{ url_for('intel.intel_page') }}">Cancel</a>
+    </div>
+  </div>
+</form>
+
+{% endblock %}

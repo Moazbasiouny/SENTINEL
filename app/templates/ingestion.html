@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{#
+  Data Ingestion page. Everything about an import is read from the database:
+    guide         accepted-format guidance (built from the ingestion service)
+    batch         the selected ingestion_batches row (+ events_stored), or None
+    batch_errors  rows from ingestion_errors for that batch (capped)
+    errors_hidden rejected rows not listed in batch_errors
+    recent        latest batches, newest first
+    event_total   real number of rows in security_events
+    error         message for a request that was refused, or None
+  Nothing on this page is demo data.
+#}
+
+{% block title %}Data ingestion{% endblock %}
+
+{% block crumbs %}
+  <li>Configure</li>
+  <li aria-current="page">Data ingestion</li>
+{% endblock %}
+
+{% macro stamp(value) -%}
+  {%- if value %}{{ value[:10] }} {{ value[11:19] }} UTC{% else %}—{% endif -%}
+{%- endmacro %}
+
+{% macro status_chip(status) -%}
+  {%- set labels = {"completed": "Completed", "completed_with_errors": "Completed with errors", "failed": "Failed", "processing": "Processing"} -%}
+  <span class="status-chip ingest-status is-{{ status }}">{{ labels.get(status, status) }}</span>
+{%- endmacro %}
+
+{% block content %}
+
+<header class="page-head">
+  <div>
+    <h1>Data ingestion</h1>
+    <p class="page-lead">Import security events from a CSV file. Rows are validated, stored in the database and then analysed by the detection rules.</p>
+  </div>
+  <p class="page-meta mono">{{ event_total }} event{{ '' if event_total == 1 else 's' }} in database</p>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <p class="flash is-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+{% if error %}
+<p class="flash is-error" role="alert">{{ error }}</p>
+{% endif %}
+
+<section class="panel" aria-labelledby="upload-title">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="upload-title">Import a CSV file</h2>
+      <p class="panel-sub">Only .csv files up to {{ guide.max_size }}. A file that was already imported is detected and not imported again.</p>
+    </div>
+  </div>
+
+  <div class="ingest-grid">
+    <form class="ingest-form" action="{{ url_for('ingestion.upload') }}" method="POST" enctype="multipart/form-data">
+      <label class="ingest-label" for="csv-file">CSV file</label>
+      <input class="ingest-file" id="csv-file" name="file" type="file" accept=".csv,text/csv" required aria-describedby="csv-help">
+      <p class="ingest-help" id="csv-help">UTF-8 text, comma separated, first row is the header.</p>
+      <button type="submit" class="btn">Upload and import</button>
+    </form>
+
+    <div class="ingest-guide">
+      <h3 class="ingest-subtitle">Accepted format</h3>
+      <dl class="kv ingest-kv">
+        <dt>Required columns</dt>
+        <dd class="mono">{{ guide.required|join(', ') }}</dd>
+        <dt>Optional columns</dt>
+        <dd class="mono">{{ guide.optional|join(', ') }}</dd>
+        <dt>event_time</dt>
+        <dd>ISO-8601 with a timezone, for example <span class="mono">2026-11-30T08:00:00Z</span></dd>
+        <dt>outcome</dt>
+        <dd class="mono">{{ guide.outcomes|join(', ') }}</dd>
+        <dt>src_ip, dst_ip</dt>
+        <dd>Valid IPv4 or IPv6 address</dd>
+      </dl>
+      <p class="ingest-help">Rows that fail validation are rejected and listed below with the reason. Valid rows in the same file are still imported. Extra columns are kept in the event details.</p>
+    </div>
+  </div>
+</section>
+
+{% if batch %}
+<section class="panel" id="import-summary" aria-labelledby="summary-title">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="summary-title">Import summary · batch {{ batch.id }}</h2>
+      <p class="panel-sub"><span class="mono">{{ batch.source_name }}</span></p>
+    </div>
+    {{ status_chip(batch.status) }}
+  </div>
+
+  <div class="ingest-body">
+    <dl class="ingest-stats">
+      <div><dt>Rows received</dt><dd class="mono" data-stat="received">{{ batch.rows_total }}</dd></div>
+      <div><dt>Rows accepted</dt><dd class="mono" data-stat="accepted">{{ batch.rows_accepted }}</dd></div>
+      <div><dt>Rows rejected</dt><dd class="mono" data-stat="rejected">{{ batch.rows_rejected }}</dd></div>
+      <div><dt>Events stored</dt><dd class="mono" data-stat="stored">{{ batch.events_stored }}</dd></div>
+    </dl>
+
+    <dl class="kv ingest-kv">
+      <dt>Batch ID</dt><dd class="mono">{{ batch.id }}</dd>
+      <dt>Imported at</dt><dd class="mono">{{ stamp(batch.started_at) }}</dd>
+      <dt>Completed at</dt><dd class="mono">{{ stamp(batch.completed_at) }}</dd>
+      <dt>File checksum</dt><dd class="mono ingest-hash">{{ batch.file_sha256 }}</dd>
+    </dl>
+
+    {% if batch.status == 'failed' %}
+    <p class="ingest-note is-failed">No events were imported. {{ batch.failure_reason or 'The import failed.' }} Fix the file and upload it again.</p>
+    {% elif batch.rows_accepted %}
+    <div class="ingest-next">
+      <p class="ingest-note">{{ batch.events_stored }} event{{ '' if batch.events_stored == 1 else 's' }} from this file {{ 'is' if batch.events_stored == 1 else 'are' }} stored and will be analysed the next time detection runs.</p>
+      <form action="{{ url_for('main.run_detection_route') }}" method="POST" class="inline-form">
+        <input type="hidden" name="next" value="alerts">
+        <button type="submit" class="btn">Run detection analysis</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if batch_errors %}
+  <div class="ingest-errors">
+    <h3 class="ingest-subtitle">Rejected rows</h3>
+    <div class="table-wrap" role="region" aria-label="Rejected rows" tabindex="0">
+      <table class="alerts-table ingest-table">
+        <caption class="visually-hidden">Rows rejected during import, with the reason for each.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col">Field</th>
+            <th scope="col">Reason</th>
+            <th scope="col">Row</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in batch_errors %}
+          <tr>
+            <td class="mono">{{ e.line_number }}</td>
+            <td class="mono">{{ e.field_name or '—' }}</td>
+            <td>{{ e.reason }}</td>
+            <td class="mono ingest-raw">{{ e.raw_line or '—' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if errors_hidden > 0 %}
+    <p class="ingest-help">Showing the first {{ batch_errors|length }} of {{ batch.rows_rejected }} rejected rows.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="panel" aria-labelledby="recent-title">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="recent-title">Recent imports</h2>
+      <p class="panel-sub">Latest {{ recent|length }} import{{ '' if recent|length == 1 else 's' }}, newest first</p>
+    </div>
+  </div>
+
+  {% if not recent %}
+  <div class="empty-block">
+    <p class="empty-title">Nothing imported yet</p>
+    <p class="empty-text">Upload a CSV file above. Each import is recorded here with its row counts.</p>
+  </div>
+  {% else %}
+  <div class="table-wrap" role="region" aria-labelledby="recent-title" tabindex="0">
+    <table class="alerts-table ingest-table" id="recent-imports">
+      <caption class="visually-hidden">Recent imports</caption>
+      <thead>
+        <tr>
+          <th scope="col">Batch</th>
+          <th scope="col">File</th>
+          <th scope="col">Imported at (UTC)</th>
+          <th scope="col">Status</th>
+          <th scope="col">Received</th>
+          <th scope="col">Accepted</th>
+          <th scope="col">Rejected</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in recent %}
+        <tr>
+          <td class="mono"><a href="{{ url_for('ingestion.ingestion_page', batch=b.id) }}">{{ b.id }}</a></td>
+          <td class="ingest-file-name">{{ b.source_name }}</td>
+          <td class="mono">{{ stamp(b.started_at) }}</td>
+          <td>{{ status_chip(b.status) }}</td>
+          <td class="mono">{{ b.rows_total }}</td>
+          <td class="mono">{{ b.rows_accepted }}</td>
+          <td class="mono">{{ b.rows_rejected }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,171 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="JJ7QyKTn6_a6HxmWrjJ0">
+    <mxGraphModel dx="3172" dy="2560" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="CMiOPEH845XbBb8EJAv8-44" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-45" connectable="0" parent="CMiOPEH845XbBb8EJAv8-44" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;code&gt;Dashboard &amp;amp; Reports&lt;/code&gt;&lt;/p&gt;&lt;h2&gt;&lt;/h2&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.7065" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;gradientColor=#ea6b66;strokeColor=#b85450;" value="&lt;p&gt;&lt;strong&gt;5.0&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Dashboard &amp;amp; Reporting&lt;/strong&gt;&lt;/p&gt;&lt;h2&gt;&lt;/h2&gt;" vertex="1">
+          <mxGeometry height="140" width="210" x="130" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-30" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-31" connectable="0" parent="CMiOPEH845XbBb8EJAv8-30" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;code&gt;Alerts, Incidents &amp;amp; Investigation Data&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1806" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-40" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-7">
+          <mxGeometry relative="1" x="0.1048" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-41" connectable="0" parent="CMiOPEH845XbBb8EJAv8-40" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Alert &amp;amp; Incident Updates" vertex="1">
+          <mxGeometry relative="1" x="0.3992" y="-4" as="geometry">
+            <mxPoint y="-88" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;gradientColor=#ea6b66;strokeColor=#b85450;" value="4.0&lt;div&gt;&amp;nbsp;Manage Alerts &amp;amp; Incidents&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="180" x="200" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-28" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-29" connectable="0" parent="CMiOPEH845XbBb8EJAv8-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;code&gt;Detected Threats &amp;amp; Risk Scores&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.3632" y="5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;gradientColor=#ea6b66;strokeColor=#b85450;" value="3.0&lt;div&gt;&amp;nbsp;Detect Threats &amp;amp; Calculate Risk&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="140" x="200" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-18" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-19" connectable="0" parent="CMiOPEH845XbBb8EJAv8-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;code&gt;Import Records &amp;amp; Validation Errors&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2358" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-20" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-21" connectable="0" parent="CMiOPEH845XbBb8EJAv8-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;code&gt;Validated Security Logs&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2703" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-47" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-48" connectable="0" parent="CMiOPEH845XbBb8EJAv8-47" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;code&gt;Import Status&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.4813" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;gradientColor=#ea6b66;" value="1.0&amp;nbsp;&lt;div&gt;Ingest &amp;amp; Validate Logs&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="140" x="170" y="-200" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-22" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-23" connectable="0" parent="CMiOPEH845XbBb8EJAv8-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;code&gt;Normalized Security Events&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1391" y="3" as="geometry">
+            <mxPoint x="2" y="72" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;gradientColor=#ea6b66;strokeColor=#b85450;" value="2.0&lt;div&gt;&amp;nbsp;Normalize &amp;amp; Store Events&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="170" x="165" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-16" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-17" connectable="0" parent="CMiOPEH845XbBb8EJAv8-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;code&gt;CSV Security Logs&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.4065" y="1" as="geometry">
+            <mxPoint x="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&#xa;&lt;p&gt;&lt;strong&gt;&lt;span&gt;CSV Log Source&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&#xa;&#xa;" vertex="1">
+          <mxGeometry height="150" width="200" x="627" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-36" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-37" connectable="0" parent="CMiOPEH845XbBb8EJAv8-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="CSV Import Request" vertex="1">
+          <mxGeometry relative="1" x="-0.1972" y="5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-38" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.858;exitY=0.998;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitPerimeter=0;" target="CMiOPEH845XbBb8EJAv8-2">
+          <mxGeometry relative="1" x="-0.1801" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-39" connectable="0" parent="CMiOPEH845XbBb8EJAv8-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Investigation Actions" vertex="1">
+          <mxGeometry relative="1" x="-0.3779" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-42" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-43" connectable="0" parent="CMiOPEH845XbBb8EJAv8-42" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Dashboard / Report Requests" vertex="1">
+          <mxGeometry relative="1" x="0.0592" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&#xa;&lt;p&gt;&lt;strong&gt;&lt;span&gt;Security Analyst&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&#xa;&#xa;" vertex="1">
+          <mxGeometry height="170" width="240" x="-300" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-32" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-33" connectable="0" parent="CMiOPEH845XbBb8EJAv8-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;code&gt;Alert &amp;amp; Incident Records&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2186" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-12" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=mxgraph.dfd.dataStoreID;align=left;spacingLeft=3;points=[[0,0],[0.5,0],[1,0],[0,0.5],[1,0.5],[0,1],[0.5,1],[1,1]];fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;br&gt;&lt;div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;span&gt;&lt;strong&gt;D4&amp;nbsp; &amp;nbsp; &amp;nbsp;Alerts &amp;amp;&lt;/strong&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;span&gt;&lt;strong&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Incidents&lt;/strong&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="170" x="590" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-26" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-27" connectable="0" parent="CMiOPEH845XbBb8EJAv8-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;code&gt;Detection Rules &amp;amp; Indicators&lt;/code&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0327" y="-5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-13" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=mxgraph.dfd.dataStoreID;align=left;spacingLeft=3;points=[[0,0],[0.5,0],[1,0],[0,0.5],[1,0.5],[0,1],[0.5,1],[1,1]];fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div&gt;&lt;p&gt;&lt;strong&gt;D3&amp;nbsp; &amp;nbsp; &amp;nbsp; Detection Rules &amp;amp; Threat&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Indicators&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="190" x="550" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-24" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CMiOPEH845XbBb8EJAv8-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-25" connectable="0" parent="CMiOPEH845XbBb8EJAv8-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;code&gt;Security Events&lt;/code&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1179" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-34" edge="1" parent="1" source="CMiOPEH845XbBb8EJAv8-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=-0.001;exitY=0.235;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitPerimeter=0;" target="CMiOPEH845XbBb8EJAv8-1">
+          <mxGeometry relative="1" x="-0.0613" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-35" connectable="0" parent="CMiOPEH845XbBb8EJAv8-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;p&gt;&lt;code&gt;Security Event Statistics&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3835" as="geometry">
+            <mxPoint y="123" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-14" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=mxgraph.dfd.dataStoreID;align=left;spacingLeft=3;points=[[0,0],[0.5,0],[1,0],[0,0.5],[1,0.5],[0,1],[0.5,1],[1,1]];fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;br&gt;&lt;strong&gt;D2&amp;nbsp; &amp;nbsp; &amp;nbsp;Security Events&lt;/strong&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="160" x="400" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="CMiOPEH845XbBb8EJAv8-15" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=mxgraph.dfd.dataStoreID;align=left;spacingLeft=3;points=[[0,0],[0.5,0],[1,0],[0,0.5],[1,0.5],[0,1],[0.5,1],[1,1]];fillColor=#dae8fc;strokeColor=#6c8ebf;" value="D1&amp;nbsp; &amp;nbsp; &amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Ingestion Records&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="160" x="470" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

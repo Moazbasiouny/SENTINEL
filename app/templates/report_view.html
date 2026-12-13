@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{#
+  One report, rendered from the dictionary built by app/services/reports.py:
+    report   title, description, period_label, generated_at, basis, figures,
+             sections (columns/rows), groups (executive summary), empty_message
+    period   validated Period (UTC)
+  The page is print-ready: the stylesheet hides the navigation and the controls
+  for printing on this page only (body class "is-report").
+#}
+
+{% block title %}{% if report %}{{ report.title }}{% else %}Report{% endif %}{% endblock %}
+
+{% block body_class %}is-report{% endblock %}
+
+{% block crumbs %}
+  <li>Configure</li>
+  <li><a href="{{ url_for('reports.reports_page', **(period.as_args() if period else {})) }}">Reports</a></li>
+  <li aria-current="page">{% if report %}{{ report.title }}{% else %}Not available{% endif %}</li>
+{% endblock %}
+
+{% macro cell(c) -%}
+  {%- if c is mapping -%}
+    {%- if c.link == 'rule' %}<a href="{{ url_for('rules.rule_detail', rule_id=c.id) }}">{{ c.text }}</a>
+    {%- elif c.link == 'incident' %}<a href="{{ url_for('incidents.incident_detail', incident_id=c.id) }}">{{ c.text }}</a>
+    {%- elif c.link == 'indicator' %}<a href="{{ url_for('intel.intel_detail', indicator_id=c.id) }}">{{ c.text }}</a>
+    {%- else %}{{ c.text }}{% endif -%}
+  {%- elif c is none -%}—
+  {%- else -%}{{ c }}{%- endif -%}
+{%- endmacro %}
+
+{% macro figures(items) -%}
+  <dl class="report-figures">
+    {% for f in items %}
+    <div class="report-figure{% if f.raw is none %} is-unavailable{% endif %}" data-figure="{{ f.key }}">
+      <dt>{{ f.label }}</dt>
+      <dd class="report-figure-value">{{ f.value }}</dd>
+      {% if f.note %}<dd class="report-figure-note">{{ f.note }}</dd>{% endif %}
+    </div>
+    {% endfor %}
+  </dl>
+{%- endmacro %}
+
+{% block content %}
+
+{% if load_error %}
+
+<p class="back-link no-print"><a href="{{ url_for('reports.reports_page') }}">‹ Back to reports</a></p>
+<p class="flash is-error" role="alert">{{ load_error }}</p>
+
+{% elif not report %}
+
+<p class="back-link no-print"><a href="{{ url_for('reports.reports_page') }}">‹ Back to reports</a></p>
+<section class="panel">
+  <div class="empty-block">
+    <p class="empty-title">Report not found</p>
+    <p class="empty-text">There is no report called “{{ missing }}”.</p>
+    <a class="btn" href="{{ url_for('reports.reports_page') }}">Back to reports</a>
+  </div>
+</section>
+
+{% else %}
+
+<div class="report-page" data-report="{{ report.slug }}">
+
+<p class="back-link no-print"><a href="{{ url_for('reports.reports_page', **period.as_args()) }}">‹ Back to reports</a></p>
+
+<header class="page-head">
+  <div>
+    <h1>{{ report.title }}</h1>
+    <p class="page-lead">{{ report.description }}</p>
+  </div>
+  <div class="rule-head-actions no-print">
+    <button type="button" class="btn btn--quiet" data-print>Print / Save as PDF</button>
+    <a class="btn" href="{{ url_for('reports.report_csv', slug=report.slug, **period.as_args()) }}">Download CSV</a>
+  </div>
+</header>
+
+{% for notice in period.notices %}
+<p class="flash is-warning no-print" role="status">{{ notice }}</p>
+{% endfor %}
+
+<section class="panel report-meta" aria-label="Reporting period">
+  <dl class="kv event-kv">
+    <dt>Reporting period</dt><dd class="mono" id="report-period">{{ report.period_label }}</dd>
+    <dt>Generated</dt><dd class="mono">{{ report.generated_at }}</dd>
+    <dt>Basis</dt><dd>{{ report.basis }}</dd>
+  </dl>
+  <form class="events-filters panel-toolbar no-print" method="GET" action="{{ url_for('reports.report_view', slug=report.slug) }}" aria-label="Change reporting period">
+    <div class="field">
+      <label for="p-from">From (UTC)</label>
+      <input id="p-from" name="from" type="date" value="{{ period.arg_from or period.date_from or '' }}">
+    </div>
+    <div class="field">
+      <label for="p-to">To (UTC)</label>
+      <input id="p-to" name="to" type="date" value="{{ period.arg_to or period.date_to or '' }}">
+    </div>
+    <div class="field field--actions">
+      <button type="submit" class="btn">Apply period</button>
+      {% if period.custom %}<a class="btn btn--quiet" href="{{ url_for('reports.report_view', slug=report.slug) }}">Reset</a>{% endif %}
+    </div>
+  </form>
+</section>
+
+{% if report.empty_message %}
+<p class="flash is-info report-empty" role="status">{{ report.empty_message }}</p>
+{% endif %}
+
+{% if report.figures %}
+<section class="panel" aria-label="Key figures">
+  {{ figures(report.figures) }}
+</section>
+{% endif %}
+
+{% for g in report.groups %}
+<section class="panel" aria-labelledby="g-{{ loop.index }}">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="g-{{ loop.index }}">{{ g.title }}</h2>
+      {% if g.note %}<p class="panel-sub">{{ g.note }}</p>{% endif %}
+    </div>
+    {% if g.slug %}<a class="btn btn--quiet no-print" href="{{ url_for('reports.report_view', slug=g.slug, **period.as_args()) }}">Open report</a>{% endif %}
+  </div>
+  {{ figures(g.figures) }}
+</section>
+{% endfor %}
+
+{% for s in report.sections %}
+<section class="panel report-section" aria-labelledby="s-{{ s.key }}" data-section="{{ s.key }}">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="s-{{ s.key }}">{{ s.title }}</h2>
+      {% if s.note %}<p class="panel-sub">{{ s.note }}</p>{% endif %}
+    </div>
+  </div>
+  {% if s.rows %}
+  <div class="table-wrap" role="region" aria-labelledby="s-{{ s.key }}" tabindex="0">
+    <table class="alerts-table report-table">
+      <caption class="visually-hidden">{{ s.title }}</caption>
+      <thead>
+        <tr>{% for c in s.columns %}<th scope="col"{% if c.kind == 'num' %} class="num"{% endif %}>{{ c.label }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for row in s.rows %}
+        <tr>
+          {% for c in s.columns %}
+          <td class="{{ 'mono num' if c.kind == 'num' else ('mono' if c.kind == 'mono' else '') }}">{{ cell(row[loop.index0]) }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="event-empty">{{ s.empty }}</p>
+  {% endif %}
+</section>
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

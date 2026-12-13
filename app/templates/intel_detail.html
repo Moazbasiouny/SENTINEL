@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{#
+  Threat indicator detail. Stored fields, the alerts that reference the
+  indicator (alerts.indicator_id) and the stored events that contain its value
+  (same exact-equality rules as the detection engine) all come from the database.
+#}
+
+{% block title %}{% if indicator %}{{ indicator.display_id }}{% else %}Indicator{% endif %}{% endblock %}
+
+{% block crumbs %}
+  <li>Respond</li>
+  <li><a href="{{ url_for('intel.intel_page', **filters.as_args()) }}">Threat intel</a></li>
+  <li aria-current="page">{% if indicator %}{{ indicator.display_id }}{% else %}Not found{% endif %}</li>
+{% endblock %}
+
+{% macro sev_badge(sev) -%}
+  <span class="sev is-{{ sev }}">{{ sev|capitalize }}</span>
+{%- endmacro %}
+
+{% macro stamp(value) -%}
+  {%- if value %}{{ value[:10] }} {{ value[11:19] }} UTC{% else %}—{% endif -%}
+{%- endmacro %}
+
+{% block content %}
+
+<p class="back-link"><a href="{{ url_for('intel.intel_page', **filters.as_args()) }}">‹ Back to indicators</a></p>
+
+{% if load_error %}
+
+<p class="flash is-error" role="alert">{{ load_error }}</p>
+
+{% elif not indicator %}
+
+<section class="panel">
+  <div class="empty-block">
+    <p class="empty-title">Indicator not found</p>
+    <p class="empty-text">No threat indicator has the ID {{ missing_id }}.</p>
+    <a class="btn" href="{{ url_for('intel.intel_page') }}">Back to indicators</a>
+  </div>
+</section>
+
+{% else %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <p class="flash is-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<header class="page-head">
+  <div>
+    <h1 class="mono intel-title">{{ indicator.value }}</h1>
+    <p class="page-lead"><span class="mono">{{ indicator.display_id }}</span> · {{ indicator.type_label }} · {{ indicator.category_label }}</p>
+  </div>
+  <div class="rule-head-actions">
+    <span class="status-chip intel-state is-{{ indicator.status }}" id="intel-status">{{ indicator.status_label }}</span>
+    <form class="inline-form" action="{{ url_for('intel.set_active', indicator_id=indicator.id) }}" method="POST">
+      <input type="hidden" name="active" value="{{ 0 if indicator.is_active else 1 }}">
+      <input type="hidden" name="next" value="detail">
+      {% for key, value in filters.as_args().items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+      <button type="submit" class="btn{% if indicator.is_active %} btn--quiet{% endif %}">{{ 'Disable indicator' if indicator.is_active else 'Activate indicator' }}</button>
+    </form>
+  </div>
+</header>
+
+<div class="event-grid">
+
+  <section class="panel" aria-labelledby="i-def">
+    <div class="panel-head"><h2 class="panel-title" id="i-def">Indicator</h2></div>
+    <dl class="kv event-kv">
+      <dt>ID</dt><dd class="mono">{{ indicator.display_id }}</dd>
+      <dt>Type</dt><dd>{{ indicator.type_label }}</dd>
+      <dt>Value</dt><dd class="mono">{{ indicator.value }}</dd>
+      <dt>Category</dt><dd>{{ indicator.category_label }}</dd>
+      <dt>Confidence</dt><dd>{{ indicator.confidence|capitalize }}</dd>
+      <dt>Source</dt><dd>{{ indicator.source }}</dd>
+      <dt>Status</dt><dd>{{ indicator.status_label }}</dd>
+      <dt>Expires</dt><dd class="mono">{{ stamp(indicator.expires_at) }}</dd>
+      <dt>First seen</dt><dd class="mono">{{ stamp(indicator.first_seen) }}</dd>
+      <dt>Last seen</dt><dd class="mono">{{ stamp(indicator.last_seen) }}</dd>
+      <dt>Added</dt><dd class="mono">{{ stamp(indicator.created_at) }}</dd>
+      <dt>Updated</dt><dd class="mono">{{ stamp(indicator.updated_at) }}</dd>
+    </dl>
+    {% if indicator.description %}<p class="event-note">{{ indicator.description }}</p>{% endif %}
+    <p class="event-note">Indicators carry a confidence, not a severity. Each alert’s severity and risk score are worked out by the detection engine when it raises the alert.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="i-use">
+    <div class="panel-head"><h2 class="panel-title" id="i-use">Use in detection</h2></div>
+    <div class="intel-how-body">
+      {% if indicator.status == 'active' %}
+      <p>Active: rule SNT-1004 compares it with stored events on every detection run.</p>
+      {% elif indicator.status == 'expired' %}
+      <p>Expired: the engine skips it, so it raises no new alerts.</p>
+      {% else %}
+      <p>Disabled: the engine does not load it, so it raises no new alerts.</p>
+      {% endif %}
+      <p class="muted">Match rule: {% if indicator.indicator_type == 'ip' %}equals an event’s source or destination IP{% elif indicator.indicator_type == 'domain' %}equals an event’s domain{% else %}equals an event’s user agent exactly{% endif %}.
+        {% if rule %}Rule {{ rule.rule_id }} is currently <strong>{{ 'enabled' if rule.enabled else 'disabled' }}</strong>{% if not rule.enabled %}, so nothing is raised{% endif %}.{% endif %}</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="i-stats">
+    <div class="panel-head"><h2 class="panel-title" id="i-stats">Related records</h2></div>
+    <dl class="kv event-kv">
+      <dt>Alerts</dt><dd class="mono" data-stat="alerts">{{ indicator.alert_count }}</dd>
+      <dt>New alerts</dt><dd class="mono">{{ indicator.new_alert_count }}</dd>
+      {% for s, n in indicator.by_severity.items() %}<dt>{{ s|capitalize }}</dt><dd class="mono">{{ n }}</dd>{% endfor %}
+      <dt>Matching events</dt><dd class="mono" data-stat="events">{{ indicator.event_count }}</dd>
+    </dl>
+  </section>
+
+</div>
+
+<section class="panel" aria-labelledby="i-alerts" id="alerts">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="i-alerts">Alerts raised from this indicator</h2>
+      <p class="panel-sub">{% if indicator.alert_count > indicator.recent_alerts|length %}Latest {{ indicator.recent_alerts|length }} of {{ indicator.alert_count }}{% else %}{{ indicator.alert_count }} total{% endif %}</p>
+    </div>
+  </div>
+  {% if indicator.recent_alerts %}
+  <div class="table-wrap" role="region" aria-labelledby="i-alerts" tabindex="0">
+    <table class="alerts-table rules-table">
+      <caption class="visually-hidden">Most recent alerts linked to this indicator.</caption>
+      <thead><tr><th scope="col">Alert</th><th scope="col">Last seen (UTC)</th><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col">Risk</th><th scope="col">Events</th><th scope="col">Status</th><th scope="col">Incident</th></tr></thead>
+      <tbody>
+        {% for a in indicator.recent_alerts %}
+        <tr>
+          <td class="mono nowrap">{{ a.display_id }}<span class="cell-note">{{ a.summary }}</span></td>
+          <td class="mono nowrap">{{ a.last_event_time[:10] }} {{ a.last_event_time[11:19] }}</td>
+          <td class="mono"><a href="{{ url_for('rules.rule_detail', rule_id=a.rule_id) }}">{{ a.rule_id }}</a></td>
+          <td>{{ sev_badge(a.severity) }}</td>
+          <td class="mono">{{ a.risk_score }}</td>
+          <td class="mono">{{ a.event_count }}</td>
+          <td>{{ a.status|replace('_', ' ')|capitalize }}</td>
+          <td>{% if a.incident_id %}<a class="mono" href="{{ url_for('incidents.incident_detail', incident_id=a.incident_id) }}">#{{ a.incident_id }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="event-empty">No alert has been raised from this indicator yet.{% if indicator.event_count and indicator.status == 'active' %} It matches stored events, so run detection to raise alerts.{% endif %}</p>
+  {% endif %}
+</section>
+
+<section class="panel" aria-labelledby="i-events" id="events">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title" id="i-events">Stored events containing this value</h2>
+      <p class="panel-sub">{% if indicator.event_count > indicator.recent_events|length %}Latest {{ indicator.recent_events|length }} of {{ indicator.event_count }}{% else %}{{ indicator.event_count }} total{% endif %}
+        {% if indicator.event_count %}· <a href="{{ url_for('events.events_page', q=indicator.value) }}">Search all in Events</a>{% endif %}</p>
+    </div>
+  </div>
+  {% if indicator.recent_events %}
+  <div class="table-wrap" role="region" aria-labelledby="i-events" tabindex="0">
+    <table class="alerts-table rules-table">
+      <caption class="visually-hidden">Most recent stored events that contain this indicator's value.</caption>
+      <thead><tr><th scope="col">Event</th><th scope="col">Time (UTC)</th><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Outcome</th><th scope="col">Source IP</th><th scope="col">Destination IP</th><th scope="col">Alert</th></tr></thead>
+      <tbody>
+        {% for e in indicator.recent_events %}
+        <tr>
+          <td class="mono"><a href="{{ url_for('events.event_detail', event_id=e.id) }}" aria-label="Open event {{ e.id }}">{{ e.id }}</a></td>
+          <td class="mono nowrap">{{ e.event_time[:10] }} {{ e.event_time[11:19] }}</td>
+          <td>{{ e.log_source }}</td>
+          <td class="mono">{{ e.event_type }}</td>
+          <td><span class="outcome is-{{ e.outcome }}">{{ e.outcome|capitalize }}</span></td>
+          <td class="mono">{{ e.src_ip or '—' }}</td>
+          <td class="mono">{{ e.dst_ip or '—' }}</td>
+          <td>{% if e.alerted %}Raised{% else %}<span class="muted">—</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="event-empty">No stored event contains this value.</p>
+  {% endif %}
+</section>
+
+{% endif %}
+
+{% endblock %}
