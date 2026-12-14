@@ -1,0 +1,9 @@
+[1mdiff --git a/app/routes/main.py b/app/routes/main.py[m
+[1mindex 2a43cd7..f7a5385 100644[m
+[1m--- a/app/routes/main.py[m
+[1m+++ b/app/routes/main.py[m
+[36m@@ -1,4 +1,3 @@[m
+[31m-[m
+ """Main routes for the SENTINEL web application."""[m
+ [m
+ import json[m

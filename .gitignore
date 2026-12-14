@@ -31,3 +31,26 @@ instance/
 .idea/
 .DS_Store
 Thumbs.db
+
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment and secrets
+.env
+.env.*
+
+# Temporary files
+~$*
+*.tmp
+*.log
+
+# Editor
+.vscode/
